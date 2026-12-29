@@ -727,7 +727,7 @@ CODEX.files = [
 
       ## The right to be heard
 
-      Any member accused of a Major or Capital offence may speak in their own
+      Any member accused of a Minor or Major offence may speak in their own
       defence before judgement is passed.
 
       ## Exile
