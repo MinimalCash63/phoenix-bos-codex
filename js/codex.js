@@ -826,7 +826,7 @@
       "> DISPLAY .................... DAMAGED",
       "",
       "WE ARE THE TRUE BROTHERHOOD."
-    ], 900);
+    ], 1600);
   }
 
   function boot() {
@@ -847,7 +847,7 @@
       "> VERIFYING CLEARANCE ........ GRANTED",
       "",
       "AD VICTORIAM."
-    ], 650);
+    ], 1300);
   }
 
   // Types the given lines over the whole screen, then fades away.
@@ -861,7 +861,7 @@
     function close() {
       if (closed) return;
       closed = true;
-      clearInterval(timer);
+      clearTimeout(timer);
       el.classList.add("done");
       enter($(currentFile() || hiddenAt(location.hash) ? "view-file" : "view-home"));
       setTimeout(function () { el.hidden = true; }, 450);
@@ -871,11 +871,21 @@
     el.addEventListener("click", close);
     document.addEventListener("keydown", close, true);
 
-    timer = setInterval(function () {
-      shown += 3;
+    // Speed of the start-up screen: raise TYPE_MS or LINE_MS to slow it down.
+    var TYPE_MS = 22;    // wait between keystrokes (two characters each)
+    var LINE_MS = 170;   // extra wait at the end of every line
+
+    function tick() {
+      if (closed) return;
+      var lineEnd = text.indexOf("\n", shown);
+      if (lineEnd < 0) lineEnd = text.length;
+      var atEnd = shown + 2 >= lineEnd;
+      shown = atEnd ? Math.min(lineEnd + 1, text.length) : shown + 2;
       out.textContent = text.slice(0, shown) + "█";
-      if (shown >= text.length) { clearInterval(timer); setTimeout(close, pause); }
-    }, 16);
+      if (shown >= text.length) { timer = setTimeout(close, pause); return; }
+      timer = setTimeout(tick, atEnd ? LINE_MS : TYPE_MS);
+    }
+    tick();
   }
 
   /* ---------- Setting up ---------- */
