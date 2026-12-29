@@ -218,35 +218,22 @@ CODEX.files = [
     title: "Core Tenets (OOC)",
     body: `
       These are out-of-character expectations for everyone playing in the faction.
-      The server rules always apply and always come first. This file only picks
-      out the ones that matter most day to day. Read the full server rules as well.
+      The server rules always apply and always come first. This file does not
+      repeat them. It only covers what is particular to the Brotherhood.
 
-      ## Conduct
+      ## Playing the Brotherhood
 
-      - Be respectful. No racism, homophobia or toxic behaviour, in character or out.
-      - Respect staff decisions. Take disagreements up afterwards through the proper channels.
-      - No erotic roleplay of any kind.
-      - All characters must be 18 or older.
-      - Keep in-character matters in character, and keep sensitive IC information out of OOC chat.
-
-      ## Roleplay
-
-      - No metagaming. Your character knows only what they learned in character.
-      - No powergaming, and no using the rules to wriggle out of a roleplay situation.
-      - Roleplay comes before combat. No one is killed on sight without proper escalation,
-        unless the server rules make them kill-on-sight.
-      - Follow FearRP, the New Life Rule and the mugging rules exactly as the server sets them.
-      - Go easy on new players (level 10 or lower). They may not be mugged, tech
-        mugged, branded or enslaved.
-      - Play the Brotherhood as the Brotherhood. As a core faction we are hostile to
-        the other core factions.
+      - Play the Brotherhood as the Brotherhood. Its doctrine, its distrust of
+        outsiders and its chain of command are not optional flavour.
+      - As a core faction we are hostile to the other core factions: the NCR,
+        Caesar's Legion and the Enclave Remnants.
+      - Stay in character while on duty, and keep in-character conflict in character.
 
       ## Faction property
 
       - Faction armor and branded equipment are never sold, gifted or put on the Black Market.
-      - No moving items or caps between your own characters.
       - Leaving the faction with its equipment is a defection, and needs Management
-        approval beforehand. So does any attempt to remove a faction leader.
+        approval beforehand.
 
       ## Faction matters
 
@@ -296,9 +283,6 @@ CODEX.files = [
       ## Promotion
 
       [[How are promotions earned? Who can promote whom? Any time-in-rank or training requirements?]]
-
-      (OOC) The server limits a core faction to 7 High Command and 15 Officers.
-      No one may be made to fill in a recruitment application in order to rank up.
     `
   },
 
@@ -393,7 +377,6 @@ CODEX.files = [
       ## Who may be recruited
 
       - The candidate must be human and free of mutation.
-      - The candidate must be an adult. (OOC: all characters on the server are 18 or older.)
       - The candidate must come willingly and must not be bound by oath to another faction.
       - The candidate must be judged sound of mind and able to follow orders.
       - [[Any other requirements: background, interview...]]
@@ -460,7 +443,6 @@ CODEX.files = [
       - Prescriptions are recorded in [[where?]] so that any superior can check them.
       - Using a chem outside of a prescription is treated as recreational use. See the file on Chems.
       - A Scribe who prescribes carelessly answers for the result.
-      - No chem is ever given to anyone by force, member or outsider.
     `
   },
 
@@ -491,7 +473,6 @@ CODEX.files = [
         are judged to be addicted to or obsessed with the pastime, you will be
         investigated and banned from gambling.
       - Brotherhood equipment and technology are never to be used as a stake.
-      - Pay what you lose. (OOC: under server rules, failing to honour a bet can get your character perma-killed.)
     `
   },
 
@@ -566,13 +547,9 @@ CODEX.files = [
         inventory and bags.
       - Weapons and armor can only be taken if they are unequipped. You cannot make
         someone unequip them, unless the item is branded to the Brotherhood.
-      - The normal mugging rules apply: the person must be restrained under FearRP
-        or knocked out and bound, blindfolds come off, and the same person cannot
-        be mugged again for 30 minutes.
+      - The server's normal mugging rules apply on top of these.
       - Release the person when you are done. They may not be killed afterwards.
         The one exception is that ghouls and mutants may be killed after being tech mugged.
-      - New players (level 10 or lower) and players who are AFK in their spawn may
-        not be tech mugged.
 
       ## What may be confiscated
 
