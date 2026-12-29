@@ -48,7 +48,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--fg);
-  font-family: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo,
+  font-family: "Share Tech Mono", "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo,
                "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
   font-size: 17px;
   line-height: 1.7;
