@@ -917,9 +917,10 @@ CODEX.files = [
       ## The orders
 
       - **Scribes** keep, study and copy the Brotherhood's knowledge. They run
-        research, maintain the archives and treat the wounded.
-      - **Knights** build, repair and maintain the Brotherhood's equipment, and form
-        the bulk of its fighting strength.
+        research, build the Brotherhood's equipment, maintain the archives and the
+        armory, and treat the wounded.
+      - **Knights** form the bulk of the Brotherhood's fighting strength. They carry
+        its arms into the field and keep their own issued equipment in working order.
       - **Paladins** are the Brotherhood's elite soldiers, trusted with its best
         armor and its hardest tasks. They also keep the Brotherhood's discipline:
         punishment, courts martial and the enforcement of the Codex are theirs.
