@@ -94,7 +94,7 @@
 
   // The quiet mains hum of an old monitor.
   function setHum(on) {
-    if (!on) { if (hum) { hum.gain.gain.setTargetAtTime(0, audio.currentTime, 0.1); } return; }
+    if (!on) { if (hum) { hum.gain.gain.setTargetAtTime(0, audio.currentTime, 0.1); } setBuzz(); return; }
     if (!startAudio()) return;
     if (!hum) {
       var gain = audio.createGain();
@@ -111,6 +111,7 @@
       hum = { gain: gain };
     }
     hum.gain.gain.setTargetAtTime(0.007, audio.currentTime, 0.4);
+    setBuzz();
   }
 
   // One burst of filtered static: pitch in Hz, length in seconds.
@@ -151,6 +152,86 @@
     osc.connect(gain).connect(audio.destination);
     osc.start(t);
     osc.stop(t + length + 0.02);
+  }
+
+  /* ----- The broken terminal: extra sounds for the hidden Outcast colours ----- */
+
+  // A handful of sharp pops, like a loose connection sparking.
+  function crackle(count, when) {
+    for (var k = 0; k < count; k++) {
+      clack(2500 + Math.random() * 6500, 0.004 + Math.random() * 0.012, 0.12 + Math.random() * 0.3,
+        (when || 0) + Math.random() * 0.16, 0.6);
+    }
+  }
+
+  // A rough electrical buzz that stutters on and off.
+  function zap(length, volume, when) {
+    var osc = audio.createOscillator(), filter = audio.createBiquadFilter(), gain = audio.createGain();
+    var t = audio.currentTime + (when || 0);
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(70 + Math.random() * 90, t);
+    osc.frequency.linearRampToValueAtTime(45 + Math.random() * 60, t + length);
+    filter.type = "bandpass";
+    filter.frequency.value = 900 + Math.random() * 1400;
+    filter.Q.value = 0.8;
+    for (var s = 0; s < length; s += 0.011) {      // chop it into uneven pieces
+      gain.gain.setValueAtTime(Math.random() < 0.35 ? 0 : volume * (0.4 + Math.random() * 0.6), t + s);
+    }
+    gain.gain.setValueAtTime(0, t + length);
+    osc.connect(filter).connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + length + 0.02);
+  }
+
+  // What gets added on top of each ordinary sound while the terminal is broken.
+  function broken(kind) {
+    if (kind === "type") {
+      if (Math.random() < 0.14) crackle(1);
+      if (Math.random() < 0.03) zap(0.05, 0.05);
+    } else if (kind === "hover") {
+      if (Math.random() < 0.5) crackle(1);
+    } else if (kind === "button") {
+      crackle(4); zap(0.09, 0.07, 0.02);
+    } else if (kind === "page" || kind === "back") {
+      zap(0.16 + Math.random() * 0.12, 0.09, 0.03); crackle(7); thump(70, 0.18, 0.2, 0.05);
+    } else if (kind === "done") {               // the beep sags and dies
+      blip(830, 0.09, 0.05, 0.2); blip(410, 0.3, 0.04, 0.3); crackle(3, 0.2);
+    } else if (kind === "tear") {
+      zap(0.07 + Math.random() * 0.08, 0.06); if (Math.random() < 0.6) crackle(3);
+    } else if (kind === "shatter") {            // switching the broken terminal on
+      thump(90, 0.5, 0.5); zap(0.5, 0.12, 0.02); crackle(26); crackle(14, 0.25);
+      clack(5200, 0.5, 0.35, 0, 0.5); clack(8200, 0.9, 0.18, 0.05, 0.4);
+    }
+  }
+
+  // The hum of the broken set: a harsher buzz that surges, cuts out and sparks.
+  var buzz = null;
+  function setBuzz() {
+    var on = outcast && state.sound === "on";
+    if (!audio || (!on && !buzz)) return;
+    if (!buzz) {
+      var osc = audio.createOscillator(), filter = audio.createBiquadFilter(), gain = audio.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.value = 50;
+      filter.type = "lowpass";
+      filter.frequency.value = 700;
+      gain.gain.value = 0;
+      osc.connect(filter).connect(gain).connect(audio.destination);
+      osc.start();
+      buzz = { gain: gain, osc: osc, timer: 0 };
+    }
+    clearInterval(buzz.timer);
+    if (!on) { buzz.gain.gain.setTargetAtTime(0, audio.currentTime, 0.05); return; }
+    buzz.timer = setInterval(function () {
+      if (document.hidden) { buzz.gain.gain.setTargetAtTime(0, audio.currentTime, 0.05); return; }
+      var r = Math.random();
+      buzz.gain.gain.setTargetAtTime(r < 0.12 ? 0.03 : r < 0.3 ? 0.001 : 0.011, audio.currentTime, 0.02);
+      buzz.osc.frequency.setTargetAtTime(r < 0.12 ? 58 : 50, audio.currentTime, 0.03);
+      try {
+        if (Math.random() < 0.07) crackle(1 + Math.floor(Math.random() * 3));
+        if (Math.random() < 0.012) zap(0.08 + Math.random() * 0.1, 0.05);
+      } catch (e) {}
+    }, 130);
   }
 
   // The soft rush of the drive that runs underneath while a file types out.
@@ -195,8 +276,13 @@
         var src = audio.createBufferSource(), g = audio.createGain();
         src.buffer = own[Math.floor(Math.random() * own.length)];
         g.gain.value = 0.5;
+        if (outcast) {                            // off-speed, and now and then a key does not sound at all
+          if (kind === "type" && Math.random() < 0.15) return;
+          src.playbackRate.value = 0.55 + Math.random() * 0.75;
+        }
         src.connect(g).connect(audio.destination);
         src.start();
+        if (outcast) broken(kind);
         return;
       }
 
@@ -224,6 +310,7 @@
         blip(880, 0.08, 0.05, 0);
         blip(1320, 0.08, 0.05, 0.09);
       }
+      if (outcast) broken(kind);
     } catch (e) { console.warn("Codex sound:", e); }
   }
 
@@ -260,9 +347,11 @@
     return '<svg class="mark" viewBox="0 0 ' + (n * 12) + ' 12" aria-hidden="true">' + out + "</svg>";
   }
 
-  // (Names used to be struck out in the Outcast colours. They are now swapped
-  // for other words instead, below, so this leaves the text as it is.)
-  function strike(html) { return html; }
+  // The Maxson name is blacked out in the hidden Outcast colours (the praise
+  // lines are swapped to Bob instead, further down).
+  function strike(html) {
+    return html.replace(/((?:Arthur |Roger )?Maxson)(?! Black)(?![^<]*>)/g, '<span class="oc">$1</span>');
+  }
 
   // In the hidden Outcast colours some words are swapped. Both versions are
   // put in the page and the styles show one or the other.
@@ -690,7 +779,10 @@
     $("cover-org").innerHTML = outcastWords(escapeHtml(settings.coverLine));
     $("cover-title").textContent = settings.title;
     $("cover-motto").innerHTML = outcastWords(strike(escapeHtml(settings.motto)));
-    $("cover-credits").innerHTML = inline(settings.credits);
+    // one span per line, so each line can be blacked out in the Outcast colours
+    $("cover-credits").innerHTML = settings.credits.split("\n").map(function (line) {
+      return '<span class="credit-line">' + inline(line) + "</span>";
+    }).join("\n");
     $("ftr-right").textContent = settings.footerRight;
     $("ftr-uplink").innerHTML = strike(escapeHtml(settings.footerUplink || "")).replace(/\[(.+?)\]/g, '<span class="alert">[$1]</span>');
 
@@ -713,11 +805,12 @@
       outcast = !outcast;
       save("outcast", outcast ? "on" : "off");
       applyState();
-      sound("done");
+      setBuzz();
+      sound(outcast ? "shatter" : "done");
     });
 
     $("btn-color").addEventListener("click", function () {
-      if (outcast) { outcast = false; save("outcast", "off"); applyState(); sound("button"); return; }
+      if (outcast) { outcast = false; save("outcast", "off"); applyState(); setBuzz(); sound("button"); return; }
       state.color = COLORS[(COLORS.indexOf(state.color) + 1) % COLORS.length];
       save("color", state.color);
       applyState();
@@ -827,7 +920,7 @@
     }
     (function tearLoop() {
       setTimeout(function () {
-        if (outcast && state.motion === "on" && !document.hidden) tearOnce(1 + Math.floor(Math.random() * 3));
+        if (outcast && state.motion === "on" && !document.hidden) { tearOnce(1 + Math.floor(Math.random() * 3)); sound("tear"); }
         tearLoop();
       }, 2500 + Math.random() * 5500);
     })();

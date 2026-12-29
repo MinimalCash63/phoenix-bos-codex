@@ -53,7 +53,13 @@
   --glow:   rgba(255, 70, 50, 0.4);
   --todo:   #ffd166;
 }
-#secret { -webkit-user-select: none; user-select: none; }
+/* Outcast colours: the Maxson name is blacked out */
+:root[data-color="outcast"] .oc { background: var(--fg); color: var(--fg); text-shadow: none; }
+:root[data-color="outcast"] .oc::selection { color: var(--bg); }
+/* Outcast colours: the credits are blacked out. Selecting them still copies the words. */
+:root[data-color="outcast"] .credit-line { background: var(--fg); color: var(--fg); text-shadow: none; }
+:root[data-color="outcast"] .credit-line::selection,
+:root[data-color="outcast"] .credit-line *::selection { color: var(--bg); }
 /* The Outcast emblem, cracks and static are switched off in the page itself
    and switched on here, so they can never show by accident. */
 :root[data-color="outcast"] .emblem.bos { display: none; }
