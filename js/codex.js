@@ -142,15 +142,22 @@
     if (on) {
       if (bed || state.sound !== "on" || !startAudio()) return;
       var src = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain();
-      src.buffer = noise;
+      var loop = clips.scroll && clips.scroll[0];   // your own looping sound, if one is listed
       src.loop = true;
-      filter.type = "bandpass";
-      filter.frequency.value = 1200;
-      filter.Q.value = 0.7;
-      gain.gain.value = 0.035;
-      src.connect(filter).connect(gain).connect(audio.destination);
+      if (loop) {
+        src.buffer = loop;
+        gain.gain.value = 0.5;
+        src.connect(gain).connect(audio.destination);
+      } else {
+        src.buffer = noise;
+        filter.type = "bandpass";
+        filter.frequency.value = 1200;
+        filter.Q.value = 0.7;
+        gain.gain.value = 0.035;
+        src.connect(filter).connect(gain).connect(audio.destination);
+      }
       src.start();
-      bed = { src: src, gain: gain };
+      bed = { src: src, gain: gain, own: !!loop };
     } else if (bed) {
       bed.gain.gain.setTargetAtTime(0, audio.currentTime, 0.02);
       bed.src.stop(audio.currentTime + 0.15);
@@ -163,6 +170,8 @@
     if (state.sound !== "on" || !startAudio()) return;
     try {
       if (audio.state === "suspended") audio.resume();
+
+      if (kind === "type" && bed && bed.own) return;   // the loop is already doing the typing
 
       var own = clips[kind];
       if (own && own.length) {

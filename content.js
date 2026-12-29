@@ -53,12 +53,34 @@ CODEX.settings = {
   credits:        "By Decree of Elder Titus\nCredited to Proctor Greyson Creed & Sentinel Maxson Black",
   footerRight:    "Scribe Archive // Read Only",    // bottom right
 
-  // Optional: your own sound recordings. Leave a list empty to use the
-  // built-in sound. Example:  type: ["sounds/key1.wav", "sounds/key2.wav"]
+  // Sound files. If a file listed here exists in the "sounds" folder, the
+  // site plays it. If it is missing, the built-in sound is used instead.
+  // Several files in one list means one is picked at random each time.
   sounds: {
-    type:   [],   // typing, while a file prints out
-    page:   [],   // opening a file
-    back:   [],   // going back to the directory
+    // one key press, while a file prints out
+    type: [
+      "sounds/ui_hacking_charsingle_01.wav",
+      "sounds/ui_hacking_charsingle_02.wav",
+      "sounds/ui_hacking_charsingle_03.wav",
+      "sounds/ui_hacking_charsingle_04.wav",
+      "sounds/ui_hacking_charsingle_05.wav",
+      "sounds/ui_hacking_charsingle_06.wav"
+    ],
+    // a looping sound to run under the print-out instead of single key presses
+    // (for example "sounds/ui_hacking_charscroll_lp.wav")
+    scroll: [],
+    // opening a file
+    page: [
+      "sounds/ui_hacking_charenter_01.wav",
+      "sounds/ui_hacking_charenter_02.wav",
+      "sounds/ui_hacking_charenter_03.wav"
+    ],
+    // going back to the directory
+    back: [
+      "sounds/ui_hacking_charenter_01.wav",
+      "sounds/ui_hacking_charenter_02.wav",
+      "sounds/ui_hacking_charenter_03.wav"
+    ],
     button: [],   // pressing a button
     hover:  [],   // moving over a directory line
     done:   []    // "copied" confirmation
