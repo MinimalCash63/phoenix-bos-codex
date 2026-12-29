@@ -573,7 +573,8 @@ CODEX.files = [
         effects are not ours to take.
       - A person who surrenders their technology peacefully is not to be harmed
         and is released at once.
-      - Everything of note that is confiscated is logged with the Scribes or the Quartermaster.
+      - Everything of note that is confiscated is logged with the Scribes or the
+        Quartermaster. Anything that is donated is logged in the donation channel.
 
       ## What may be confiscated
 
