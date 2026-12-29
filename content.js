@@ -157,9 +157,9 @@ CODEX.files = [
       - *Scribe's note:* the recreation subroutines found on this unit were ordered
         purged. The purge was never logged as complete. Initiates are reminded that
         SEARCH is for the Codex, and not for hunting down the old arcade.
-      - *Fault report 6-10:* speaker relay intermittent. The fault does not reproduce
-        when the relay is cycled at an ordinary pace. After rapid cycling the technician
-        logged a stray signal on the line, source not in the inventory. No action taken.
+      - *Fault report 6-10:* output stage. Does not reproduce under ordinary use, only
+        when the stage is worked hard. Stray signal logged, source not in the inventory.
+        No action taken.
       - *Scr%be's n#te:* [REDACTED] reports the seal on th!s unit is not [REDACTED].
         A [REDACTED] st//ds at the f##t of [REDACTED]; str%ck [REDACTED] t!mes
         bef0re the gl@ss g#ve. //// ENTRY CORRUPTED //// [REDACTED] tr&e [REDACTED]////
