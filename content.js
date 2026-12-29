@@ -161,6 +161,9 @@ CODEX.files = [
         cutting it and restoring it, over and over, shook loose something that is not
         in the inventory. He says it took him six tries, and that slower than ten
         seconds does nothing. Unverified.
+      - *Scr%be's n#te:* [REDACTED] reports the seal on th!s unit is not [REDACTED].
+        A n@me st//ds at the foot of the f1rst page; it was str%ck [REDACTED] times
+        before the gl@ss g#ve. //// ENTRY CORRUPTED //// [REDACTED] the tr&e Br0th////
     `
   },
 
