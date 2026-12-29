@@ -86,7 +86,7 @@
     show.innerHTML = "";
     // one above, three in a row, one below: [file, width / height, height in vh, widest in vw]
     var rows = [
-      [["img/unit-4.webp", 420 / 1093, 30, 30]],
+      [["img/unit-4.webp?v=3", 420 / 1093, 30, 30]],
       [["img/unit-1.webp", 768 / 1040, 40, 28], ["img/unit-2.webp", 1018 / 1204, 40, 28], ["img/unit-3.webp", 847 / 1405, 40, 28]],
       [["img/unit-5.webp", 1242 / 518, 21, 80]]
     ];
