@@ -144,7 +144,8 @@
 
   function typeOut(root) {
     finishTyping();
-    if (state.motion !== "on") return;
+    // No typing when motion is off, or when the tab is in the background.
+    if (state.motion !== "on" || document.hidden) return;
 
     // Empty every piece of text, then put it back a few letters at a time.
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);

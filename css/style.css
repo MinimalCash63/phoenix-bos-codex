@@ -265,3 +265,7 @@ mark.todo {
   .bar-right { gap: 1rem; }
   .directory ol { padding-left: 0; }
 }
+
+/* ---------- Selecting text to copy ---------- */
+
+::selection { background: var(--fg); color: var(--bg); text-shadow: none; }
