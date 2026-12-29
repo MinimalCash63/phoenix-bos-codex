@@ -265,6 +265,56 @@
     return html.replace(/(Arthur Maxson|Roger Maxson|Utah Chapter|Lost Hills)(?![^<]*>)/gi, '<span class="oc">$1</span>');
   }
 
+  // In the hidden Outcast colours some words are swapped. Both versions are
+  // put in the page and the styles show one or the other.
+  function swap(orig, alt) {
+    return '<span class="oc-orig">' + orig + '</span><span class="oc-alt">' + alt + "</span>";
+  }
+
+  // Praise goes to Bob. Each entry is the words before the name, the name as
+  // written, and the words after it.
+  var PRAISE = [
+    ["Honour ", "Arthur Maxson", ""],
+    ["honours ", "him", ""],
+    ["the one ", "Roger Maxson", " gave us"],
+    ["as ", "Roger Maxson", " founded it"]
+  ];
+
+  // Brotherhood words become the Outcasts' own. Longer phrases come first.
+  var OUTCAST_WORDS = [
+    ["Brotherhood of Steel", "Brotherhood Outcasts"],
+    ["Brothers and Sisters", "Outcasts"],
+    ["Brother or Sister", "Outcast"],
+    ["Brother and Sister", "Outcast"],
+    ["The Brotherhood's", "The Outcasts'"],
+    ["the Brotherhood's", "the Outcasts'"],
+    ["The Brotherhood", "The Outcasts"],
+    ["the Brotherhood", "the Outcasts"],
+    ["Brotherhood", "Outcast"],
+    ["Elders", "Protectors"], ["Elder", "Protector"],
+    ["Paladins", "Defenders"], ["Paladin", "Defender"],
+    ["Knights", "Outcasts"], ["Knight", "Outcast"],
+    ["Scribes", "Specialists"], ["Scribe", "Specialist"], ["Scribal", "Specialist"],
+    ["Chapters", "Detachments"], ["Chapter", "Detachment"],
+    ["chapters", "detachments"], ["chapter", "detachment"]
+  ];
+  var outcastMap = {}, outcastRe = new RegExp(
+    "\\b(" + OUTCAST_WORDS.map(function (w) {
+      outcastMap[w[0]] = w[1];
+      return (/^chapter/i.test(w[0]) ? "(?<!Utah )" : "") + w[0];   // "Utah Chapter" is struck out instead
+    }).join("|") +
+    ")\\b(?! Lyons)(?![^<]*>)", "g");
+
+  function outcastWords(html) {
+    PRAISE.forEach(function (p) {
+      var words = function (s) { return s.replace(/ /g, "\\s+"); };
+      // the name may already be wrapped by strike()
+      html = html.replace(new RegExp("(" + words(p[0]) + ')(?:<span class="oc">)?' + words(p[1]) + "(?:</span>)?(?=" + words(p[2]) + ")", "g"),
+        function (whole, before) { return before + swap(p[1], "Bob"); });
+    });
+    return html.replace(outcastRe, function (word) { return swap(word, outcastMap[word]); });
+  }
+
   function inline(s) {
     return strike(escapeHtml(s)
       .replace(/\(\((\w+) (\d)\)\)/g, rankMark)
@@ -345,7 +395,7 @@
         html.push("<p>" + collect(isPlain).map(inline).join(" ") + "</p>");
       }
     }
-    return html.join("\n");
+    return outcastWords(html.join("\n"));
   }
 
   /* ---------- Typewriter ---------- */
@@ -475,7 +525,7 @@
     $("view-file").hidden = false;
     enter($("view-file"));
 
-    $("file-title").textContent = pad(n) + " / " + file.title;
+    $("file-title").innerHTML = pad(n) + " / " + outcastWords(escapeHtml(file.title));
     showMeta(file, pad(n), "INITIATE");
     $("file-body").innerHTML = render(file.body);
 
@@ -504,7 +554,7 @@
     $("view-file").hidden = false;
     enter($("view-file"));
 
-    $("file-title").textContent = (p ? pad(p) + ".A" : "--") + " / " + file.title;
+    $("file-title").innerHTML = (p ? pad(p) + ".A" : "--") + " / " + outcastWords(escapeHtml(file.title));
     showMeta(file, p ? pad(p) + ".A" : "--", "RECRUITER");
     $("file-body").innerHTML = render(file.body);
 
@@ -563,7 +613,7 @@
 
   function copyFile() {
     finishTyping();
-    var text = $("file-title").textContent + "\n\n" + $("file-body").innerText.trim() + "\n";
+    var text = $("file-title").innerText + "\n\n" + $("file-body").innerText.trim() + "\n";
     var done = function (ok) {
       $("btn-copy").textContent = ok ? "[ COPIED ]" : "[ SELECT AND COPY BY HAND ]";
       sound(ok ? "done" : "button");
@@ -638,9 +688,9 @@
   function setup() {
     $("hdr-name").innerHTML = strike(escapeHtml(settings.headerName));
     $("hdr-terminal").textContent = settings.headerTerminal;
-    $("cover-org").textContent = settings.coverLine;
+    $("cover-org").innerHTML = outcastWords(escapeHtml(settings.coverLine));
     $("cover-title").textContent = settings.title;
-    $("cover-motto").innerHTML = strike(escapeHtml(settings.motto));
+    $("cover-motto").innerHTML = outcastWords(strike(escapeHtml(settings.motto)));
     $("cover-credits").innerHTML = inline(settings.credits);
     $("ftr-right").textContent = settings.footerRight;
     $("ftr-uplink").innerHTML = strike(escapeHtml(settings.footerUplink || "")).replace(/\[(.+?)\]/g, '<span class="alert">[$1]</span>');
@@ -648,7 +698,7 @@
     $("dir-list").innerHTML = files.map(function (file, i) {
       var heading = file.section ? '<li class="sec" style="--i:' + i + '">' + escapeHtml(file.section) + "</li>" : "";
       return heading + '<li style="--i:' + i + '"><a href="#' + (i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
-        escapeHtml(file.title) + '<span class="hit"></span></a></li>';
+        outcastWords(escapeHtml(file.title)) + '<span class="hit"></span></a></li>';
     }).join("");
 
     // The secret switch. Six quick clicks on "Maxson" in the credits turn the

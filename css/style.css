@@ -57,9 +57,13 @@
 /* The Outcast emblem, cracks and static are switched off in the page itself
    and switched on here, so they can never show by accident. */
 :root[data-color="outcast"] .emblem.bos { display: none; }
-:root[data-color="outcast"] .emblem.outcast,
+:root[data-color="outcast"] .emblem.outcast { display: inline !important; }   /* inline keeps it centred */
 :root[data-color="outcast"] .cracks,
 :root[data-color="outcast"] .static { display: block !important; }
+/* Outcast colours: other words stand in (Bob, and the Outcasts' own names) */
+.oc-alt { display: none; }
+:root[data-color="outcast"] .oc-orig { display: none; }
+:root[data-color="outcast"] .oc-alt { display: inline; }
 /* Outcast colours: certain names are struck out */
 :root[data-color="outcast"] .oc { background: var(--fg); color: var(--fg); text-shadow: none; }
 :root[data-color="outcast"] .oc::selection { color: var(--bg); }
@@ -91,29 +95,6 @@
 @keyframes static {
   0% { transform: translate(0, 0); } 17% { transform: translate(-37px, 22px); } 34% { transform: translate(51px, -44px); }
   51% { transform: translate(-18px, -61px); } 68% { transform: translate(63px, 35px); } 85% { transform: translate(-55px, 48px); }
-}
-.cracks { display: none; }
-/* Outcast colours: certain names are struck out */
-:root[data-color="outcast"] .oc { background: var(--fg); color: var(--fg); text-shadow: none; }
-:root[data-color="outcast"] .oc::selection { color: var(--bg); }
-/* Outcast colours: a failing screen. Heavy flicker, and a brief tear now and then. */
-:root[data-color="outcast"] .motion .screen {
-  animation: flicker-hard 2.3s steps(1) infinite, tear 6.5s steps(1) infinite;
-}
-@keyframes flicker-hard {
-  0%, 100% { opacity: 1; }
-  7%  { opacity: 0.55; }  9%  { opacity: 1; }
-  23% { opacity: 0.8; }   24% { opacity: 0.4; }  26% { opacity: 1; }
-  48% { opacity: 0.7; }   50% { opacity: 1; }
-  71% { opacity: 0.35; }  72% { opacity: 0.9; }  74% { opacity: 0.6; }  76% { opacity: 1; }
-  90% { opacity: 0.75; }  92% { opacity: 1; }
-}
-@keyframes tear {
-  0%, 100% { transform: none; clip-path: none; }
-  58%   { transform: translateX(-22px) skewX(-8deg); clip-path: inset(18% 0 56% 0); }
-  59.2% { transform: translateX(16px);  clip-path: inset(46% 0 22% 0); }
-  60.4% { transform: translateX(-8px) skewX(4deg); clip-path: inset(0 0 70% 0); }
-  61.6% { transform: none; clip-path: none; }
 }
 .cracks {                            /* cracked glass over the whole screen */
   position: fixed;
