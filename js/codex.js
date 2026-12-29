@@ -492,7 +492,9 @@
   function search() {
     var q = $("dir-search").value.trim().toLowerCase();
     var shown = 0;
-    document.querySelectorAll("#dir-list li").forEach(function (li, i) {
+    // Group headings are hidden while searching.
+    document.querySelectorAll("#dir-list li.sec").forEach(function (li) { li.hidden = q !== ""; });
+    document.querySelectorAll("#dir-list li:not(.sec)").forEach(function (li, i) {
       var count = q ? searchText[i].split(q).length - 1 : 0;
       li.hidden = q !== "" && count === 0;
       li.querySelector(".hit").textContent = count ? "(" + count + (count === 1 ? " match)" : " matches)") : "";
@@ -585,7 +587,8 @@
     $("ftr-right").textContent = settings.footerRight;
 
     $("dir-list").innerHTML = files.map(function (file, i) {
-      return '<li style="--i:' + i + '"><a href="#' + (i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
+      var heading = file.section ? '<li class="sec" style="--i:' + i + '">' + escapeHtml(file.section) + "</li>" : "";
+      return heading + '<li style="--i:' + i + '"><a href="#' + (i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
         escapeHtml(file.title) + '<span class="hit"></span></a></li>';
     }).join("");
 

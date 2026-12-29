@@ -43,6 +43,11 @@
            hidden: true,
            parent: "Recruitment",
 
+       To start a new group in the directory, add this line under the title
+       of the first file in the group:
+
+           section: "Technology",
+
        [[Anything in double square brackets]] shows up highlighted on
        the site. These mark the bits that still need filling in.
        Search this file for [[ to find them all.
@@ -101,6 +106,7 @@ CODEX.files = [
   /* ---------------------------------------------------------- 01 */
   {
     title: "How to Read This Terminal",
+    section: "Orientation",   // heading shown above this file in the directory
     body: `
       ## Finding your way
 
@@ -131,7 +137,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- added */
+  /* ---------------------------------------------------------- 02 */
   {
     title: "Glossary",
     body: `
@@ -173,13 +179,13 @@ CODEX.files = [
       | Branding | Marking a weapon with the chapter's brand and entering it in the Scribes' catalogue. |
       | Tech recycler | A faction machine. Its list decides what may be confiscated in a tech mugging. |
       | Tech mugging | The confiscation of dangerous technology from outsiders. See {{Tech Mugging}}. |
-      | Prescription | A Scribe's written permission to use a controlled chem. See {{Scribal Prescriptions}}. |
+      | Prescription | A Scribe's written permission to use a controlled chem. See {{Chems and Prescriptions}}. |
       | Stash | Your personal storage. |
       | Black Market | The server's player-to-player market. |
     `
   },
 
-  /* ---------------------------------------------------------- 02 */
+  /* ---------------------------------------------------------- 03 */
   {
     title: "Introduction",
     body: `
@@ -217,7 +223,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 03 */
+  /* ---------------------------------------------------------- 04 */
   {
     title: "History of the Brotherhood",
     body: `
@@ -326,9 +332,27 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 04 */
+  /* ---------------------------------------------------------- 05 */
+  {
+    title: "The Future of Utah",
+    body: `
+      We seek to bring order back to the wasteland and to give it some measure of
+      stability, but that is not our sworn duty.
+
+      Our duty is the one Roger Maxson gave us: to gather the technology of the
+      old world and keep it from those who would repeat its mistakes. Where order
+      serves that duty, we will build it; where it does not, we will not spend
+      Brotherhood lives chasing it.
+
+      Utah is ours to hold. What the wasteland makes of the peace we leave behind
+      us is the wasteland's own affair.
+    `
+  },
+
+  /* ---------------------------------------------------------- 06 */
   {
     title: "Recruitment",
+    section: "Joining",   // heading shown above this file in the directory
     body: `
       **CLASS:** Procedure // **APPLIES TO:** Recruiters // **STATUS:** In force
 
@@ -430,8 +454,8 @@ CODEX.files = [
 
       - **Chems.** Every pre-war chem is permitted. Every post-war chem is
         forbidden, Jet and its variants included. Psycho, Buffout and Daytripper
-        need a prescription from a Senior Scribe or above. See {{Chems}} and
-        {{Scribal Prescriptions}}.
+        need a prescription from a Senior Scribe or above. See
+        {{Chems and Prescriptions}}.
       - **Duty.** No disobedience and no dereliction of duty.
       - **Loyalty.** No association with hostile groups or people.
       - **Voice.** (OOC) All members must be in voice chat while on duty.
@@ -525,7 +549,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 05 */
+  /* ---------------------------------------------------------- 07 */
   {
     title: "Our Oath",
     body: `
@@ -548,7 +572,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- added */
+  /* ---------------------------------------------------------- 08 */
   {
     title: "Initiate Quick Reference",
     body: `
@@ -569,7 +593,7 @@ CODEX.files = [
          gifted or lent. Losing your armor or designated weapons is a Capital
          offence. See {{The Sanctity of Technology}}.
       7. **No post-war chems.** Pre-war chems are permitted. Psycho, Buffout and
-         Daytripper need a prescription. See {{Chems}}.
+         Daytripper need a prescription. See {{Chems and Prescriptions}}.
       8. **No alcohol on duty, and no gambling without a pass.** See
          {{Gambling/Alcohol}}.
       9. **Do not discuss relations.** Only Officers may discuss relations with
@@ -579,9 +603,10 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 06 */
+  /* ---------------------------------------------------------- 09 */
   {
     title: "Core Tenets (IC)",
+    section: "Doctrine and Structure",   // heading shown above this file in the directory
     body: `
       These are the beliefs every member is expected to hold and act on in character.
 
@@ -607,7 +632,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 07 */
+  /* ---------------------------------------------------------- 10 */
   {
     title: "Core Tenets (OOC)",
     body: `
@@ -631,7 +656,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 08 */
+  /* ---------------------------------------------------------- 11 */
   {
     title: "Divisions and Ranks",
     body: `
@@ -680,7 +705,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 09 */
+  /* ---------------------------------------------------------- 12 */
   {
     title: "The Chains That Bind",
     body: `
@@ -720,7 +745,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 10 */
+  /* ---------------------------------------------------------- 13 */
   {
     title: "Customs and Address",
     body: `
@@ -761,9 +786,10 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 11 */
+  /* ---------------------------------------------------------- 14 */
   {
     title: "The Sanctity of Technology",
+    section: "Technology",   // heading shown above this file in the directory
     body: `
       **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -783,14 +809,6 @@ CODEX.files = [
         Black Market.
       - Never leave technology behind in the field if it can be carried or destroyed.
       - Hand in anything recovered. It belongs to the Brotherhood, not to its finder.
-    `
-  },
-
-  /* ---------------------------------------------------------- 12 */
-  {
-    title: "Technological Authority",
-    body: `
-      **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
       ## Who decides
 
@@ -816,7 +834,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 13 */
+  /* ---------------------------------------------------------- 15 */
   {
     title: "Tech Mugging",
     body: `
@@ -862,9 +880,10 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 14 */
+  /* ---------------------------------------------------------- 16 */
   {
     title: "Abominations",
+    section: "In the Field",   // heading shown above this file in the directory
     body: `
       **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -892,7 +911,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 15 */
+  /* ---------------------------------------------------------- 17 */
   {
     title: "Foreign Policy",
     body: `
@@ -923,7 +942,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- added */
+  /* ---------------------------------------------------------- 18 */
   {
     title: "Rules of Engagement and Patrols",
     body: `
@@ -954,7 +973,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- added */
+  /* ---------------------------------------------------------- 19 */
   {
     title: "If You Are Captured",
     body: `
@@ -981,9 +1000,10 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 16 */
+  /* ---------------------------------------------------------- 20 */
   {
-    title: "Chems",
+    title: "Chems and Prescriptions",
+    section: "Conduct and Judgement",   // heading shown above this file in the directory
     body: `
       **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -1016,10 +1036,24 @@ CODEX.files = [
       | Buffout | Combat | Prescription only |
       | Daytripper | Crafting and looting | Prescription only |
 
-      - Psycho, Buffout and Daytripper are highly addictive. They may only be
-        carried or used by a member who holds a prescription.
-      - Using any of the three without one is treated as misuse of chems.
-      - See {{Scribal Prescriptions}}.
+      ## Prescriptions
+
+      Psycho, Buffout and Daytripper are highly addictive, and are controlled
+      for that reason. A prescription is a permission slip: one member, one
+      controlled chem, one stated purpose.
+
+      | Chem | May be prescribed for |
+      | Daytripper | Crafting and looting |
+      | Psycho | Combat |
+      | Buffout | Combat |
+
+      - No member may carry or use a controlled chem without a prescription.
+      - Only a Senior Scribe or above may write a prescription.
+      - Every prescription is recorded in the Scribes' dedicated prescriptions
+        channel, so that any superior can check it.
+      - Using a chem without a prescription, or outside it, is treated as
+        misuse of chems.
+      - A Scribe who prescribes carelessly answers for the result.
 
       ## Forbidden: post-war chems
 
@@ -1038,31 +1072,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 17 */
-  {
-    title: "Scribal Prescriptions",
-    body: `
-      **CLASS:** Procedure (IC) // **APPLIES TO:** All members // **STATUS:** In force
-
-      A prescription is a permission slip: one member, one controlled chem, one
-      stated purpose.
-
-      | Chem | May be prescribed for |
-      | Daytripper | Crafting and looting |
-      | Psycho | Combat |
-      | Buffout | Combat |
-
-      - Psycho, Buffout and Daytripper are prescription-only. No member may carry
-        or use them without one.
-      - Only a Senior Scribe or above may write a prescription.
-      - Every prescription is recorded in the Scribes' dedicated prescriptions
-        channel, so that any superior can check it.
-      - Using a chem outside its prescription is treated as misuse. See the file on Chems.
-      - A Scribe who prescribes carelessly answers for the result.
-    `
-  },
-
-  /* ---------------------------------------------------------- 18 */
+  /* ---------------------------------------------------------- 21 */
   {
     title: "Gambling/Alcohol",
     body: `
@@ -1092,7 +1102,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 19 */
+  /* ---------------------------------------------------------- 22 */
   {
     title: "Judgement and Penance",
     body: `
@@ -1176,22 +1186,5 @@ CODEX.files = [
       - Taking faction equipment back from a discharged member needs a reason that staff approve.
     `
   },
-
-  /* ---------------------------------------------------------- 20 */
-  {
-    title: "The Future of Utah",
-    body: `
-      We seek to bring order back to the wasteland and to give it some measure of
-      stability, but that is not our sworn duty.
-
-      Our duty is the one Roger Maxson gave us: to gather the technology of the
-      old world and keep it from those who would repeat its mistakes. Where order
-      serves that duty, we will build it; where it does not, we will not spend
-      Brotherhood lives chasing it.
-
-      Utah is ours to hold. What the wasteland makes of the peace we leave behind
-      us is the wasteland's own affair.
-    `
-  }
 
 ];

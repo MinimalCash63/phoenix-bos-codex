@@ -226,6 +226,15 @@ button:focus-visible, a:focus-visible {
 
 .directory ol { list-style: none; margin: 0; padding: 0; }
 .directory li[hidden] { display: none; }
+.directory li.sec {                 /* group heading in the directory */
+  margin: 1.2rem 0 0.3rem;
+  padding-left: 0.6rem;
+  color: var(--dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.directory li.sec:first-child { margin-top: 0; }
 .directory li a {
   position: relative;
   display: block;
