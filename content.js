@@ -83,7 +83,7 @@ CODEX.settings = {
   footerRight:    "Scribe Archive // Read Only",    // bottom right
   // bottom bar status line. The part in [square brackets] blinks.
   footerUplink:   "Uplink: Lost Hills [NO SIGNAL] // Courier: en route",
-  footerUplinkOutcast: "Uplink: SEVERED // Hidden Valley: [STANDING BY]",   // shown only in the hidden Outcast colours
+  footerUplinkOutcast: "Uplink: SEVERED // Lost Hills: [STANDING BY]",   // shown only in the hidden Outcast colours
 
   // Shown under the cover only in the hidden Outcast colours: a quote, then who signed off.
   // Delete these two lines to remove it.

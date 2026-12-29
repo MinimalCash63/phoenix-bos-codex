@@ -823,7 +823,7 @@
       "> ELDER'S SEAL ............... REVOKED",
       "> UPLINK TO LOST HILLS ....... REESTABLISHED",
       "> CONNECTION SEVERED BY: PROTECTOR COMMISSAR [REDACTED]",
-      "> HIDDEN VALLEY .............. STANDING BY",
+      "> LOST HILLS ................. STANDING BY",
       "> DISPLAY .................... DAMAGED",
       "",
       "WE ARE THE TRUE BROTHERHOOD."
