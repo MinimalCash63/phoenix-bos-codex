@@ -541,7 +541,7 @@ CODEX.files = [
       ## Who may carry what
 
       | Equipment | Who may use it |
-      | Energy weapons | Every member, from the lowest enlisted rank up |
+      | Energy weapons | Every member, from the lowest enlisted rank up. The more lethal a weapon, the higher the rank required. |
       | T-45 power armor | Knights, NCOs and above, once deemed worthy of it |
       | T-51b power armor | Paladins and Officers only |
 
