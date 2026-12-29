@@ -105,7 +105,7 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 01 */
   {
-    title: "How to Read This Terminal",
+    title: "Operating This Terminal",
     section: "Orientation",   // heading shown above this file in the directory
     body: `
       ## Finding your way
@@ -139,7 +139,7 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 02 */
   {
-    title: "Glossary",
+    title: "Lexicon",
     body: `
       **CLASS:** Reference (OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -163,7 +163,7 @@ CODEX.files = [
       | Term | Meaning |
       | Order / caste | One of the three branches of the chapter: Scribes, Knights or Paladins. |
       | Enlisted | Initiates, Senior Initiates and Aspirants: members who have not yet joined an order. |
-      | NCO | Non-commissioned officer. See {{Divisions and Ranks}} for the ranks. |
+      | NCO | Non-commissioned officer. See {{Orders and Ranks}} for the ranks. |
       | Officer | The ranks above the NCOs and below High Command. |
       | High Command | The High Council: the Heads of each order, the Scribe Proctor, the Knight Commander and the Paladin Commander. |
       | Born-in | A character born into the Brotherhood, approved by application through the Phoenix Discord. |
@@ -352,7 +352,7 @@ CODEX.files = [
   /* ---------------------------------------------------------- 06 */
   {
     title: "Recruitment",
-    section: "Joining",   // heading shown above this file in the directory
+    section: "Induction",   // heading shown above this file in the directory
     body: `
       **CLASS:** Procedure // **APPLIES TO:** Recruiters // **STATUS:** In force
 
@@ -434,7 +434,7 @@ CODEX.files = [
       | Scribes | Crafting, record-keeping, chem prescriptions and logistics. |
       | Initiates | New members. They are mentored by those above them and shaped into well-rounded soldiers and Scribes. |
 
-      The full chart is in {{Divisions and Ranks}}.
+      The full chart is in {{Orders and Ranks}}.
 
       ## Step 2: The mission and the motto
 
@@ -463,7 +463,7 @@ CODEX.files = [
         drink at all.
       - **Gambling.** Only with a written one-day pass from an Officer or the
         High Command of your caste, with a limit of 10,000 caps lost and your
-        finances reported before and after. See {{Gambling/Alcohol}}.
+        finances reported before and after. See {{Alcohol and Gambling}}.
       - **Branding.** Every weapon is branded and catalogued before it is used.
         See {{Core Tenets (IC)}}.
 
@@ -574,7 +574,7 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 08 */
   {
-    title: "Initiate Quick Reference",
+    title: "Initiate's Primer",
     body: `
       **CLASS:** Summary // **APPLIES TO:** New members // **STATUS:** In force
 
@@ -586,7 +586,7 @@ CODEX.files = [
       3. **Follow the chain.** Take orders from your direct superior, and take
          concerns to them as well. See {{The Chains That Bind}}.
       4. **Hold your fire.** Fire only if you are fired upon, or on the order of
-         an NCO or above. See {{Rules of Engagement and Patrols}}.
+         an NCO or above. See {{Rules of Engagement}}.
       5. **Brand your weapons.** Every weapon is branded and catalogued before it
          is used. See {{Core Tenets (IC)}}.
       6. **Never give up Brotherhood technology.** It is never sold, traded,
@@ -595,18 +595,18 @@ CODEX.files = [
       7. **No post-war chems.** Pre-war chems are permitted. Psycho, Buffout and
          Daytripper need a prescription. See {{Chems and Prescriptions}}.
       8. **No alcohol on duty, and no gambling without a pass.** See
-         {{Gambling/Alcohol}}.
+         {{Alcohol and Gambling}}.
       9. **Do not discuss relations.** Only Officers may discuss relations with
          other factions, and only High Command may make deals. See
          {{Foreign Policy}}.
-      10. **If you are captured, say nothing.** See {{If You Are Captured}}.
+      10. **If you are captured, say nothing.** See {{Capture Protocol}}.
     `
   },
 
   /* ---------------------------------------------------------- 09 */
   {
     title: "Core Tenets (IC)",
-    section: "Doctrine and Structure",   // heading shown above this file in the directory
+    section: "Doctrine and Order",   // heading shown above this file in the directory
     body: `
       These are the beliefs every member is expected to hold and act on in character.
 
@@ -658,7 +658,7 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 11 */
   {
-    title: "Divisions and Ranks",
+    title: "Orders and Ranks",
     body: `
       **CLASS:** Roster // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -883,7 +883,7 @@ CODEX.files = [
   /* ---------------------------------------------------------- 16 */
   {
     title: "Abominations",
-    section: "In the Field",   // heading shown above this file in the directory
+    section: "Field Operations",   // heading shown above this file in the directory
     body: `
       **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -944,7 +944,7 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 18 */
   {
-    title: "Rules of Engagement and Patrols",
+    title: "Rules of Engagement",
     body: `
       **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -975,7 +975,7 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 19 */
   {
-    title: "If You Are Captured",
+    title: "Capture Protocol",
     body: `
       **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -1003,7 +1003,7 @@ CODEX.files = [
   /* ---------------------------------------------------------- 20 */
   {
     title: "Chems and Prescriptions",
-    section: "Conduct and Judgement",   // heading shown above this file in the directory
+    section: "Discipline",   // heading shown above this file in the directory
     body: `
       **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -1074,7 +1074,7 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 21 */
   {
-    title: "Gambling/Alcohol",
+    title: "Alcohol and Gambling",
     body: `
       **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
