@@ -372,9 +372,13 @@ CODEX.files = [
         and Drill Sergeant Gutsy.
       - **Who may be recruited:** humans free of mutation, who come willingly, are
         sound of mind, and are not sworn to another faction.
-      - **How it goes:** the recruiter interviews and vouches for the candidate,
-        the candidate reads the Codex and swears the Oath, and is entered into the
-        rolls as an Initiate under a superior.
+      - **Background check:** the recruiter checks the candidate against the
+        blacklist for previous crimes against the Brotherhood.
+      - **Origin:** the recruiter verifies where the candidate comes from, and
+        whether or not they are a born-in.
+      - **How it goes:** the recruiter interviews and vouches for the candidate.
+        The candidate is given access to the Codex, swears the Oath, and is
+        entered into the rolls as an Initiate under a superior.
       - **The recruiter's burden:** for a recruit's first two weeks, the one who
         vouched for them answers for their conduct.
 
@@ -419,10 +423,14 @@ CODEX.files = [
          stream. Anything that violates the Codex, or that points to espionage or
          ties to a hostile faction, is an instant denial. Report anyone you deny
          to a Paladin or an Officer.
-      3. Ask what they know about the Utah Chapter, and whether they are up to
+      3. Check the recruit against the blacklist for previous crimes against the
+         Brotherhood. Anyone on it is denied.
+      4. Verify where the recruit comes from, and whether or not they are a
+         born-in. See Step 8.
+      5. Ask what they know about the Utah Chapter, and whether they are up to
          date with our current lore.
-      4. Tell them your name, rank and role, then explain the chapter's orders.
-      5. Tell them that all technology they hold now, or bring into the faction
+      6. Tell them your name, rank and role, then explain the chapter's orders.
+      7. Tell them that all technology they hold now, or bring into the faction
          later, belongs to the Utah Chapter. If they ever leave, they hand it all
          in or are branded a defector. If they will not agree to this, escort
          them out.
@@ -449,8 +457,9 @@ CODEX.files = [
 
       ## Step 3: The Codex crash course
 
-      The Codex is the Brotherhood's law and its core ideals. Cover the points
-      below, then tell the recruit to read the whole of it in their own time.
+      The Codex is the Brotherhood's law and its core ideals. Give the recruit
+      access to the Codex, cover the points below, then tell them to read the
+      whole of it in their own time.
 
       - **Chems.** Every pre-war chem is permitted. Every post-war chem is
         forbidden, Jet and its variants included. Psycho, Buffout and Daytripper
