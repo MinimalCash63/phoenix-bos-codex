@@ -219,10 +219,42 @@ CODEX.files = [
       That is why this chapter honours him. He showed that a chapter which had
       drifted could be brought back to the mission.
 
-      ## Utah
+      ## The road east
 
-      The Utah Chapter never needed bringing back. It has stood here for
-      generations and still holds to the mission as Roger Maxson gave it.
+      Roger Maxson did not mean the Brotherhood to stay behind one door. In his
+      own lifetime he sent teams east from Lost Hills to learn what was left of
+      the country, and claimed shelters along the way to stage them from. The
+      Utah Chapter traces its line to those first expeditions. Its founders
+      carried his orders as he gave them, and the chapter has never had cause to
+      rewrite them.
+
+      ## Cut off
+
+      For generations the chapter answered to Lost Hills. Then the Brotherhood in
+      the west went to war with the New California Republic over who should hold
+      the old world's technology. It won its early battles and lost the war, and
+      retreated behind its bunker doors. In 2276 the Mojave chapter lost more
+      than half its Knights and Paladins at HELIOS One. The road west closed, and
+      Utah has stood on its own since.
+
+      ## The land we hold
+
+      Utah was hit less hard than most. Zion Canyon came through the Great War
+      nearly untouched. Salt Lake City did not, and its ruins are no place for
+      the careless. The old Interstate 80 belongs to the tribe that took its name
+      from it, the 80s, and lesser tribes hold the country around them.
+
+      ## New Canaan
+
+      For years the nearest thing to civilisation here was New Canaan, a
+      settlement of the faithful built in the ruins of Ogden, by the Great Salt
+      Lake. In 2281 the White Legs burned it to the ground. They did not do it
+      with spears. An agent of Caesar's Legion had led them to pre-war armories
+      and taught them to use what was inside.
+
+      The chapter remembers New Canaan as the whole of its argument. One store of
+      old-world weapons, opened by the wrong hands, ended a city. That is what we
+      are here to prevent.
     `
   },
 
