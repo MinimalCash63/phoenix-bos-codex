@@ -723,7 +723,7 @@ CODEX.files = [
 
       More will be laid out by High Command.
 
-      Penance: [[to be set by High Command]]
+      Penance: **[REDACTED]**
 
       ## The right to be heard
 
