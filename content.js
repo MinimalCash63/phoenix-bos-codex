@@ -234,8 +234,13 @@ CODEX.files = [
       the west went to war with the New California Republic over who should hold
       the old world's technology. It won its early battles and lost the war, and
       retreated behind its bunker doors. In 2276 the Mojave chapter lost more
-      than half its Knights and Paladins at HELIOS One. The road west closed, and
-      Utah has stood on its own since.
+      than half its Knights and Paladins at HELIOS One. The road west closed.
+
+      The chapter has no long-range communications array, and with the road shut
+      it had no other way to reach Lost Hills. For years Utah stood on its own.
+      Only recently has contact begun again, and only by courier: word is carried
+      west by vertibird and by ground transport, and the answers come back the
+      same way.
 
       ## The land we hold
 
