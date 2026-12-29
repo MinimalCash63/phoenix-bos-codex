@@ -163,6 +163,9 @@ CODEX.files = [
       - *Fault report 6-10:* output stage. Does not reproduce under ordinary use, only
         when the stage is worked hard. Stray signal logged, source not in the inventory.
         No action taken.
+      - *Inventory discrepancy 3-A:* three Assaultron chassis are entered against the
+        Order of the Sword and have never been produced for inspection. The officer
+        answerable for them has now been asked four times.
       - *Scr%be's n#te:* [REDACTED] reports the seal on th!s unit is not [REDACTED].
         A [REDACTED] st//ds at the f##t of [REDACTED]; str%ck [REDACTED] t!mes
         bef0re the gl@ss g#ve. //// ENTRY CORRUPTED //// [REDACTED] tr&e [REDACTED]////

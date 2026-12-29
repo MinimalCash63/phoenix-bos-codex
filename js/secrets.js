@@ -5,7 +5,11 @@
    1. Type AD VICTORIAM into the search box: the terminal answers.
    2. Click the lamp at the top left: it signals "A V" in Morse.
 
-   Delete this file and its line in index.html to remove both.
+   3. Click "Head Knight" in the rank table four times: three pictures
+      (img/unit-1.webp to unit-3.webp) fade in for a few seconds, then out.
+      It has a harder hint in the same maintenance log.
+
+   Delete this file and its line in index.html to remove all three.
    ------------------------------------------------------------ */
 (function () {
   "use strict";
@@ -56,6 +60,47 @@
         setTimeout(function () { if (reply.style.opacity === "0") reply.textContent = ""; }, 4800);
       }
     }, 55);
+  });
+
+  /* ---------- 3. Four clicks on "Head Knight" ---------- */
+
+  var knocks = [], show = null, showing = false;
+  document.addEventListener("click", function (e) {
+    var cell = e.target.closest ? e.target.closest("#file-body td, #file-body th") : null;
+    if (!cell || cell.textContent.indexOf("Head Knight") < 0) return;
+    var now = Date.now();
+    knocks.push(now);
+    knocks = knocks.filter(function (t) { return now - t < 3000; });
+    if (knocks.length < 4 || showing) return;
+    knocks = [];
+    showing = true;
+
+    if (!show) {
+      show = document.createElement("div");
+      show.setAttribute("aria-hidden", "true");
+      show.style.cssText = "position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;" +
+        "gap:3vw;padding:4vh 3vw;pointer-events:none;opacity:0;transition:opacity 1.6s ease;" +
+        "background:radial-gradient(ellipse at center, var(--bg) 35%, transparent 100%)";
+      document.body.appendChild(show);
+    }
+    show.innerHTML = "";
+    var left = 3;
+    [["img/unit-1.webp", 768 / 1040], ["img/unit-2.webp", 1018 / 1204], ["img/unit-3.webp", 865 / 1407]].forEach(function (p) {
+      // each picture is a stencil filled with the screen colour, like the emblem
+      var pic = document.createElement("div");
+      pic.style.cssText = "height:min(78vh, " + (28 / p[1]) + "vw);aspect-ratio:" + p[1] + ";background:var(--fg);" +
+        "filter:drop-shadow(0 0 4px var(--glow));" +
+        "-webkit-mask:url(" + p[0] + ") center/contain no-repeat;mask:url(" + p[0] + ") center/contain no-repeat";
+      show.appendChild(pic);
+      var img = new Image();
+      img.onload = img.onerror = function () {
+        if (--left) return;
+        show.style.opacity = 1;                                             // fade in
+        setTimeout(function () { show.style.opacity = 0; }, 5600);          // hold, then fade out
+        setTimeout(function () { show.innerHTML = ""; showing = false; }, 7400);
+      };
+      img.src = p[0];
+    });
   });
 
   /* ---------- 2. The lamp signals in Morse ---------- */
