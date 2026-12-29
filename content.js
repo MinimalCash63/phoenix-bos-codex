@@ -176,8 +176,8 @@ CODEX.files = [
       States Army guarding the Mariposa Military Base in California learned what the
       scientists there were doing: testing the Forced Evolutionary Virus on military
       prisoners. Captain Roger Maxson took command of the base. The scientists were
-      questioned and executed, and on 20 October Maxson went on the radio and
-      declared his unit in full desertion from the Army.
+      questioned and executed, and on the 20th of October Maxson went on the
+      radio and declared his unit in full desertion from the Army.
 
       Three days later the bombs fell, and there was no government left to desert from.
 
@@ -434,9 +434,9 @@ CODEX.files = [
       are accepted into the Brotherhood. It is spoken aloud, standing, and it is
       binding for life.
 
-      > By steel and by sacrifice, I, (your name), bind myself to the Brotherhood of Steel, and the Codex.
-      > I will not allow the knowledge entrusted to me to be squandered,
-      > nor allow the mistakes of the past become the failures of the future.
+      > By steel and sacrifice, I, (your name), bind myself to the Brotherhood of Steel.
+      > I shall uphold the Codex and protect the knowledge entrusted to me with my life.
+      > The mistakes of the past shall be studied and collected to protect the future.
       > Ad Victoriam.
 
       ## What the Oath means
@@ -495,7 +495,6 @@ CODEX.files = [
 
       ## Faction property
 
-      - Faction armor and branded equipment are never sold, gifted or put on the Black Market.
       - Leaving the faction with its equipment is a defection, and needs Management
         approval beforehand.
     `
@@ -507,13 +506,13 @@ CODEX.files = [
     body: `
       The Brotherhood is divided into orders, each with its own duty. Rank within an
       order runs from its entry rank, through the non-commissioned officers and the
-      officers, to the High Council, also called High Command. Every member starts in the enlisted ranks
-      before joining an order. Above them all sits the Elder.
+      officers, to the High Council, also called High Command. Every member starts
+      in the enlisted ranks before joining an order. Above them all sits the Elder.
 
       | **Elder** / Sentinel / Advisor (former Elders) |
       | Tier | Scribes | Knights | Paladins |
-      | High Council | Head Scribe | Head Knight | Head Paladin |
-      | Officers | Scribe Proctor / Scribe Scholar | Knight Commander / Knight Captain / Knight Lieutenant / Lancer Officer | Paladin Commander / Star Paladin / Paladin Lord |
+      | High Council | Head Scribe / Scribe Proctor | Head Knight / Knight Commander | Head Paladin / Paladin Commander |
+      | Officers | Scribe Scholar | Knight Captain / Knight Lieutenant / Lancer Officer | Star Paladin / Paladin Lord |
       | Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
       | NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
       | Entry Rank | Acolyte | Squire | Junior Paladin |
@@ -640,6 +639,8 @@ CODEX.files = [
 
       - Maintain your issued equipment. Report damage; do not hide it.
       - Never sell, trade, gift or lend Brotherhood technology to an outsider.
+      - Faction armor and branded equipment are never sold, gifted or put on the
+        Black Market.
       - Never leave technology behind in the field if it can be carried or destroyed.
       - Hand in anything recovered. It belongs to the Brotherhood, not to its finder.
     `
@@ -691,7 +692,8 @@ CODEX.files = [
         only once dangerous technology has been confirmed, not on suspicion.
       - For less critical technology, offer to buy it at a fair price. If the
         owner refuses to sell, that is the end of the matter.
-      - Confiscation must be ordered or approved by an NCO or above: a Knight, Paladin or Scribe, or any rank over them.
+      - Confiscation must be ordered or approved by an NCO or above: a Knight,
+        Paladin or Scribe, or any rank over them.
       - Identify yourself and state your demand before any force is used.
       - Take the technology in question and nothing else. Caps, food and personal
         effects are not ours to take.
@@ -952,7 +954,7 @@ CODEX.files = [
       - Mugging a fellow member of the Brotherhood.
       - Recruiting an abomination.
       - Cannibalism, or other extreme acts of tribalism.
-      - Repeated counts of human dismemberment or head taking.
+      - Repeated counts of human dismemberment or head-taking.
       - Selling out your Brothers and Sisters, including selling information.
       - Espionage.
       - Unapproved spying on other forces in the wastes.
