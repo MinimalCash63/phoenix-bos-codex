@@ -154,10 +154,10 @@ CODEX.files = [
 
       ## Maintenance log
 
-      - *Scribe's note:* the recreation subroutines found on this unit were ordered
-        purged. The purge was never logged as complete. Initiates are reminded that
-        SEARCH is for the Codex, not for calling up coin-operated amusements, and that
-        a high score is not a recognised commendation.
+      - *Scribe's note:* the recreation subroutines found on this unit, holotape
+        amusements salvaged from a pre-War games hall, were ordered purged. The purge
+        was never logged as complete. Initiates are reminded that SEARCH is for the
+        Codex, and that a high score is not a recognised commendation.
       - *Fault report 6-10:* output stage. Does not reproduce under ordinary use, only
         when the stage is worked hard. Stray signal logged, source not in the inventory.
         No action taken.
