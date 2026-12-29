@@ -11,6 +11,11 @@
 (function () {
   "use strict";
 
+  // Where the shared leaderboard is kept: the address of a Firebase Realtime
+  // Database, such as "https://my-project-default-rtdb.firebaseio.com".
+  // Left empty, scores are only kept on the visitor's own device.
+  var DB = "";
+
   var W = 320, H = 240;                 // size of the game screen, in game pixels
   var SCALE = 3;                        // how sharply it is drawn
   var root, canvas, g, current = null, def = null;
@@ -518,6 +523,94 @@
     { id: "road",  name: "DEAD ROAD",    make: gameRoad,      blurb: "Run the courier route. Jump the wrecks, duck the bloatflies, grab the caps.", keys: "Space / Up to jump. Down to duck." }
   ];
 
+  /* ---------- Names and the leaderboard ---------- */
+
+  var NAME_KEY = "codex-arcade-name", pendingGame = null, naming = false;
+  var BLOCKED = ["nigg", "nigr", "fag", "retard", "kike", "spic", "chink", "tranny", "coon", "hitler", "nazi", "rape", "cunt", "grigg", "grigr"];
+
+  function playerName() { try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; } }
+
+  // Returns the tidied name, or "" if it cannot be used.
+  function cleanName(raw) {
+    var name = String(raw || "").replace(/[^A-Za-z0-9 _-]/g, "").replace(/\s+/g, " ").trim().slice(0, 24).trim().toUpperCase();
+    var flat = name.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s");
+    if (name.length < 2) return "";
+    for (var i = 0; i < BLOCKED.length; i++) if (flat.indexOf(BLOCKED[i]) >= 0) return "";
+    return name;
+  }
+
+  function localBoard(id, rows) {
+    try {
+      if (rows) localStorage.setItem("codex-arcade-board-" + id, JSON.stringify(rows));
+      return JSON.parse(localStorage.getItem("codex-arcade-board-" + id) || "[]");
+    } catch (e) { return rows || []; }
+  }
+  function topTen(rows) {
+    return rows.filter(function (r) { return r && typeof r.score === "number" && r.name; })
+      .sort(function (a, b) { return b.score - a.score; }).slice(0, 10);
+  }
+
+  // Fetches the top ten for a game and hands it to done(rows).
+  function loadBoard(id, done) {
+    if (!DB) { done(topTen(localBoard(id))); return; }
+    fetch(DB + "/scores/" + id + '.json?orderBy="score"&limitToLast=10')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var rows = [];
+        for (var k in data || {}) rows.push(data[k]);
+        done(topTen(rows));
+      })
+      .catch(function () { done(topTen(localBoard(id))); });
+  }
+
+  // Records a finished match, then hands the refreshed top ten to done(rows).
+  function sendScore(id, score, done) {
+    var row = { name: playerName() || "UNSIGNED", score: Math.min(Math.max(0, Math.round(score)), 999999) };   // name and score only
+    if (row.score <= 0) { loadBoard(id, done); return; }
+    localBoard(id, topTen(localBoard(id).concat([row])));
+    if (!DB) { loadBoard(id, done); return; }
+    fetch(DB + "/scores/" + id + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(row) })
+      .then(function () { loadBoard(id, done); })
+      .catch(function () { loadBoard(id, done); });
+  }
+
+  function showBoard(id, rows) {
+    if (!def || def.id !== id) return;
+    var list = $("arc-board");
+    list.innerHTML = "";
+    if (!rows.length) { var e = document.createElement("li"); e.className = "none"; e.textContent = "NO SCORES LOGGED YET"; list.appendChild(e); }
+    rows.forEach(function (r, i) {
+      var li = document.createElement("li");
+      li.innerHTML = "<span class='rank'></span><span class='who'></span><span class='pts'></span>";
+      li.children[0].textContent = (i < 9 ? "0" : "") + (i + 1);
+      li.children[1].textContent = r.name;
+      li.children[2].textContent = r.score;
+      if (r.name === playerName()) li.className = "me";
+      list.appendChild(li);
+    });
+  }
+
+  function askName(thenPlay) {
+    pendingGame = thenPlay || null;
+    naming = true;
+    $("arc-menu").hidden = true; $("arc-pilot").hidden = true; $("arc-play").hidden = true;
+    $("arc-name").hidden = false;
+    $("arc-name-err").textContent = "";
+    var box = $("arc-name-in");
+    box.value = playerName();
+    box.focus(); box.select();
+  }
+
+  function signName(e) {
+    e.preventDefault();
+    var name = cleanName($("arc-name-in").value);
+    if (!name) { $("arc-name-err").textContent = "NAME REFUSED. Use 2 to 24 letters or numbers."; return; }
+    try { localStorage.setItem(NAME_KEY, name); } catch (err) {}
+    naming = false;
+    $("arc-name").hidden = true;
+    if (pendingGame) play(pendingGame); else menu();
+  }
+
   /* ---------- Running a game ---------- */
 
   function best(id, v) {
@@ -536,7 +629,10 @@
       acc -= 1 / 60;
       if (!current.over) {
         current.update(1 / 60);
-        if (current.over) { endedAt = now; best(def.id, current.score); beep(110, 0.5, "sawtooth"); }
+        if (current.over) {
+          endedAt = now; best(def.id, current.score); beep(110, 0.5, "sawtooth");
+          (function (id) { sendScore(id, current.score, function (rows) { showBoard(id, rows); }); })(def.id);
+        }
       } else if (taps.indexOf("act") >= 0 && now - endedAt > 600) {
         current = def.make();
       }
@@ -548,7 +644,7 @@
     box(0, 0, W, 12, col.bg);
     text(def.name, 4, 2, 8, "left", col.dim);
     text("SCORE " + current.score, W / 2, 2, 8, "center", col.bright);
-    text("BEST " + best(def.id, 0), W - 4, 2, 8, "right", col.dim);
+    text(playerName(), W - 4, 2, 8, "right", col.dim);
     if (current.over) {
       box(60, 86, 200, 68, col.bg); ring(60, 86, 200, 68, col.fg);
       text("SIGNAL LOST", W / 2, 96, 16, "center", col.bright);
@@ -566,9 +662,13 @@
   }
 
   function play(d) {
+    if (!playerName()) { askName(d); return; }   // sign the log first
     def = d;
     readColours();
-    $("arc-menu").hidden = true;
+    $("arc-menu").hidden = true; $("arc-pilot").hidden = true;
+    $("arc-board-title").textContent = "TOP TEN // " + d.name;
+    $("arc-board").innerHTML = "";
+    loadBoard(d.id, function (rows) { showBoard(d.id, rows); });
     $("arc-play").hidden = false;
     $("arc-help").textContent = d.blurb + " " + d.keys + " Esc returns to the menu.";
     held = {}; taps.length = 0; pointer.used = false;
@@ -580,16 +680,21 @@
 
   function menu() {
     cancelAnimationFrame(raf);
-    current = null;
-    $("arc-play").hidden = true;
+    current = null; def = null; naming = false;
+    $("arc-play").hidden = true; $("arc-name").hidden = true;
+    $("arc-pilot").hidden = false;
+    $("arc-pilot-name").textContent = playerName() || "NOBODY YET";
     var list = $("arc-menu");
     list.hidden = false;
     list.innerHTML = "";
     GAMES.forEach(function (d, i) {
       var li = document.createElement("li"), b = document.createElement("button");
       b.type = "button";
-      b.innerHTML = "<span class='n'>[" + (i + 1) + "]</span> <span class='t'></span> <span class='hi'>BEST " + best(d.id, 0) + "</span>";
+      b.innerHTML = "<span class='n'>[" + (i + 1) + "]</span> <span class='t'></span> <span class='hi'>...</span>";
       b.querySelector(".t").textContent = d.name;
+      loadBoard(d.id, function (rows) {
+        b.querySelector(".hi").textContent = rows.length ? "TOP: " + rows[0].name + " " + rows[0].score : "NO SCORES YET";
+      });
       b.addEventListener("click", function () { play(d); });
       li.appendChild(b);
       list.appendChild(li);
@@ -618,10 +723,11 @@
     if (!root || root.hidden) return;
     var down = e.type === "keydown";
     if (e.key === "Escape") {
-      if (down) { if (current) menu(); else close(); }
+      if (down) { if (current || naming) menu(); else close(); }
       e.preventDefault(); e.stopImmediatePropagation();
       return;
     }
+    if (naming) { e.stopImmediatePropagation(); return; }   // let them type their name
     if (!current) {
       if (down && e.key >= "1" && e.key <= String(GAMES.length)) { play(GAMES[+e.key - 1]); e.preventDefault(); }
       e.stopImmediatePropagation();   // keep the Codex's own shortcuts quiet
@@ -655,7 +761,15 @@
       "<div class='arc-box'>" +
         "<div class='arc-bar'><span>&gt; RECREATION SUBROUTINES</span><button type='button' id='arc-exit'>[ EXIT ]</button></div>" +
         "<p class='arc-note'>Unlogged. Do not let a Proctor catch you.</p>" +
+        "<p id='arc-pilot'>SIGNED IN AS <b id='arc-pilot-name'></b> <button type='button' id='arc-rename'>[ CHANGE ]</button></p>" +
         "<ul id='arc-menu'></ul>" +
+        "<form id='arc-name' hidden>" +
+          "<label for='arc-name-in'>SIGN THE LOG BEFORE YOU PLAY</label>" +
+          "<div><input id='arc-name-in' maxlength='24' autocomplete='off' spellcheck='false' placeholder='your name'>" +
+          "<button type='submit'>[ SIGN ]</button></div>" +
+          "<p id='arc-name-err'></p>" +
+          "<p class='arc-note'>Your name and score go on the board for everyone who visits.</p>" +
+        "</form>" +
         "<div id='arc-play' hidden>" +
           "<canvas id='arc-screen' width='" + W * SCALE + "' height='" + H * SCALE + "'></canvas>" +
           "<div class='arc-pad'>" +
@@ -665,6 +779,7 @@
             "<button type='button' id='arc-back'>MENU</button>" +
           "</div>" +
           "<p id='arc-help'></p>" +
+          "<h3 id='arc-board-title'></h3><ol id='arc-board'></ol>" +
         "</div>" +
       "</div>";
     document.body.appendChild(root);
@@ -674,6 +789,8 @@
 
     $("arc-exit").addEventListener("click", close);
     $("arc-back").addEventListener("click", menu);
+    $("arc-rename").addEventListener("click", function () { askName(null); });
+    $("arc-name").addEventListener("submit", signName);
     ["pointerdown", "pointermove", "pointerup", "pointercancel"].forEach(function (t) { canvas.addEventListener(t, onPointer); });
     Array.prototype.forEach.call(root.querySelectorAll(".arc-pad [data-k]"), function (b) {
       var k = b.getAttribute("data-k");
