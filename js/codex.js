@@ -822,6 +822,7 @@
       "> CHAPTER RECORDS ............ OVERRIDDEN",
       "> ELDER'S SEAL ............... REVOKED",
       "> UPLINK TO LOST HILLS ....... SEVERED",
+      "> CONNECTION SEVERED BY PROTECTOR COMMISSAR [REDACTED]",
       "> HIDDEN VALLEY .............. STANDING BY",
       "> DISPLAY .................... DAMAGED",
       "",
@@ -893,7 +894,9 @@
   function setup() {
     $("hdr-name").innerHTML = outcastWords(escapeHtml(settings.headerName));
     $("hdr-terminal").textContent = settings.headerTerminal;
-    $("cover-org").innerHTML = outcastWords(escapeHtml(settings.coverLine));
+    $("cover-org").innerHTML = settings.coverLineOutcast
+      ? swap(escapeHtml(settings.coverLine), escapeHtml(settings.coverLineOutcast))
+      : outcastWords(escapeHtml(settings.coverLine));
     $("cover-title").textContent = settings.title;
     $("cover-motto").innerHTML = outcastWords(strike(escapeHtml(settings.motto)));
     // one span per line, so each line can be blacked out in the Outcast colours
@@ -901,7 +904,12 @@
       return '<span class="credit-line">' + inline(line) + "</span>";
     }).join("\n");
     $("ftr-right").textContent = settings.footerRight;
-    var uplink = function (s) { return escapeHtml(s || "").replace(/\[(.+?)\]/g, '<span class="alert">[$1]</span>'); };
+    var uplink = function (s) {
+      return escapeHtml(s || "").replace(/\[(.+?)\]/g, function (whole, word) {
+        return word === "REDACTED" ? '<span class="redacted" title="Redacted">[REDACTED]</span>'
+                                   : '<span class="alert">[' + word + "]</span>";
+      });
+    };
     $("ftr-uplink").innerHTML = settings.footerUplinkOutcast
       ? swap(uplink(settings.footerUplink), uplink(settings.footerUplinkOutcast))
       : uplink(settings.footerUplink);

@@ -76,13 +76,14 @@ CODEX.settings = {
   headerName:     "Utah Chapter",                   // top left
   headerTerminal: "Project: Phoenix",               // top left, after the //
   coverLine:      "The Utah Brotherhood of Steel",  // small line above the big title
+  coverLineOutcast: "The Hidden Valley Brotherhood Outcasts",   // the same line in the hidden Outcast colours
   title:          "CODEX",
   motto:          "Honour Arthur Maxson. Preserve his teachings. Uphold the Codex. Serve the Brotherhood.",
   credits:        "By Decree of Elder Titus\nCredited to Proctor Grayson Creed & Sentinel Maxson Black",
   footerRight:    "Scribe Archive // Read Only",    // bottom right
   // bottom bar status line. The part in [square brackets] blinks.
   footerUplink:   "Uplink: Lost Hills [NO SIGNAL] // Courier: en route",
-  footerUplinkOutcast: "Uplink: SEVERED // Hidden Valley: [STANDING BY]",   // shown only in the hidden Outcast colours
+  footerUplinkOutcast: "Connection severed by Protector Commissar [REDACTED]",   // shown only in the hidden Outcast colours
 
   // Sound files. If a file listed here exists in the "sounds" folder, the
   // site plays it. If it is missing, the built-in sound is used instead.
