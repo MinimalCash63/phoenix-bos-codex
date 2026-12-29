@@ -131,6 +131,54 @@ CODEX.files = [
     `
   },
 
+  /* ---------------------------------------------------------- added */
+  {
+    title: "Glossary",
+    body: `
+      **CLASS:** Reference (OOC) // **APPLIES TO:** All members // **STATUS:** In force
+
+      The terms used in this Codex, and what they mean here.
+
+      ## Roleplay terms
+
+      | Term | Meaning |
+      | IC | In character. What your character says, does and knows. |
+      | OOC | Out of character. What you, the player, say and know. |
+      | PK | Perma-kill. A sanctioned killing of a character. It needs a valid reason under the server rules and staff approval. |
+      | CK | Character kill. The character is removed from the server entirely. It needs Management approval. |
+      | FearRP | Playing your character's fear for their life. When you are outnumbered or held at gunpoint, you comply. |
+      | Metagaming | Using out-of-character knowledge in character. |
+      | Minging | Playing to disrupt, or refusing to take the roleplay seriously. |
+      | F3 | Your character's name, as it is shown in game. |
+      | Staff / Management | The server's staff. Management is its senior level. |
+
+      ## Faction terms
+
+      | Term | Meaning |
+      | Order / caste | One of the three branches of the chapter: Scribes, Knights or Paladins. |
+      | Enlisted | Initiates, Senior Initiates and Aspirants: members who have not yet joined an order. |
+      | NCO | Non-commissioned officer. See {{Divisions and Ranks}} for the ranks. |
+      | Officer | The ranks above the NCOs and below High Command. |
+      | High Command | The High Council: the Heads of each order, the Scribe Proctor, the Knight Commander and the Paladin Commander. |
+      | Born-in | A character born into the Brotherhood, approved by application through the Phoenix Discord. |
+      | Whitelist | Access to the faction in game. It is issued only after the Oath is sworn. |
+      | Blacklist | The record of those with previous crimes against the Brotherhood. |
+      | Core faction | The Brotherhood, the NCR, Caesar's Legion and the Enclave Remnants. The server requires them to be hostile to one another. |
+      | Outsider / wastelander | Anyone who is not a member of the Brotherhood. |
+      | Abomination | Super mutants, ghouls, synths, psykers and mutated wildlife. See {{Abominations}}. |
+
+      ## Equipment terms
+
+      | Term | Meaning |
+      | Branding | Marking a weapon with the chapter's brand and entering it in the Scribes' catalogue. |
+      | Tech recycler | A faction machine. Its list decides what may be confiscated in a tech mugging. |
+      | Tech mugging | The confiscation of dangerous technology from outsiders. See {{Tech Mugging}}. |
+      | Prescription | A Scribe's written permission to use a controlled chem. See {{Scribal Prescriptions}}. |
+      | Stash | Your personal storage. |
+      | Black Market | The server's player-to-player market. |
+    `
+  },
+
   /* ---------------------------------------------------------- 02 */
   {
     title: "Introduction",
@@ -500,6 +548,37 @@ CODEX.files = [
     `
   },
 
+  /* ---------------------------------------------------------- added */
+  {
+    title: "Initiate Quick Reference",
+    body: `
+      **CLASS:** Summary // **APPLIES TO:** New members // **STATUS:** In force
+
+      The ten things a new member must not get wrong. Each one is set out in
+      full in the file named beside it.
+
+      1. **Read the Codex.** Not knowing it is no defence. See {{Introduction}}.
+      2. **Keep the Oath.** Breaking it is grounds for a PK. See {{Our Oath}}.
+      3. **Follow the chain.** Take orders from your direct superior, and take
+         concerns to them as well. See {{The Chains That Bind}}.
+      4. **Hold your fire.** Fire only if you are fired upon, or on the order of
+         an NCO or above. See {{Rules of Engagement and Patrols}}.
+      5. **Brand your weapons.** Every weapon is branded and catalogued before it
+         is used. See {{Core Tenets (IC)}}.
+      6. **Never give up Brotherhood technology.** It is never sold, traded,
+         gifted or lent. Losing your armor or designated weapons is a Capital
+         offence. See {{The Sanctity of Technology}}.
+      7. **No post-war chems.** Pre-war chems are permitted. Psycho, Buffout and
+         Daytripper need a prescription. See {{Chems}}.
+      8. **No alcohol on duty, and no gambling without a pass.** See
+         {{Gambling/Alcohol}}.
+      9. **Do not discuss relations.** Only Officers may discuss relations with
+         other factions, and only High Command may make deals. See
+         {{Foreign Policy}}.
+      10. **If you are captured, say nothing.** See {{If You Are Captured}}.
+    `
+  },
+
   /* ---------------------------------------------------------- 06 */
   {
     title: "Core Tenets (IC)",
@@ -841,6 +920,64 @@ CODEX.files = [
         an ally or are accompanied by an Officer.
       - Nothing about the Brotherhood's numbers, stores or defences is shared with outsiders.
       - Threats and warnings are given face to face, never over the open radio.
+    `
+  },
+
+  /* ---------------------------------------------------------- added */
+  {
+    title: "Rules of Engagement and Patrols",
+    body: `
+      **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
+
+      ## Rules of engagement
+
+      - Fire only if you are fired upon, or on the order of an NCO or above.
+      - Creatures the server marks as kill-on-sight are the exception.
+      - Feral ghouls and mutated wildlife are killed on sight, dogs excepted.
+      - Super mutants are immediately hostile. Non-feral ghouls, synths and
+        psykers are distrusted. See {{Abominations}}.
+      - (OOC) Being hostile in character does not allow killing on sight.
+        Roleplay and escalate first, as the server rules require.
+
+      ## Patrols
+
+      - A patrol needs two or three members.
+      - It is led by a senior enlisted member, with an NCO's supervision or approval.
+      - (OOC) The more of you there are, the less likely the group is to be put
+        under FearRP.
+
+      ## Meeting outsiders
+
+      - Approach wastelanders in a neutral or friendly manner.
+      - Confiscation follows the procedure in {{Tech Mugging}}.
+      - Only Officers may discuss relations with other factions. See {{Foreign Policy}}.
+    `
+  },
+
+  /* ---------------------------------------------------------- added */
+  {
+    title: "If You Are Captured",
+    body: `
+      **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
+
+      Enemies will capture you to learn what you know and to steal faction gear.
+
+      ## What you do
+
+      - Do not give your captors your name (F3).
+      - Do not speak to your captors.
+      - Do not touch your inventory while you are cuffed or captured.
+      - If someone demands your Brotherhood armor or branded weapons, the answer is no.
+      - Losing your armor or your designated weapons is a Capital offence.
+
+      ## What your captors cannot do (OOC)
+
+      - Equipped items, weapons and armor cannot be forced off you or out of
+        your stash.
+      - The exception is another faction's own armor. If you hold it, that
+        faction may stash-check you and take it back.
+      - Captors cannot make you break faction ideology, even under FearRP. That
+        includes betraying the faction or handing over information or gear.
     `
   },
 
