@@ -390,27 +390,55 @@ CODEX.files = [
     body: `
       A soldier who is not in control of themselves is a danger to everyone beside them.
 
+      ## The rule
+
+      The Brotherhood permits every pre-war chem and forbids every post-war one.
+      What the old world made in its laboratories was tested, measured and
+      recorded. What the wasteland cooks up in a shack was not.
+
       ## General rules
 
-      - Recreational chem use is forbidden.
-      - Medical chems (stimpaks, Rad-X, RadAway, Med-X) are used as treatment, under
-        the direction of a Scribe where one is available.
+      - Recreational chem use is forbidden, whatever the chem.
+      - Medical chems are used as treatment, under the direction of a Scribe where
+        one is available.
       - Addiction is to be reported and treated. Hiding it is the offence.
 
-      ## Prescription-only chems
+      ## Permitted: pre-war chems
 
-      Because of how quickly they take hold of the people who use them, the
-      following may only be carried or used by a member who holds a prescription
-      from a Scribe:
+      | Chem | Use | Condition |
+      | Stimpak / Super stimpak | Healing | None |
+      | Med-X | Pain relief | None |
+      | Rad-X | Radiation resistance | None |
+      | RadAway | Radiation treatment | None |
+      | Addictol / Fixer | Treating addiction | None |
+      | Mentats | Focus and study | None |
+      | Calmex | Steady hands | None |
+      | Steady | Marksmanship | None |
+      | Overdrive | Combat | None |
+      | X-Cell | Combat | None |
+      | Psycho | Combat | Prescription only |
+      | Buffout | Combat | Prescription only |
+      | Daytripper | Crafting and looting | Prescription only |
 
-      | Chem | Why it is controlled |
-      | Psycho | Highly addictive. A combat stimulant that makes its user hit harder and think less. |
-      | Buffout | Addictive. A steroid that raises strength and endurance for a short time. |
-      | Daytripper | Addictive. Lifts the mood and the nerve, and saps strength while it lasts. |
+      Psycho, Buffout and Daytripper take hold of their users quickly, so they
+      may only be carried or used by a member who holds a prescription. Using
+      any of the three without one is treated as misuse of chems. How
+      prescriptions are given is set out in the file on Scribal Prescriptions.
 
-      Using any of the three without a prescription is treated as misuse of
-      chems. How prescriptions are given is set out in the file on Scribal
-      Prescriptions.
+      ## Forbidden: post-war chems
+
+      | Chem | Why |
+      | Jet | Post-war. Cooked from brahmin waste. |
+      | Ultrajet / Jet Fuel / Psychojet / Buffjet / Dixon's Jet | Jet variants. |
+      | Turbo | Made from Jet. |
+      | Rebound / Rocket | Made from Jet. |
+      | Slasher | A raider mixture. |
+      | Hydra | A tribal remedy. |
+      | Healing powder / Bitter drink / other tribal remedies | Tribal medicine, untested and unrecorded. |
+      | Any home-made or custom chem | Unknown contents. |
+
+      No member may carry, use, buy or sell a post-war chem. Any found in the
+      field is handed to a Scribe.
     `
   },
 
