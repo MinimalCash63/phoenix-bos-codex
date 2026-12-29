@@ -489,6 +489,7 @@ CODEX.files = [
       - Power armor and its frames, plates and fusion cores.
       - Pre-war military, medical and scientific equipment.
       - Data: holotapes, terminals, schematics and research notes.
+      - Toasters.
 
       ## A member's duties
 
