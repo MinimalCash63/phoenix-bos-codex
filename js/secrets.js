@@ -1,13 +1,13 @@
 /* ------------------------------------------------------------
-   Two small secrets. The first has an easy hint in the maintenance log of
-   Operating This Terminal; nothing on the site points to the second.
+   Two small secrets. Their hints, where they have one, are in the Maintenance Log
+   file; nothing on the site points to the lamp.
 
    1. Type AD VICTORIAM into the search box: the terminal answers.
    2. Click the lamp at the top left: it signals "A V" in Morse.
 
    3. Click "Head Knight" in the rank table four times: five pictures
       (img/unit-1.webp to unit-5.webp) fade in for a few seconds, then out.
-      It has a harder hint in the same maintenance log.
+      It has a harder hint in the same log.
 
    Delete this file and its line in index.html to remove all three.
    ------------------------------------------------------------ */
@@ -86,8 +86,8 @@
     show.innerHTML = "";
     // one above, three in a row, one below: [file, width / height, height in vh, widest in vw]
     var rows = [
-      [["img/unit-4.webp", 420 / 1124, 27, 30]],
-      [["img/unit-1.webp", 768 / 1040, 40, 28], ["img/unit-2.webp", 1018 / 1204, 40, 28], ["img/unit-3.webp", 847 / 1407, 40, 28]],
+      [["img/unit-4.webp", 420 / 1093, 30, 30]],
+      [["img/unit-1.webp", 768 / 1040, 40, 28], ["img/unit-2.webp", 1018 / 1204, 40, 28], ["img/unit-3.webp", 847 / 1405, 40, 28]],
       [["img/unit-5.webp", 1242 / 518, 21, 80]]
     ];
     var left = 5;

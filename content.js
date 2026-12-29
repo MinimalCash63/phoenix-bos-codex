@@ -151,24 +151,6 @@ CODEX.files = [
       - Files marked (OOC) are rules for players, out of character. Server rules
         always come first: where anything in this Codex conflicts with them, the
         server rules win.
-
-      ## Maintenance log
-
-      - *Scribe's note:* this unit still answers the chapter's salute. Give SEARCH the
-        first half and it will return the second.
-      - *Scribe's note:* recreational holotape programs were found installed on this
-        unit and ordered purged. The purge was never logged as complete. They no longer
-        appear in the directory, though SEARCH may still answer to their old name.
-        High scores logged by Initiates during duty hours have been noted.
-      - *Fault report 6-10:* output stage. Does not reproduce under ordinary use, only
-        when the stage is worked hard. Stray signal logged, source not in the inventory.
-        No action taken.
-      - *Disciplinary note:* unauthorised images found stored on this unit for private,
-        non-duty use. Subject matter: Assaultron chassis. The file traces to the top of
-        the Knights. He has been called on by rank four times to explain and has not.
-      - *Scr%be's n#te:* [REDACTED] reports the seal on th!s unit is not [REDACTED].
-        A [REDACTED] st//ds at the f##t of [REDACTED]; str%ck [REDACTED] t!mes
-        bef0re the gl@ss g#ve. //// ENTRY CORRUPTED //// [REDACTED] tr&e [REDACTED]////
     `
   },
 
@@ -1695,6 +1677,35 @@ CODEX.files = [
         rules and a staff member to approve it.
       - Removing a character from the server entirely (a CK) needs Management approval.
       - Taking faction equipment back from a discharged member needs a reason that staff approve.
+    `
+  },
+
+  /* ---------------------------------------------------------- terminal records
+     The scribes' notes on this terminal itself. The hints for the hidden
+     extras live here.                                                      */
+  {
+    title: "Maintenance Log",
+    section: "Terminal Records",   // heading shown above this file in the directory
+    body: `
+      **CLASS:** Unit record // **KEPT BY:** Order of the Scribes // **STATUS:** Open
+
+      Notes, faults and findings logged against this terminal.
+
+      - *Scribe's note:* this unit still answers the chapter's salute. Give SEARCH the
+        first half and it will return the second.
+      - *Scribe's note:* recreational holotape programs were found installed on this
+        unit and ordered purged. The purge was never logged as complete. They no longer
+        appear in the directory, though SEARCH may still answer to their old name.
+        High scores logged by Initiates during duty hours have been noted.
+      - *Fault report 6-10:* output stage. Does not reproduce under ordinary use, only
+        when the stage is worked hard. Stray signal logged, source not in the inventory.
+        No action taken.
+      - *Disciplinary note:* unauthorised images found stored on this unit for private,
+        non-duty use. Subject matter: Assaultron chassis. The file traces to the top of
+        the Knights. He has been called on by rank four times to explain and has not.
+      - *Scr%be's n#te:* [REDACTED] reports the seal on th!s unit is not [REDACTED].
+        A [REDACTED] st//ds at the f##t of [REDACTED]; str%ck [REDACTED] t!mes
+        bef0re the gl@ss g#ve. //// ENTRY CORRUPTED //// [REDACTED] tr&e [REDACTED]////
     `
   },
 
