@@ -317,8 +317,6 @@ CODEX.files = [
     body: `
       A chapter is held together by its habits as much as its laws. These are ours.
 
-      [[These customs are a draft. Change them to match how the chapter does things.]]
-
       ## Greeting and salute
 
       - The salute is the right fist brought to the chest.
