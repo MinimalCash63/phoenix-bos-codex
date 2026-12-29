@@ -22,9 +22,9 @@
   }
 
   var prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var COLORS = ["green", "orange", "blue"];   // the COLOR button steps through these
+  var COLORS = ["blue", "green", "orange"];   // the COLOR button steps through these; the first is the default
   var state = {
-    color: COLORS.indexOf(load("color", "green")) >= 0 ? load("color", "green") : "green",
+    color: COLORS.indexOf(load("color", "")) >= 0 ? load("color", "") : COLORS[0],
     sound: load("sound", "off"),
     motion: load("motion", prefersStill ? "off" : "on")
   };
@@ -93,17 +93,17 @@
       });
       hum = { gain: gain };
     }
-    hum.gain.gain.setTargetAtTime(0.018, audio.currentTime, 0.4);
+    hum.gain.gain.setTargetAtTime(0.007, audio.currentTime, 0.4);
   }
 
   // One burst of filtered static: pitch in Hz, length in seconds.
-  function clack(pitch, length, volume, when) {
+  function clack(pitch, length, volume, when, sharpness) {
     var src = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain();
     var t = audio.currentTime + (when || 0);
     src.buffer = noise;
     filter.type = "bandpass";
     filter.frequency.value = pitch;
-    filter.Q.value = 1.4;
+    filter.Q.value = sharpness || 1.4;
     gain.gain.setValueAtTime(volume, t);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
     src.connect(filter).connect(gain).connect(audio.destination);
@@ -123,7 +123,20 @@
     osc.stop(t + length + 0.02);
   }
 
-  // kind is one of: "type", "page", "button", "hover", "done"
+  // A short electronic beep.
+  function blip(pitch, length, volume, when) {
+    var osc = audio.createOscillator(), gain = audio.createGain();
+    var t = audio.currentTime + (when || 0);
+    osc.type = "square";
+    osc.frequency.value = pitch;
+    gain.gain.setValueAtTime(volume, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + length + 0.02);
+  }
+
+  // kind is one of: "type", "page", "back", "button", "hover", "done"
   function sound(kind) {
     if (state.sound !== "on" || !startAudio()) return;
     try {
@@ -139,34 +152,34 @@
         return;
       }
 
-      if (kind === "type") {                 // light, quick key
-        clack(2600 + Math.random() * 1800, 0.022, 0.16 + Math.random() * 0.08);
-        thump(190, 0.02, 0.04);
+      if (kind === "type") {                 // one soft key: a click, then the key bottoming out
+        var p = [1500, 1700, 1900, 2150][Math.floor(Math.random() * 4)];
+        clack(5200, 0.006, 0.10, 0, 0.8);
+        clack(p, 0.03, 0.22 + Math.random() * 0.06, 0.004, 5);
+        thump(140, 0.03, 0.06, 0.004);
       } else if (kind === "hover") {         // faint tick
         clack(4200, 0.012, 0.07);
       } else if (kind === "button") {        // firm key press and release
         clack(1900, 0.05, 0.3);
         thump(150, 0.05, 0.14);
         clack(3200, 0.03, 0.12, 0.085);
-      } else if (kind === "page") {          // heavy enter key, then the drive seeking
-        clack(1300, 0.08, 0.38);
-        thump(110, 0.09, 0.22);
-        clack(2800, 0.03, 0.14, 0.1);
-        for (var i = 0; i < 5; i++) clack(900 + Math.random() * 500, 0.018, 0.07, 0.17 + i * 0.045);
+      } else if (kind === "page") {          // heavy enter key, a rising blip, then the drive seeking
+        clack(900, 0.11, 0.75, 0, 2);
+        clack(2400, 0.04, 0.3);
+        thump(95, 0.14, 0.5);
+        blip(520, 0.05, 0.06, 0.07);
+        blip(780, 0.07, 0.06, 0.13);
+        for (var i = 0; i < 6; i++) clack(700 + Math.random() * 500, 0.02, 0.12, 0.24 + i * 0.05, 3);
+      } else if (kind === "back") {          // returning to the directory: clunk and a falling blip
+        clack(900, 0.1, 0.6, 0, 2);
+        thump(95, 0.12, 0.4);
+        blip(780, 0.05, 0.06, 0.07);
+        blip(520, 0.07, 0.06, 0.13);
       } else if (kind === "done") {          // two-tone confirmation beep
-        [880, 1320].forEach(function (f, i) {
-          var osc = audio.createOscillator(), gain = audio.createGain();
-          var t = audio.currentTime + i * 0.09;
-          osc.type = "square";
-          osc.frequency.value = f;
-          gain.gain.setValueAtTime(0.04, t);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
-          osc.connect(gain).connect(audio.destination);
-          osc.start(t);
-          osc.stop(t + 0.1);
-        });
+        blip(880, 0.08, 0.05, 0);
+        blip(1320, 0.08, 0.05, 0.09);
       }
-    } catch (e) {}
+    } catch (e) { console.warn("Codex sound:", e); }
   }
 
   /* ---------- Turning the simple markup in content.js into HTML ---------- */
@@ -288,7 +301,7 @@
     // Long files type faster so nothing takes more than a few seconds.
     var perSecond = Math.max(160, total / 3.5);
     var job = { root: root, nodes: nodes, frame: 0 };
-    var index = 0, shown = 0, done = 0, last = performance.now(), sinceTick = 0;
+    var index = 0, shown = 0, done = 0, last = performance.now(), nextKey = last + 480;
     typing = job;
 
     function reveal(node) {
@@ -301,7 +314,6 @@
       if (typing !== job) return;
       var budget = Math.max(1, Math.round((now - last) / 1000 * perSecond));
       last = now;
-      sinceTick += budget;
 
       while (budget > 0 && index < nodes.length) {
         var item = nodes[index];
@@ -313,7 +325,7 @@
         if (shown >= item.text.length) { index++; shown = 0; }
       }
 
-      if (sinceTick > 9) { sound("type"); sinceTick = 0; }
+      if (now >= nextKey) { sound("type"); nextKey = now + 55 + Math.random() * 45; }
 
       if (index < nodes.length) job.frame = requestAnimationFrame(step);
       else finishTyping();
@@ -334,6 +346,7 @@
 
   function showHome() {
     finishTyping();
+    if (!$("view-file").hidden) sound("back");
     $("view-file").hidden = true;
     $("view-home").hidden = false;
     enter($("view-home"));

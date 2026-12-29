@@ -1,10 +1,22 @@
 /* ------------------------------------------------------------
    Brotherhood Codex — terminal styling
    Colours live in the variables below. The COLOR button on the
-   page steps through the green, orange and blue sets.
+   page steps through the blue (default), green and orange sets.
    ------------------------------------------------------------ */
 
 :root {
+  --fg:     #7fd4ff;
+  --bright: #dcf3ff;
+  --dim:    #4b90b6;
+  --line:   #1f506e;
+  --bg:     #01060b;
+  --bg2:    #06212f;
+  --panel:  rgba(110, 200, 255, 0.05);
+  --glow:   rgba(90, 190, 255, 0.38);
+  --todo:   #ffd166;
+}
+
+:root[data-color="green"] {
   --fg:     #8cffa8;   /* main text */
   --bright: #d6ffe0;   /* headings, emphasis */
   --dim:    #4fae6c;   /* secondary text */
@@ -26,18 +38,6 @@
   --panel:  rgba(255, 170, 70, 0.05);
   --glow:   rgba(255, 150, 50, 0.38);
   --todo:   #9fe8ff;
-}
-
-:root[data-color="blue"] {
-  --fg:     #7fd4ff;
-  --bright: #dcf3ff;
-  --dim:    #4b90b6;
-  --line:   #1f506e;
-  --bg:     #01060b;
-  --bg2:    #06212f;
-  --panel:  rgba(110, 200, 255, 0.05);
-  --glow:   rgba(90, 190, 255, 0.38);
-  --todo:   #ffd166;
 }
 
 * { box-sizing: border-box; }

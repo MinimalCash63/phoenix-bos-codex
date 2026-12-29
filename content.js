@@ -58,6 +58,7 @@ CODEX.settings = {
   sounds: {
     type:   [],   // typing, while a file prints out
     page:   [],   // opening a file
+    back:   [],   // going back to the directory
     button: [],   // pressing a button
     hover:  [],   // moving over a directory line
     done:   []    // "copied" confirmation
@@ -120,7 +121,7 @@ CODEX.files = [
 
       ## The buttons at the top
 
-      - COLOR steps the screen through green, orange and blue.
+      - COLOR steps the screen through blue, green and orange.
       - SOUND turns the terminal sounds on and off.
       - MOTION turns the typing and screen effects on and off. Clicking the text
         while it is typing shows the rest at once.
