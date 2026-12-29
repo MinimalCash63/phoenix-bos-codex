@@ -237,7 +237,17 @@ CODEX.files = [
       than half its Knights and Paladins at HELIOS One. The road west closed.
 
       The chapter has no long-range communications array, and with the road shut
-      it had no other way to reach Lost Hills. For years Utah stood on its own.
+      it had no other way to reach Lost Hills. Its founders came east as a small
+      expedition with short-range field radios, and the mountains between Utah
+      and California swallow those signals whole. The pre-war relay stations
+      that might have carried them further were stripped or burned out long ago.
+
+      The chapter has never built an array of its own, and that is by choice. A
+      signal strong enough to reach Lost Hills would also tell the Republic, the
+      Legion and every tribe in Utah exactly where the bunker is, and what is
+      kept inside it. New Canaan showed what follows when that is known.
+
+      So for years Utah stood on its own.
       Only recently has contact begun again, and only by courier: word is carried
       west by vertibird and by ground transport, and the answers come back the
       same way.
