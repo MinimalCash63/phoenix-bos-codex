@@ -746,7 +746,7 @@ CODEX.files = [
         effects are not ours to take.
       - A person who surrenders their technology peacefully is not to be harmed
         and is released at once.
-      - Everything of note that is confiscated is logged if of value.
+      - Anything of value that is confiscated is logged.
 
       ## What may be confiscated
 
