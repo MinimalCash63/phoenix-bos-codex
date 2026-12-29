@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Utah Chapter • Codex</title>
   <meta name="description" content="The Codex of the Utah Chapter of the Brotherhood of Steel.">
+  <meta name="theme-color" content="#020a04">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23020a04'/%3E%3Ccircle cx='16' cy='15' r='8' fill='none' stroke='%237dff9b' stroke-width='3' stroke-dasharray='3 2.3'/%3E%3Cpath d='M16 2l2 4v17h3v2h-3v4h-4v-4h-3v-2h3V6z' fill='%237dff9b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -63,7 +65,12 @@
 
         <nav class="directory" aria-label="Directory">
           <h2>&gt; DIRECTORY <span class="cursor">█</span></h2>
+          <label class="search">
+            <span>&gt; SEARCH:</span>
+            <input id="dir-search" type="search" autocomplete="off" spellcheck="false" placeholder="type a word..." aria-label="Search the Codex">
+          </label>
           <ol id="dir-list"></ol>
+          <p id="dir-empty" hidden>NO FILES MATCH.</p>
         </nav>
       </section>
 
@@ -74,8 +81,17 @@
           <a href="#" id="nav-prev">‹ PREV</a>
           <a href="#" id="nav-next">NEXT ›</a>
         </nav>
-        <h2 id="file-title"></h2>
+        <div class="file-head">
+          <h2 id="file-title"></h2>
+          <button id="btn-copy" type="button" title="Copy this whole file">[ COPY FILE ]</button>
+        </div>
         <article id="file-body"></article>
+
+        <!-- Big previous / next links at the end of each file -->
+        <nav class="file-end" aria-label="Previous and next file">
+          <a href="#" id="end-prev"><small>‹ PREVIOUS FILE</small><span></span></a>
+          <a href="#" id="end-next"><small>NEXT FILE ›</small><span></span></a>
+        </nav>
       </section>
 
     </main>
@@ -83,12 +99,17 @@
     <!-- Bottom bar -->
     <footer class="bar">
       <div id="ftr-status"></div>
+      <div id="ftr-progress" class="progress" hidden><i></i></div>
       <div id="ftr-right"></div>
+      <div id="ftr-keys"></div>
     </footer>
 
   </div>
 
   <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Start-up screen, shown once per visit. Click or press a key to skip. -->
+  <div id="boot" class="boot" hidden><pre id="boot-text"></pre></div>
 
   <noscript><p style="color:#7dff9b;padding:2rem;font-family:monospace">This terminal needs JavaScript switched on.</p></noscript>
 

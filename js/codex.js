@@ -131,7 +131,9 @@
           var span = cells.length === 1 ? ' class="wide" colspan="' + rows.reduce(function (m, x) { return Math.max(m, x.length); }, 1) + '"' : "";
           return "<tr>" + cells.map(function (c) {
             // " / " inside a table cell starts a new line
-            return "<" + tag + span + ">" + inline(c).replace(/ \/ /g, "<br>") + "</" + tag + ">";
+            var parts = inline(c).split(" / ");
+            var cell = parts.length > 1 ? parts.map(function (x) { return '<span class="ln">' + x + "</span>"; }).join("") : parts[0];
+            return "<" + tag + span + ">" + cell + "</" + tag + ">";
           }).join("") + "</tr>";
         }).join("") + "</table></div>");
       } else if (isQuote(line)) {
@@ -215,29 +217,46 @@
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
+  // Restart the slide-in animation on a view.
+  function enter(el) {
+    el.classList.remove("enter");
+    void el.offsetWidth;
+    el.classList.add("enter");
+  }
+
   function showHome() {
     finishTyping();
     $("view-file").hidden = true;
     $("view-home").hidden = false;
+    enter($("view-home"));
     $("ftr-status").textContent = "> ACCESS GRANTED // " + files.length + " FILES ONLINE";
+    $("ftr-progress").hidden = true;
+    $("ftr-keys").textContent = "↑ ↓ select · enter open · / search";
     document.title = settings.tabTitle;
     window.scrollTo(0, 0);
   }
 
   function showFile(n) {
     var file = files[n - 1];
+    var prev = files[n - 2], next = files[n];
     $("view-home").hidden = true;
     $("view-file").hidden = false;
+    enter($("view-file"));
 
     $("file-title").textContent = pad(n) + " / " + file.title;
     $("file-body").innerHTML = render(file.body);
 
-    $("nav-prev").href = "#" + (n - 1);
-    $("nav-next").href = "#" + (n + 1);
-    $("nav-prev").classList.toggle("off", n === 1);
-    $("nav-next").classList.toggle("off", n === files.length);
+    $("nav-prev").href = $("end-prev").href = "#" + (n - 1);
+    $("nav-next").href = $("end-next").href = "#" + (n + 1);
+    ["nav-prev", "end-prev"].forEach(function (id) { $(id).classList.toggle("off", !prev); });
+    ["nav-next", "end-next"].forEach(function (id) { $(id).classList.toggle("off", !next); });
+    $("end-prev").querySelector("span").textContent = prev ? pad(n - 1) + " / " + prev.title : "";
+    $("end-next").querySelector("span").textContent = next ? pad(n + 1) + " / " + next.title : "";
 
     $("ftr-status").textContent = "> ACCESS GRANTED // FILE " + pad(n) + " OF " + pad(files.length);
+    $("ftr-progress").hidden = false;
+    $("ftr-progress").firstElementChild.style.width = (n / files.length * 100) + "%";
+    $("ftr-keys").textContent = "← → turn page · esc directory";
     document.title = file.title + " • " + settings.tabTitle;
     window.scrollTo(0, 0);
     tick(520);
@@ -254,6 +273,101 @@
     if (n) showFile(n); else showHome();
   }
 
+  /* ---------- Directory search ---------- */
+
+  // The plain words of each file, for searching.
+  var searchText = files.map(function (file) {
+    return (file.title + " " + file.body).replace(/[\[\]*|>#]/g, " ").replace(/\s+/g, " ").toLowerCase();
+  });
+
+  function visibleLinks() {
+    return Array.prototype.slice.call(document.querySelectorAll("#dir-list li:not([hidden]) a"));
+  }
+
+  function search() {
+    var q = $("dir-search").value.trim().toLowerCase();
+    var shown = 0;
+    document.querySelectorAll("#dir-list li").forEach(function (li, i) {
+      var count = q ? searchText[i].split(q).length - 1 : 0;
+      li.hidden = q !== "" && count === 0;
+      li.querySelector(".hit").textContent = count ? "(" + count + (count === 1 ? " match)" : " matches)") : "";
+      if (!li.hidden) shown++;
+    });
+    $("dir-empty").hidden = shown > 0;
+  }
+
+  /* ---------- Copying a whole file ---------- */
+
+  function copyFile() {
+    finishTyping();
+    var text = $("file-title").textContent + "\n\n" + $("file-body").innerText.trim() + "\n";
+    var done = function (ok) {
+      $("btn-copy").textContent = ok ? "[ COPIED ]" : "[ SELECT AND COPY BY HAND ]";
+      tick(1200);
+      setTimeout(function () { $("btn-copy").textContent = "[ COPY FILE ]"; }, 1800);
+    };
+    // Older way of copying, for browsers that refuse the modern one.
+    var oldWay = function () {
+      var box = document.createElement("textarea");
+      box.value = text;
+      box.style.position = "fixed";
+      box.style.opacity = "0";
+      document.body.appendChild(box);
+      box.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      box.remove();
+      done(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, oldWay);
+    } else {
+      oldWay();
+    }
+  }
+
+  /* ---------- Start-up screen ---------- */
+
+  function boot() {
+    var seen = false;
+    try { seen = sessionStorage.getItem("codex-booted"); sessionStorage.setItem("codex-booted", "1"); } catch (e) {}
+    if (seen || state.motion !== "on" || document.hidden) return;
+
+    var lines = [
+      settings.headerName.toUpperCase() + " ARCHIVE TERMINAL",
+      "BROTHERHOOD OF STEEL // SCRIBE NETWORK",
+      "",
+      "> CHECKING MEMORY ............ OK",
+      "> LINKING TO ARCHIVE ......... OK",
+      "> LOADING CODEX .............. " + files.length + " FILES",
+      "> VERIFYING CLEARANCE ........ GRANTED",
+      "",
+      "AD VICTORIAM."
+    ];
+    var text = lines.join("\n");
+    var el = $("boot"), out = $("boot-text");
+    var shown = 0, timer = 0, closed = false;
+    el.hidden = false;
+
+    function close() {
+      if (closed) return;
+      closed = true;
+      clearInterval(timer);
+      el.classList.add("done");
+      enter($(currentFile() ? "view-file" : "view-home"));
+      setTimeout(function () { el.hidden = true; }, 450);
+      document.removeEventListener("keydown", close, true);
+    }
+    el.addEventListener("click", close);
+    document.addEventListener("keydown", close, true);
+
+    timer = setInterval(function () {
+      shown += 3;
+      out.textContent = text.slice(0, shown) + "█";
+      if (shown >= text.length) { clearInterval(timer); setTimeout(close, 650); }
+    }, 16);
+  }
+
   /* ---------- Setting up ---------- */
 
   function setup() {
@@ -266,15 +380,32 @@
     $("ftr-right").textContent = settings.footerRight;
 
     $("dir-list").innerHTML = files.map(function (file, i) {
-      return '<li><a href="#' + (i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
-        escapeHtml(file.title) + "</a></li>";
+      return '<li style="--i:' + i + '"><a href="#' + (i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
+        escapeHtml(file.title) + '<span class="hit"></span></a></li>';
     }).join("");
 
-    $("btn-color").addEventListener("click", function () { toggle("color", "green", "amber"); });
+    $("btn-color").addEventListener("click", function () { toggle("color", "green", "amber"); tick(700); });
     $("btn-sound").addEventListener("click", function () { toggle("sound", "off", "on"); tick(700); });
     $("btn-motion").addEventListener("click", function () {
       toggle("motion", "on", "off");
+      tick(700);
       if (state.motion === "off") finishTyping();
+    });
+    $("btn-copy").addEventListener("click", copyFile);
+
+    $("dir-search").addEventListener("input", search);
+    $("dir-search").addEventListener("keydown", function (e) {
+      var links = visibleLinks();
+      if (e.key === "Enter" && links.length) location.hash = links[0].getAttribute("href");
+      else if (e.key === "ArrowDown" && links.length) { e.preventDefault(); links[0].focus(); }
+      else if (e.key === "Escape") { this.value = ""; search(); }
+      e.stopPropagation();
+    });
+
+    // A soft tick when the pointer moves onto a directory line.
+    $("dir-list").addEventListener("mouseover", function (e) {
+      var a = e.target.closest("a");
+      if (a && !a.contains(e.relatedTarget)) tick(1500);
     });
 
     // Click the text (or press space/enter) to skip the typing.
@@ -283,18 +414,37 @@
     document.addEventListener("keydown", function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var n = currentFile();
-      if (e.key === "ArrowRight" && n && n < files.length) location.hash = "#" + (n + 1);
-      else if (e.key === "ArrowLeft" && n > 1) location.hash = "#" + (n - 1);
-      else if (e.key === "Escape" && n) location.hash = "#";
-      else if ((e.key === " " || e.key === "Enter") && typing && e.target === document.body) {
+
+      if (n) {
+        if (e.key === "ArrowRight" && n < files.length) location.hash = "#" + (n + 1);
+        else if (e.key === "ArrowLeft" && n > 1) location.hash = "#" + (n - 1);
+        else if (e.key === "Escape") location.hash = "#";
+        else if ((e.key === " " || e.key === "Enter") && typing && e.target === document.body) {
+          e.preventDefault();
+          finishTyping();
+        }
+        return;
+      }
+
+      // On the front page: arrows walk the directory, "/" jumps to the search box.
+      var links = visibleLinks();
+      var at = links.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" && links.length) {
         e.preventDefault();
-        finishTyping();
+        links[Math.min(at + 1, links.length - 1)].focus();
+      } else if (e.key === "ArrowUp" && links.length) {
+        e.preventDefault();
+        if (at <= 0) $("dir-search").focus(); else links[at - 1].focus();
+      } else if (e.key === "/") {
+        e.preventDefault();
+        $("dir-search").focus();
       }
     });
 
     window.addEventListener("hashchange", route);
     applyState();
     route();
+    boot();
   }
 
   setup();
