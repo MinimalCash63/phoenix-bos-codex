@@ -155,12 +155,11 @@ CODEX.files = [
       ## Maintenance log
 
       - *Scribe's note:* the recreation subroutines found on this unit were ordered
-        purged. The purge was never logged as complete. Do not go typing ARCADE into
-        SEARCH to check.
-      - *Scribe's note:* the speaker relay on this unit sticks. One Knight swears that
-        cutting it and restoring it, over and over, shook loose something that is not
-        in the inventory. He says it took him six tries, and that slower than ten
-        seconds does nothing. Unverified.
+        purged. The purge was never logged as complete. Initiates are reminded that
+        SEARCH is for the Codex, and not for hunting down the old arcade.
+      - *Fault report 6-10:* speaker relay intermittent. The fault does not reproduce
+        when the relay is cycled at an ordinary pace. After rapid cycling the technician
+        logged a stray signal on the line, source not in the inventory. No action taken.
       - *Scr%be's n#te:* [REDACTED] reports the seal on th!s unit is not [REDACTED].
         A n@me st//ds at the foot of the f1rst page; it was str%ck [REDACTED] times
         before the gl@ss g#ve. //// ENTRY CORRUPTED //// [REDACTED] the tr&e Br0th////
