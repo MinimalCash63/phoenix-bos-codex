@@ -278,8 +278,7 @@ CODEX.files = [
   {
     title: "Recruitment",
     body: `
-      The Brotherhood may take in outsiders who prove themselves worthy. It is not
-      done lightly, and the recruiter answers for the people they bring in.
+      **CLASS:** Procedure // **APPLIES TO:** Recruiters // **STATUS:** In force
 
       ## In brief
 
@@ -311,8 +310,9 @@ CODEX.files = [
     hidden: true,            // not shown in the directory
     parent: "Recruitment",   // the file it is opened from, and goes back to
     body: `
-      This is the procedure a recruiter follows when bringing a new member into
-      the Utah Chapter. Work through it in order.
+      **CLASS:** Procedure, restricted // **APPLIES TO:** Recruiters // **STATUS:** In force
+
+      Work through the steps in order.
 
       ## Before you begin
 
@@ -528,9 +528,10 @@ CODEX.files = [
   {
     title: "Core Tenets (OOC)",
     body: `
-      These are out-of-character expectations for everyone playing in the faction.
-      The server rules always apply and always come first. This file does not
-      repeat them. It only covers what is particular to the Brotherhood.
+      **CLASS:** Player rules (OOC) // **APPLIES TO:** All players in the faction // **STATUS:** In force
+
+      - Server rules always apply and come first. They are not repeated here.
+      - This file covers only what is particular to the Brotherhood.
 
       ## Playing the Brotherhood
 
@@ -551,10 +552,15 @@ CODEX.files = [
   {
     title: "Divisions and Ranks",
     body: `
-      The Brotherhood is divided into orders, each with its own duty. Rank within an
-      order runs from its entry rank, through the non-commissioned officers and the
-      officers, to the High Council, also called High Command. Every member starts
-      in the enlisted ranks before joining an order. Above them all sits the Elder.
+      **CLASS:** Roster // **APPLIES TO:** All members // **STATUS:** In force
+
+      - Three orders: Scribes, Knights and Paladins.
+      - Rank in each order runs: Entry Rank, NCO, Senior NCO, Officers, High Council.
+      - The High Council is also called High Command.
+      - Every member starts in the enlisted ranks before joining an order.
+      - The Elder sits above all.
+
+      ## Rank chart
 
       | **Elder** / Sentinel / Advisor (former Elders) |
       | Tier | Scribes | Knights | Paladins |
@@ -575,14 +581,19 @@ CODEX.files = [
         armor and its hardest tasks. They also keep the Brotherhood's discipline:
         punishment, courts martial and the enforcement of the Codex are theirs.
 
-      The orders stand side by side. A Paladin does not command a Scribe, nor a
-      Scribe a Knight, simply by belonging to a different order. Authority comes
-      from rank and from the chain, as set out in The Chains That Bind.
+      ## Authority
+
+      - No order outranks another. A Paladin does not command a Scribe, nor a
+        Scribe a Knight, by order alone.
+      - Authority comes from rank and from the chain. See {{The Chains That Bind}}.
 
       ## Promotion
 
-      Promotion is earned through merit, through reports of your service, and
-      through the skill and dedication your superiors see in you.
+      Promotion is earned through:
+
+      - Merit.
+      - Reports of service.
+      - Skill and dedication, as observed by superiors.
     `
   },
 
@@ -671,8 +682,7 @@ CODEX.files = [
   {
     title: "The Sanctity of Technology",
     body: `
-      The Brotherhood exists to find the technology of the old world, to understand
-      it and to keep it safe. Every member is a custodian of whatever they carry.
+      **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
       ## What we protect
 
@@ -697,8 +707,7 @@ CODEX.files = [
   {
     title: "Technological Authority",
     body: `
-      The Brotherhood claims the right to decide who may hold dangerous technology.
-      Within the chapter, that right is held through rank.
+      **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
       ## Who decides
 
@@ -706,9 +715,8 @@ CODEX.files = [
 
       ## The armory and the archive
 
-      The armory and the archive are held by the Scribal Quartermasters and the
-      Head Scribe. Knights, Paladins and Scribes, and the ranks above them, may
-      issue from them.
+      - Held by: the Scribal Quartermasters and the Head Scribe.
+      - May issue from them: Knights, Paladins and Scribes, and the ranks above them.
 
       ## Who may carry what
 
@@ -719,8 +727,9 @@ CODEX.files = [
 
       ## Disposal
 
-      Only the Elder may order technology destroyed. Brotherhood technology is
-      never traded, sold or lent out, by anyone, for any reason.
+      - Only the Elder may order technology destroyed.
+      - Brotherhood technology is never traded, sold or lent out, by anyone, for
+        any reason.
     `
   },
 
@@ -728,8 +737,9 @@ CODEX.files = [
   {
     title: "Tech Mugging",
     body: `
-      Tech mugging is the confiscation of dangerous technology from outsiders. It
-      has to be done with discipline, or it is only banditry.
+      **CLASS:** Procedure (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
+
+      Tech mugging: the confiscation of dangerous technology from outsiders.
 
       ## How it is done
 
@@ -773,8 +783,7 @@ CODEX.files = [
   {
     title: "Abominations",
     body: `
-      The Brotherhood holds that some things born of the old world's sins cannot be
-      trusted, bargained with or allowed near its technology.
+      **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
       | Kind | Stance |
       | Super mutants | Immediately hostile. |
@@ -804,8 +813,7 @@ CODEX.files = [
   {
     title: "Foreign Policy",
     body: `
-      The Brotherhood is not a government and does not seek to rule the wasteland.
-      It deals with outsiders only so far as the mission is served by it.
+      **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
       ## Standing with other factions
 
@@ -836,13 +844,12 @@ CODEX.files = [
   {
     title: "Chems",
     body: `
-      A soldier who is not in control of themselves is a danger to everyone beside them.
+      **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
       ## The rule
 
-      The Brotherhood permits every pre-war chem and forbids every post-war one.
-      What the old world made in its laboratories was tested, measured and
-      recorded. What the wasteland cooks up in a shack was not.
+      - Every pre-war chem is permitted.
+      - Every post-war chem is forbidden.
 
       ## General rules
 
@@ -868,10 +875,10 @@ CODEX.files = [
       | Buffout | Combat | Prescription only |
       | Daytripper | Crafting and looting | Prescription only |
 
-      Psycho, Buffout and Daytripper take hold of their users quickly, so they
-      may only be carried or used by a member who holds a prescription. Using
-      any of the three without one is treated as misuse of chems. How
-      prescriptions are given is set out in the file on Scribal Prescriptions.
+      - Psycho, Buffout and Daytripper are highly addictive. They may only be
+        carried or used by a member who holds a prescription.
+      - Using any of the three without one is treated as misuse of chems.
+      - See {{Scribal Prescriptions}}.
 
       ## Forbidden: post-war chems
 
@@ -885,8 +892,8 @@ CODEX.files = [
       | Healing powder / Bitter drink / other tribal remedies | Tribal medicine, untested and unrecorded. |
       | Any home-made or custom chem | Unknown contents. |
 
-      No member may carry, use, buy or sell a post-war chem. Any found in the
-      field is handed to a Scribe.
+      - No member may carry, use, buy or sell a post-war chem.
+      - Any found in the field is handed to a Scribe.
     `
   },
 
@@ -894,11 +901,10 @@ CODEX.files = [
   {
     title: "Scribal Prescriptions",
     body: `
-      Chems are medicine before they are anything else, and medicine is the
-      business of the Scribes.
+      **CLASS:** Procedure (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
-      A prescription is a permission slip. It allows one member to use one
-      controlled chem for one stated purpose, and nothing beyond that.
+      A prescription is a permission slip: one member, one controlled chem, one
+      stated purpose.
 
       | Chem | May be prescribed for |
       | Daytripper | Crafting and looting |
@@ -919,7 +925,7 @@ CODEX.files = [
   {
     title: "Gambling/Alcohol",
     body: `
-      Off-duty vices are tolerated only so far as they never touch a member's duty.
+      **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
       ## Alcohol
 
@@ -949,8 +955,7 @@ CODEX.files = [
   {
     title: "Judgement and Penance",
     body: `
-      Breaking the Codex has consequences. Judgement is given through the chain, and
-      penance is set to fit the offence.
+      **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
       ## Who judges
 
