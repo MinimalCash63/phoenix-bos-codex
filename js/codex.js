@@ -757,6 +757,32 @@
     document.addEventListener("pointerdown", wake);
     document.addEventListener("keydown", wake);
 
+    // Outcast colours only: every few seconds the picture tears. Two bands of
+    // the screen jump sideways for a moment, two or three times in a row.
+    function tearOnce(left) {
+      var scr = document.querySelector(".screen"), top = scr.getBoundingClientRect().top;
+      var place = function (ids, hgt, dx) {
+        var y = Math.round(Math.random() * (window.innerHeight - hgt) - top);
+        ids.forEach(function (id) { $(id).setAttribute("y", y); $(id).setAttribute("height", hgt); });
+        $(ids[1]).setAttribute("dx", dx);
+      };
+      var dir = Math.random() < 0.5 ? -1 : 1;
+      place(["tear-bg1", "tear-b1"], 24 + Math.round(Math.random() * 110), dir * (18 + Math.round(Math.random() * 70)));
+      place(["tear-bg2", "tear-b2"], 6 + Math.round(Math.random() * 30), -dir * (10 + Math.round(Math.random() * 45)));
+      $("tear-ghost").setAttribute("dx", dir * (3 + Math.round(Math.random() * 8)));
+      scr.classList.add("torn");
+      setTimeout(function () {
+        scr.classList.remove("torn");
+        if (left > 1) setTimeout(function () { tearOnce(left - 1); }, 30 + Math.random() * 90);
+      }, 50 + Math.random() * 90);
+    }
+    (function tearLoop() {
+      setTimeout(function () {
+        if (outcast && state.motion === "on" && !document.hidden) tearOnce(1 + Math.floor(Math.random() * 3));
+        tearLoop();
+      }, 2500 + Math.random() * 5500);
+    })();
+
     window.addEventListener("hashchange", route);
     applyState();
     route();

@@ -54,9 +54,45 @@
   --todo:   #ffd166;
 }
 #secret { -webkit-user-select: none; user-select: none; }
-:root:not([data-color="outcast"]) .emblem.outcast,
-:root[data-color="outcast"] .emblem.bos,
-:root:not([data-color="outcast"]) .cracks { display: none; }
+/* The Outcast emblem, cracks and static are switched off in the page itself
+   and switched on here, so they can never show by accident. */
+:root[data-color="outcast"] .emblem.bos { display: none; }
+:root[data-color="outcast"] .emblem.outcast,
+:root[data-color="outcast"] .cracks,
+:root[data-color="outcast"] .static { display: block !important; }
+/* Outcast colours: certain names are struck out */
+:root[data-color="outcast"] .oc { background: var(--fg); color: var(--fg); text-shadow: none; }
+:root[data-color="outcast"] .oc::selection { color: var(--bg); }
+/* Outcast colours: a failing screen. The picture dims and jumps; codex.js
+   adds the tearing. */
+:root[data-color="outcast"] .motion .screen { animation: flicker-hard 3.1s linear infinite; }
+:root[data-color="outcast"] .screen.torn { filter: url(#tear); }
+@keyframes flicker-hard {
+  0%, 100% { opacity: 1; }
+  3%  { opacity: 0.82; } 4% { opacity: 0.97; } 6% { opacity: 0.6; } 7% { opacity: 0.95; }
+  21% { opacity: 1; } 22% { opacity: 0.45; } 23% { opacity: 0.9; } 24.5% { opacity: 0.7; } 26% { opacity: 1; }
+  44% { opacity: 0.93; } 47% { opacity: 1; } 48% { opacity: 0.74; } 49% { opacity: 1; }
+  63% { opacity: 1; } 64% { opacity: 0.3; } 65% { opacity: 0.85; } 66% { opacity: 0.5; } 68% { opacity: 0.96; }
+  83% { opacity: 0.88; } 84% { opacity: 1; } 91% { opacity: 0.66; } 92% { opacity: 1; }
+}
+/* Outcast colours: static over the picture */
+.static { display: none; }
+:root[data-color="outcast"] .static {
+  display: block;
+  position: fixed;
+  inset: -100px;
+  z-index: 28;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.8  0 0 0 0 0.75  0 0 0 1.4 -0.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-color="outcast"] .motion .static { animation: static 0.42s steps(1) infinite; }
+@keyframes static {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-37px, 22px); } 34% { transform: translate(51px, -44px); }
+  51% { transform: translate(-18px, -61px); } 68% { transform: translate(63px, 35px); } 85% { transform: translate(-55px, 48px); }
+}
+.cracks { display: none; }
 /* Outcast colours: certain names are struck out */
 :root[data-color="outcast"] .oc { background: var(--fg); color: var(--fg); text-shadow: none; }
 :root[data-color="outcast"] .oc::selection { color: var(--bg); }
@@ -88,9 +124,14 @@
   pointer-events: none;
   fill: none;
 }
-.cracks path { vector-effect: non-scaling-stroke; stroke-linejoin: bevel; }
-.crack-shade { stroke: rgba(0, 0, 0, 0.7); stroke-width: 3; transform: translate(1.5px, 1.5px); }
-.crack-line  { stroke: rgba(255, 225, 220, 0.38); stroke-width: 1; }
+.cracks path { vector-effect: non-scaling-stroke; stroke-linejoin: bevel; stroke-linecap: round; }
+.cr-fill { opacity: 0.45; }
+.cr-fill path { fill: #fff; stroke: none; }                 /* shards catching the light */
+.cr-shade { stroke: rgba(0, 0, 0, 0.8); stroke-width: 3.2; transform: translate(1.6px, 1.8px); }
+.cr-a { stroke: rgba(255, 244, 240, 0.85); stroke-width: 1.7; }   /* near the impact */
+.cr-b { stroke: rgba(255, 236, 230, 0.6);  stroke-width: 1.1; }
+.cr-c { stroke: rgba(255, 228, 222, 0.42); stroke-width: 0.7; }   /* hairlines, far out */
+.cr-glint { stroke: var(--fg); stroke-width: 0.8; opacity: 0.4; transform: translate(-1.2px, -1px); }
 
 * { box-sizing: border-box; }
 
@@ -206,6 +247,9 @@ button:focus-visible, a:focus-visible {
 }
 /* dark outline round the wings, ring and gears, to match the sword */
 .emblem .edge { stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+.emblem.outcast .edge { fill: var(--bg); stroke-width: 4.6; }
+.emblem .rim { fill: currentColor; stroke: var(--bright); stroke-width: 0.8; stroke-linejoin: round; }   /* pale rim on the Outcast emblem */
+.emblem .oc-cut { fill: none; stroke: var(--bg); stroke-width: 1.1; stroke-linecap: round; opacity: 0.75; }  /* the groove down the blade */
 .emblem .ring-edge { stroke: var(--bg); }
 .emblem .sword { stroke: var(--bg); stroke-width: 5.4; paint-order: stroke; }
 .emblem .sword .hole { fill: var(--bg); stroke: none; }
@@ -389,12 +433,11 @@ article h3::after {                 /* the rule that runs out to the right of a 
 }
 .stamp {
   padding: 0.15em 0.7em;
-  border: 2px solid currentColor;
+  border: 1px solid currentColor;
   color: var(--bright);
   font-weight: bold;
   letter-spacing: 0.3em;
   margin-left: auto;
-  transform: rotate(-4deg);
   opacity: 0.85;
 }
 .stamp[hidden] { display: none; }
