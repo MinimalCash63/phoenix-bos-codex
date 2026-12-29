@@ -331,6 +331,9 @@ CODEX.files = [
       - The salute is the right fist brought to the chest.
       - "Ad Victoriam" is given as a greeting, a farewell and an answer to an order.
         It means "to victory".
+      - "Semper Invictus" means "always undefeated". It is the chapter's second
+        call, given in victory or as a sign of the chapter's will to succeed
+        against all odds.
       - A junior salutes first. A senior returns it.
 
       ## Forms of address
