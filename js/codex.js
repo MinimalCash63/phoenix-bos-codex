@@ -959,11 +959,29 @@
       applyState();
       sound("button");
     });
+    // Hidden: switch the sound on and off six times inside ten seconds and
+    // the music in sounds/hail-maxson.mp3 plays the next time the sound is on.
+    // Switching the sound off stops it. Delete this block and the file to remove it.
+    var flips = [], musicArmed = false, music = null;
+    function secretMusic() {
+      var now = Date.now();
+      flips.push(now);
+      flips = flips.filter(function (t) { return now - t <= 10000; });
+      if (flips.length >= 6) { musicArmed = true; flips = []; }
+      if (state.sound !== "on") { if (music) music.pause(); return; }
+      if (!musicArmed) return;
+      musicArmed = false;
+      if (!music) music = new Audio("sounds/hail-maxson.mp3");
+      music.currentTime = 0;
+      music.play().catch(function () {});
+    }
+
     $("btn-sound").addEventListener("click", function () {
       toggle("sound", "off", "on");
       setHum(state.sound === "on");
       if (state.sound !== "on") typingBed(false);
       sound("button");
+      secretMusic();
     });
     $("btn-motion").addEventListener("click", function () {
       toggle("motion", "on", "off");
