@@ -387,6 +387,7 @@
   // The Maxson name is blacked out in the hidden Outcast colours (the praise
   // lines are swapped to Bob instead, further down).
   function strike(html) {
+    if (plain) return html;   // files left as written keep their names
     return html.replace(/((?:Arthur |Roger )?Maxson)(?! Black)(?![^<]*>)/g, '<span class="oc">$1</span>');
   }
 

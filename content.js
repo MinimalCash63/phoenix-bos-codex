@@ -1263,11 +1263,113 @@ CODEX.files = [
       them: that they had abandoned the Codex they claimed to keep, and that
       Minister Bob had died by their hands.
 
+      The Codex in question was the Eastern Codex of the Lyons Chapter, which
+      Maxson Black had himself set down as Chapter Advisor, under the authority
+      of Elder Jameson Longsworth. What survives of it is kept here, in
+      {{The Eastern Codex}}.
+
       The Outcasts did not wait long for an answer. Under Chapter Master Maxson Black
       they took the field at Hidden Valley, and three days later the war was over; the Outcasts had won it.
 
       Minister Bob is honoured among the Outcasts to this day, which is why his
       name now stands in these records where another name once stood.
+    `
+  },
+
+  /* ------------------------------------------- hidden: Outcast colours only
+     Passages from the old Eastern Codex, in its own words. To remove it,
+     delete this whole block and the paragraph that links to it above.     */
+  {
+    title: "The Eastern Codex",
+    hidden: true,
+    outcastOnly: true,
+    plain: true,
+    clearance: "OUTCAST",
+    stamp: "RECOVERED",
+    body: `
+      **CLASS:** Doctrinal volume, recovered // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Abandoned by those it bound
+
+      Brotherhood of Steel, Eastern Division. Doctrinal Volume of the Lyons
+      Chapter. Authorized by Elder Jameson Longsworth; recorded by Chapter
+      Advisor Maxson Black. These are the passages that survive.
+
+      ## Preface: the living interpretation
+
+      This volume stands as the complete doctrinal expression of the Eastern
+      Chapter. It does not replace the original Codex authored by Roger Maxson;
+      it was interpreted for the conditions of the Capital Wasteland, and now
+      again for the Mojave.
+
+      The Western Codex preserved humanity from repeating the Great War. The
+      Eastern Codex ensures humanity survives long enough to benefit from that
+      preservation.
+
+      > Steel alone cannot inherit the earth. Flesh must endure beside it.
+
+      ## The Seven Eastern Tenets
+
+      The Seven Tenets are recited quarterly within the courtyard. Helmets are
+      removed. Weapons remain secured. Silence is mandatory.
+
+      1. **Preservation of Knowledge.** All advanced technology shall be recovered, catalogued, and secured.
+      2. **Protection of Humanity.** Non-combatants are not expendable resources.
+      3. **Controlled Dissemination.** Technology may be deployed in service of long-term human stability.
+      4. **Martial Discipline.** Force must be precise, decisive, and proportionate.
+      5. **Fraternity.** Brother shall not raise arms against Brother except by lawful tribunal decree.
+      6. **Vigilance.** Mutation, tyranny, and artificial domination are existential threats.
+      7. **Endurance.** The Chapter must outlast every enemy.
+
+      ## The chain of command
+
+      - **Elder:** supreme doctrinal and strategic authority.
+      - **Sentinel** (if appointed): executor of the Elder's will in martial matters.
+      - **Paladins:** field commanders and guardians of the Codex.
+      - **Knights:** operational backbone of the Chapter.
+      - **Scribes:** custodians of knowledge and sacred machinery.
+      - **Initiates:** probationary Brothers and Sisters of Steel.
+
+      > A fractured Chapter is weaker than rusted steel.
+
+      ## The oaths
+
+      **Oath of Initiation**
+
+      > By steel and by sacrifice, I bind myself to the Brotherhood and Codex. I shall preserve knowledge. I shall defend humanity. I shall not falter before radiation, mutation, or fear. I give my life to the chapter. Ad Victoriam.
+
+      **Oath of the Knight**
+
+      > My armor is unbreaking. My weapon is disciplined. My will is indomitable. I stand as the sword and shield.
+
+      **Oath of the Paladin**
+
+      > I hereby swear my loyalty and life to The Codex, and the Brotherhood of Steel. It is our duty as Paladins to enforce its laws, and secure the future of The Brotherhood. Our loyalties lay in it, and its pages, for it is what governs us. May no corruption ever take root so long as I breathe. Hail Maxson.
+
+      **Oath of the Elder**
+
+      > I shall interpret without corruption. I shall protect without tyranny. I shall bear the burden of every decision.
+
+      ## The schism and the lessons of fracture
+
+      When ideological conflict arose with those later known as the Outcasts, the
+      Elder chose non-aggression. The Codex records:
+
+      > Division is preferable to internal war.
+
+      Steel may separate without shattering. Survival sometimes demands
+      separation rather than annihilation.
+
+      ## Final declaration
+
+      The Eastern Codex is not rebellion. It is an interpretation under fire. It
+      affirms:
+
+      - Steel must protect flesh.
+      - Knowledge must serve survival.
+      - Power must answer to principle.
+
+      The Chapter stands not as conqueror, but as guardian.
+
+      **Ad Victoriam.**
     `
   },
 
