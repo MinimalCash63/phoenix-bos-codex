@@ -218,15 +218,38 @@ CODEX.files = [
     title: "Core Tenets (OOC)",
     body: `
       These are out-of-character expectations for everyone playing in the faction.
-      They sit on top of the server's own rules, which always apply.
+      The server rules always apply and always come first. This file only picks
+      out the ones that matter most day to day. Read the full server rules as well.
 
-      [[This whole file is a draft. Replace it with the faction's real OOC rules.]]
+      ## Conduct
 
-      - Follow the server rules at all times. Faction rank gives no exemption.
-      - Keep in-character conflict in character. Do not carry grudges into OOC chat.
-      - Respect the people you play with, inside the faction and out of it.
-      - Stay in character while on duty. Use the proper OOC channels when you must speak out of it.
-      - Do not use faction equipment, armor or weapons for anything other than faction roleplay.
+      - Be respectful. No racism, homophobia or toxic behaviour, in character or out.
+      - Respect staff decisions. Take disagreements up afterwards through the proper channels.
+      - No erotic roleplay of any kind.
+      - All characters must be 18 or older.
+      - Keep in-character matters in character, and keep sensitive IC information out of OOC chat.
+
+      ## Roleplay
+
+      - No metagaming. Your character knows only what they learned in character.
+      - No powergaming, and no using the rules to wriggle out of a roleplay situation.
+      - Roleplay comes before combat. No one is killed on sight without proper escalation,
+        unless the server rules make them kill-on-sight.
+      - Follow FearRP, the New Life Rule and the mugging rules exactly as the server sets them.
+      - Go easy on new players (level 10 or lower). They may not be mugged, tech
+        mugged, branded or enslaved.
+      - Play the Brotherhood as the Brotherhood. As a core faction we are hostile to
+        the other core factions.
+
+      ## Faction property
+
+      - Faction armor and branded equipment are never sold, gifted or put on the Black Market.
+      - No moving items or caps between your own characters.
+      - Leaving the faction with its equipment is a defection, and needs Management
+        approval beforehand. So does any attempt to remove a faction leader.
+
+      ## Faction matters
+
       - Report rule-breaking to [[who? faction leadership / staff]] rather than dealing with it yourself.
       - [[Activity requirements, if any.]]
       - [[Rules about alternate characters in other factions, if any.]]
@@ -270,11 +293,12 @@ CODEX.files = [
       of the Sword studies weapons, the Order of the Shield studies armor and
       defences, and the Order of the Quill keeps the records and the history.
 
-      [[Say here whether the Utah Chapter uses these three orders, and who heads each.]]
-
       ## Promotion
 
       [[How are promotions earned? Who can promote whom? Any time-in-rank or training requirements?]]
+
+      (OOC) The server limits a core faction to 7 High Command and 15 Officers.
+      No one may be made to fill in a recruitment application in order to rank up.
     `
   },
 
@@ -316,6 +340,46 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 08 */
   {
+    title: "Customs and Address",
+    body: `
+      A chapter is held together by its habits as much as its laws. These are ours.
+
+      [[These customs are a draft. Change them to match how the chapter does things.]]
+
+      ## Greeting and salute
+
+      - The salute is the right fist brought to the chest.
+      - "Ad Victoriam" is given as a greeting, a farewell and an answer to an order.
+        It means "to victory".
+      - A junior salutes first. A senior returns it.
+
+      ## Forms of address
+
+      - Members are addressed by rank, or by rank and name: "Knight", "Scribe Proctor", "Paladin Commander".
+      - The Elder is addressed as "Elder", and never by name alone.
+      - Members of equal rank may call each other "Brother" or "Sister".
+      - Outsiders are "outsider", "wastelander" or "civilian". They are never "Brother" or "Sister".
+
+      ## The fallen
+
+      - Every member wears holotags. When a Brother or Sister falls, their tags are
+        brought home, whatever else has to be left.
+      - Their armor and weapons are recovered where it can be done. The technology
+        outlives the one who carried it.
+      - The names of the fallen are entered in the chapter's record by the Scribes
+        and read aloud. [[When? e.g. at each gathering of the chapter.]]
+
+      ## Bearing
+
+      - Armor and weapons are kept clean and in working order. A neglected weapon
+        insults the Scribes who catalogued it.
+      - Disputes between members are settled inside the walls, never in front of outsiders.
+      - What is said in the bunker stays in the bunker.
+    `
+  },
+
+  /* ---------------------------------------------------------- 09 */
+  {
     title: "Recruitment",
     body: `
       The Brotherhood may take in outsiders who prove themselves worthy. Recruitment
@@ -329,9 +393,10 @@ CODEX.files = [
       ## Who may be recruited
 
       - The candidate must be human and free of mutation.
+      - The candidate must be an adult. (OOC: all characters on the server are 18 or older.)
       - The candidate must come willingly and must not be bound by oath to another faction.
       - The candidate must be judged sound of mind and able to follow orders.
-      - [[Any other requirements: age of character, background, application, interview...]]
+      - [[Any other requirements: background, interview...]]
 
       ## The process
 
@@ -349,7 +414,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 09 */
+  /* ---------------------------------------------------------- 10 */
   {
     title: "Chems",
     body: `
@@ -379,7 +444,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 10 */
+  /* ---------------------------------------------------------- 11 */
   {
     title: "Scribal Prescriptions",
     body: `
@@ -395,10 +460,11 @@ CODEX.files = [
       - Prescriptions are recorded in [[where?]] so that any superior can check them.
       - Using a chem outside of a prescription is treated as recreational use. See the file on Chems.
       - A Scribe who prescribes carelessly answers for the result.
+      - No chem is ever given to anyone by force, member or outsider.
     `
   },
 
-  /* ---------------------------------------------------------- 11 */
+  /* ---------------------------------------------------------- 12 */
   {
     title: "Gambling/Alcohol",
     body: `
@@ -425,10 +491,11 @@ CODEX.files = [
         are judged to be addicted to or obsessed with the pastime, you will be
         investigated and banned from gambling.
       - Brotherhood equipment and technology are never to be used as a stake.
+      - Pay what you lose. (OOC: under server rules, failing to honour a bet can get your character perma-killed.)
     `
   },
 
-  /* ---------------------------------------------------------- 12 */
+  /* ---------------------------------------------------------- 13 */
   {
     title: "The Sanctity of Technology",
     body: `
@@ -453,7 +520,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 13 */
+  /* ---------------------------------------------------------- 14 */
   {
     title: "Technological Authority",
     body: `
@@ -469,7 +536,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 14 */
+  /* ---------------------------------------------------------- 15 */
   {
     title: "Tech Mugging",
     body: `
@@ -477,8 +544,6 @@ CODEX.files = [
       has to be done with discipline, or it is only banditry.
 
       ## How it is done
-
-      [[Set out the faction's rules on confiscating tech from outsiders. The points below are a starting draft.]]
 
       - Always approach wastelanders in a neutral or friendly manner. An outsider
         is not an enemy for simply being armed.
@@ -490,8 +555,24 @@ CODEX.files = [
       - Identify yourself and state your demand before any force is used.
       - Take the technology in question and nothing else. Caps, food and personal
         effects are not ours to take.
-      - A person who surrenders their technology peacefully is not to be harmed.
+      - A person who surrenders their technology peacefully is not to be harmed
+        and is released at once.
       - Everything confiscated is logged and handed to [[the Scribes / the quartermaster]].
+
+      ## Server rules for tech mugging (OOC)
+
+      - You must be wearing Brotherhood faction armor.
+      - You may take only what is listed in the tech recycler, from the person's
+        inventory and bags.
+      - Weapons and armor can only be taken if they are unequipped. You cannot make
+        someone unequip them, unless the item is branded to the Brotherhood.
+      - The normal mugging rules apply: the person must be restrained under FearRP
+        or knocked out and bound, blindfolds come off, and the same person cannot
+        be mugged again for 30 minutes.
+      - Release the person when you are done. They may not be killed afterwards.
+        The one exception is that ghouls and mutants may be killed after being tech mugged.
+      - New players (level 10 or lower) and players who are AFK in their spawn may
+        not be tech mugged.
 
       ## What may be confiscated
 
@@ -500,32 +581,6 @@ CODEX.files = [
       ## What may not
 
       [[e.g. common firearms, medical supplies in use, property of allies.]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 15 */
-  {
-    title: "Research",
-    body: `
-      Recovering technology is half the work. Understanding it is the other half,
-      and that work belongs to the Scribes.
-
-      ## How research is run
-
-      [[Describe how research works for the faction on the server: who can start a project, how it is approved, where results are recorded.]]
-
-      - Research projects are approved by [[which rank?]].
-      - Findings are written up and filed in the archive. Unrecorded work does not count.
-      - Dangerous experiments require [[what sign-off or precautions?]].
-
-      ## Forbidden study
-
-      The Brotherhood was founded by soldiers who saw what unrestrained science did
-      to living people. Some lines are not crossed.
-
-      - No experimentation on unwilling human subjects.
-      - No work with the Forced Evolutionary Virus or its derivatives.
-      - [[Anything else your chapter forbids.]]
     `
   },
 
@@ -539,10 +594,11 @@ CODEX.files = [
       [[Set your chapter's actual stance for each. Chapters differ a great deal on this.]]
 
       | Kind | Stance |
-      | Super mutants | [[e.g. hostile on sight. They are the Forced Evolutionary Virus given legs.]] |
-      | Feral ghouls | [[e.g. destroyed on sight]] |
+      | Super mutants | [[e.g. hostile. They are the Forced Evolutionary Virus given legs.]] |
+      | Feral ghouls | Destroyed on sight. |
       | Non-feral ghouls | [[e.g. distrusted and barred from Brotherhood ground, but not attacked without cause]] |
       | Synthetic humans | [[e.g. destroyed, as the eastern chapter under Arthur Maxson does]] |
+      | Psykers | [[e.g. put down where there is proof of their power being used]] |
       | Mutated wildlife | [[e.g. cleared when it threatens Brotherhood ground]] |
 
       ## Conduct
@@ -550,6 +606,14 @@ CODEX.files = [
       - No abomination may be recruited into the Brotherhood.
       - No abomination may be given or allowed to keep Brotherhood technology.
       - [[Rules on speaking with, trading with or working alongside them.]]
+
+      ## Server rules (OOC)
+
+      - Being hostile in character does not allow killing on sight. Roleplay and
+        escalate first, as the Rules of Engagement require.
+      - Only what the server marks as kill-on-sight, such as feral ghouls and
+        monsters, may be attacked without that.
+      - A psyker may only be perma-killed with evidence that they used their power.
     `
   },
 
@@ -563,12 +627,15 @@ CODEX.files = [
 
       ## Standing with other factions
 
-      [[Fill in the factions present on the server and where the Brotherhood stands with each.]]
-
       | Faction | Standing | Notes |
-      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
-      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
-      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
+      | New California Republic | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
+      | Caesar's Legion | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
+      | Enclave Remnants | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
+      | [[other faction]] | [[allied / neutral / hostile]] | [[notes]] |
+      | [[other faction]] | [[allied / neutral / hostile]] | [[notes]] |
+
+      (OOC) The server requires the four core factions to be hostile to one another.
+      Standing with every other faction is the chapter's own decision.
 
       ## Dealing with outsiders
 
@@ -576,6 +643,7 @@ CODEX.files = [
       - Only [[which rank and above?]] may negotiate or make agreements on the Brotherhood's behalf.
       - Outsiders are not brought onto Brotherhood ground without [[whose permission?]].
       - Nothing about the Brotherhood's numbers, stores or defences is shared with outsiders.
+      - Threats and warnings are given face to face, never over the open radio.
     `
   },
 
@@ -603,6 +671,13 @@ CODEX.files = [
 
       Any member accused of a serious or grave offence may speak in their own
       defence before judgement is passed.
+
+      ## Server rules (OOC)
+
+      - An execution is a perma-kill. It needs a valid PK reason under the server
+        rules and a staff member to approve it.
+      - Removing a character from the server entirely (a CK) needs Management approval.
+      - Taking faction equipment back from a discharged member needs a reason that staff approve.
 
       ## Exile
 
