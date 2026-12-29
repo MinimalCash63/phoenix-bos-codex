@@ -5,8 +5,8 @@
    1. Type AD VICTORIAM into the search box: the terminal answers.
    2. Click the lamp at the top left: it signals "A V" in Morse.
 
-   3. Click "Head Knight" in the rank table four times: three pictures
-      (img/unit-1.webp to unit-3.webp) fade in for a few seconds, then out.
+   3. Click "Head Knight" in the rank table four times: five pictures
+      (img/unit-1.webp to unit-5.webp) fade in for a few seconds, then out.
       It has a harder hint in the same maintenance log.
 
    Delete this file and its line in index.html to remove all three.
@@ -78,20 +78,32 @@
     if (!show) {
       show = document.createElement("div");
       show.setAttribute("aria-hidden", "true");
-      show.style.cssText = "position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;" +
-        "gap:3vw;padding:4vh 3vw;pointer-events:none;opacity:0;transition:opacity 1.6s ease;" +
-        "background:radial-gradient(ellipse at center, var(--bg) 35%, transparent 100%)";
+      show.style.cssText = "position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;" +
+        "justify-content:center;gap:2vh;padding:2vh 3vw;pointer-events:none;opacity:0;transition:opacity 1.6s ease;" +
+        "background:radial-gradient(ellipse at center, var(--bg) 45%, transparent 100%)";
       document.body.appendChild(show);
     }
     show.innerHTML = "";
-    var left = 3;
-    [["img/unit-1.webp", 768 / 1040], ["img/unit-2.webp", 1018 / 1204], ["img/unit-3.webp", 865 / 1407]].forEach(function (p) {
+    // one above, three in a row, one below: [file, width / height, height in vh, widest in vw]
+    var rows = [
+      [["img/unit-4.webp", 420 / 1124, 27, 30]],
+      [["img/unit-1.webp", 768 / 1040, 40, 28], ["img/unit-2.webp", 1018 / 1204, 40, 28], ["img/unit-3.webp", 847 / 1407, 40, 28]],
+      [["img/unit-5.webp", 1242 / 518, 21, 80]]
+    ];
+    var left = 5;
+    rows.forEach(function (row) {
+      var line = document.createElement("div");
+      line.style.cssText = "display:flex;align-items:center;justify-content:center;gap:3vw";
+      show.appendChild(line);
+      row.forEach(function (p) { add(line, p); });
+    });
+    function add(line, p) {
       // each picture is a stencil filled with the screen colour, like the emblem
       var pic = document.createElement("div");
-      pic.style.cssText = "height:min(78vh, " + (28 / p[1]) + "vw);aspect-ratio:" + p[1] + ";background:var(--fg);" +
+      pic.style.cssText = "height:min(" + p[2] + "vh, " + (p[3] / p[1]) + "vw);aspect-ratio:" + p[1] + ";background:var(--fg);" +
         "filter:drop-shadow(0 0 4px var(--glow));" +
         "-webkit-mask:url(" + p[0] + ") center/contain no-repeat;mask:url(" + p[0] + ") center/contain no-repeat";
-      show.appendChild(pic);
+      line.appendChild(pic);
       var img = new Image();
       img.onload = img.onerror = function () {
         if (--left) return;
@@ -100,7 +112,7 @@
         setTimeout(function () { show.innerHTML = ""; showing = false; }, 7400);
       };
       img.src = p[0];
-    });
+    }
   });
 
   /* ---------- 2. The lamp signals in Morse ---------- */
