@@ -1254,7 +1254,7 @@ CODEX.files = [
 
       **Their betrayal is known. Their guilt is proclaimed. And justice shall be relentless.**
 
-      *Signed, Protector Maxson Black, of the Brotherhood Outcasts*
+      *Signed, Chapter Master Maxson Black, of the Brotherhood Outcasts*
 
       ## The Three Days' War
 
@@ -1263,7 +1263,7 @@ CODEX.files = [
       them: that they had abandoned the Codex they claimed to keep, and that
       Minister Bob had died by their hands.
 
-      The Outcasts did not wait long for an answer. Under Protector Maxson Black
+      The Outcasts did not wait long for an answer. Under Chapter Master Maxson Black
       they took the field at Hidden Valley, and three days later the war was over; the Outcasts had won it.
 
       Minister Bob is honoured among the Outcasts to this day, which is why his

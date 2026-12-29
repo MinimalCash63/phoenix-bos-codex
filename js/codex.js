@@ -201,6 +201,9 @@
       zap(0.16 + Math.random() * 0.12, 0.09, 0.03); crackle(7); thump(70, 0.18, 0.2, 0.05);
     } else if (kind === "done") {               // the beep sags and dies
       blip(830, 0.09, 0.05, 0.2); blip(410, 0.3, 0.04, 0.3); crackle(3, 0.2);
+    } else if (kind === "denied") {             // a corrupted file that will not open
+      zap(0.24, 0.14); blip(180, 0.12, 0.06); blip(135, 0.22, 0.06, 0.13); crackle(9);
+      for (var k = 0; k < 7; k++) blip(250 + Math.random() * 1700, 0.028, 0.03, 0.04 + k * 0.034);
     } else if (kind === "tear") {
       zap(0.07 + Math.random() * 0.08, 0.06); if (Math.random() < 0.6) crackle(3);
     } else if (kind === "shatter") {            // switching the broken terminal on
@@ -413,7 +416,7 @@
     ["The Brotherhood", "The Outcasts"],
     ["the Brotherhood", "the Outcasts"],
     ["Brotherhood", "Outcast"],
-    ["Elders", "Protectors"], ["Elder", "Protector"],
+    ["Elders", "Chapter Masters"], ["Elder", "Chapter Master"],
     ["Paladins", "Defenders"], ["Paladin", "Defender"],
     ["Knights", "Outcasts"], ["Knight", "Outcast"],
     ["Scribes", "Specialists"], ["Scribe", "Specialist"], ["Scribal", "Specialist"],
@@ -705,8 +708,20 @@
     return 0;
   }
 
+  var tearOnce = function () {};   // filled in by setup()
+  function denied() {
+    sound("denied");
+    if (state.motion === "on") tearOnce(2);
+  }
+
   function route() {
     var n = currentFile();
+    if (n && outcast) {            // the chapter's files cannot be read in the Outcast colours
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      denied();
+      showHome();
+      return;
+    }
     var h = n ? null : hiddenAt(location.hash);
     // an old numbered link is quietly given its permanent address
     if (n && location.hash !== linkTo(n)) { try { history.replaceState(null, "", linkTo(n)); } catch (e) {} }
@@ -860,13 +875,22 @@
       : uplink(settings.footerUplink);
 
     $("dir-list").innerHTML = files.map(function (file, i) {
-      var heading = file.section ? '<li class="sec" style="--i:' + i + '">' + escapeHtml(file.section) + "</li>" : "";
+      var heading = file.section ? '<li class="sec" style="--i:' + i + '"><span class="ttl">' + escapeHtml(file.section) + "</span></li>" : "";
       return heading + '<li style="--i:' + i + '"><a href="' + linkTo(i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
-        outcastWords(escapeHtml(file.title)) + '<span class="hit"></span></a></li>';
+        '<span class="ttl">' + outcastWords(escapeHtml(file.title)) + '</span><span class="hit"></span></a></li>';
     }).join("") + hiddenFiles.filter(function (f) { return f.outcastOnly; }).map(function (file) {
       return '<li class="oc-file" hidden><a href="#' + slug(file.title) + '"><span class="num">[--]</span>' +
         escapeHtml(file.title) + "</a></li>";
     }).join("");
+
+    // In the Outcast colours the chapter's own files are corrupted: they will
+    // not open, and trying gives an error noise and a tear across the screen.
+    $("dir-list").addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a") : null;
+      if (!outcast || !a || a.closest(".oc-file")) return;
+      e.preventDefault();
+      denied();
+    }, true);
 
     // The secret switch. Six quick clicks on "Maxson" in the credits turn the
     // Outcast colours on; six more, or the COLOR button, turn them off again.
@@ -983,7 +1007,7 @@
 
     // Outcast colours only: every few seconds the picture tears. Two bands of
     // the screen jump sideways for a moment, two or three times in a row.
-    function tearOnce(left) {
+    tearOnce = function (left) {
       var scr = document.querySelector(".screen"), top = scr.getBoundingClientRect().top;
       var place = function (ids, hgt, dx) {
         var y = Math.round(Math.random() * (window.innerHeight - hgt) - top);
@@ -999,7 +1023,7 @@
         scr.classList.remove("torn");
         if (left > 1) setTimeout(function () { tearOnce(left - 1); }, 30 + Math.random() * 90);
       }, 50 + Math.random() * 90);
-    }
+    };
     (function tearLoop() {
       setTimeout(function () {
         if (outcast && state.motion === "on" && !document.hidden) { tearOnce(1 + Math.floor(Math.random() * 3)); sound("tear"); }

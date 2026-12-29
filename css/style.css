@@ -53,6 +53,10 @@
   --glow:   rgba(255, 70, 50, 0.4);
   --todo:   #ffd166;
 }
+/* Outcast colours: the chapter's own files are blacked out in the directory */
+:root[data-color="outcast"] #dir-list li:not(.oc-file) .ttl { background: var(--dim); color: transparent; text-shadow: none; -webkit-user-select: none; user-select: none; }
+:root[data-color="outcast"] #dir-list li:not(.oc-file) a { cursor: not-allowed; }
+:root[data-color="outcast"] #dir-list li:not(.oc-file) .hit { display: none; }
 /* Outcast colours: the Maxson name is blacked out */
 :root[data-color="outcast"] .oc { background: var(--fg); color: var(--fg); text-shadow: none; }
 :root[data-color="outcast"] .oc::selection { color: var(--bg); }
