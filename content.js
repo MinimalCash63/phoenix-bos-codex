@@ -1805,14 +1805,14 @@ CODEX.files = [
       Elder's seal can strike them from the record.
 
       - Chapter Master Maxson Black
-      - Inquisitor Jameson Longsworth
-      - Specialist Cleric Corvian Mechanicus
-      - Senior Specialist Jain Sulyvahn
-      - Squire James Bill
-      - Aspirant Nath II
-      - Senior Initiate Tex Crotchson
-      - Senior Initiate Krognakle Smarkov
-      - Senior Initiate Jubs Grime
+      - Protector Jameson Longsworth
+      - Specialist Corvian Mechanicus
+      - Specialist Jain Sulyvahn
+      - Defender James Bill
+      - Defender Nath II
+      - Defender Tex Crotchson
+      - Defender Krognakle Smarkov
+      - Defender Jubs Grime
 
       *Semper Invicta.*
     `
