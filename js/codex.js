@@ -113,10 +113,13 @@
           return l.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
         });
         html.push('<div class="table-wrap"><table>' + rows.map(function (cells, r) {
-          var tag = r === 0 ? "th" : "td";
+          // The header is the first row that has more than one cell.
+          var tag = cells.length > 1 && !rows.slice(0, r).some(function (x) { return x.length > 1; }) ? "th" : "td";
+          // A row with only one cell stretches across the whole table.
+          var span = cells.length === 1 ? ' class="wide" colspan="' + rows.reduce(function (m, x) { return Math.max(m, x.length); }, 1) + '"' : "";
           return "<tr>" + cells.map(function (c) {
             // " / " inside a table cell starts a new line
-            return "<" + tag + ">" + inline(c).replace(/ \/ /g, "<br>") + "</" + tag + ">";
+            return "<" + tag + span + ">" + inline(c).replace(/ \/ /g, "<br>") + "</" + tag + ">";
           }).join("") + "</tr>";
         }).join("") + "</table></div>");
       } else if (isQuote(line)) {

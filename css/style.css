@@ -217,6 +217,7 @@ article th, article td {
 }
 article th { letter-spacing: 0.1em; text-transform: uppercase; }
 article td:first-child { color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
+article td.wide { color: inherit; text-transform: none; letter-spacing: inherit; }
 
 /* Placeholders: anything written as [[like this]] in content.js */
 mark.todo {

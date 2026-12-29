@@ -1,4 +1,4 @@
-# Brotherhood of Steel Codex
+# Utah Chapter Codex
 
 A small terminal-style website that holds the faction's Codex. It is plain
 HTML, CSS and JavaScript, so there is nothing to install or build.

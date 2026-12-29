@@ -44,13 +44,13 @@
 var CODEX = {};
 
 CODEX.settings = {
-  tabTitle:       "Brotherhood of Steel • Codex",   // browser tab
-  headerName:     "Brotherhood of Steel",           // top left
+  tabTitle:       "Utah Chapter • Codex",           // browser tab
+  headerName:     "Utah Chapter",                   // top left
   headerTerminal: "Project: Phoenix",               // top left, after the //
-  coverLine:      "The Brotherhood of Steel",       // small line above the big title
+  coverLine:      "The Utah Brotherhood of Steel",  // small line above the big title
   title:          "CODEX",
-  motto:          "Recover what was lost. Guard what remains. Uphold the Codex. Serve the Brotherhood.",
-  credits:        "By Decree of [[Elder's name]]\nCredited to Proctor Greyson Creed & Sentinel Maxson Black",
+  motto:          "Honour the Architect. Preserve his teachings. Uphold the Codex. Serve the Brotherhood.",
+  credits:        "By Decree of Elder Titus\nCredited to Proctor Greyson Creed & Sentinel Maxson Black",
   footerRight:    "Scribe Archive // Read Only"     // bottom right
 };
 
@@ -60,7 +60,7 @@ CODEX.files = [
   {
     title: "Introduction",
     body: `
-      This is the Codex of the Brotherhood of Steel. It sets out who we are, what we
+      This is the Codex of the Utah Chapter of the Brotherhood of Steel. It sets out who we are, what we
       believe, how we are organised and what is expected of every Brother and Sister
       who wears our colours.
 
@@ -141,224 +141,6 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 04 */
   {
-    title: "Divisions and Ranks",
-    body: `
-      The Brotherhood is divided into orders, each with its own duty. Rank within an
-      order runs from the enlisted tier, through the non-commissioned officers, to
-      the officers. Above them all sits the Elder.
-
-      [[This table is a placeholder. Fill in your real rank names. Use " / " to put several ranks in one cell.]]
-
-      | Tier | Scribes | Knights | Paladins |
-      | High Command | [[Head Scribe]] | [[Head Knight]] | [[Head Paladin]] |
-      | Officers | [[rank]] / [[rank]] | [[rank]] / [[rank]] | [[rank]] / [[rank]] |
-      | NCO | [[rank]] / [[rank]] | [[rank]] / [[rank]] | [[rank]] / [[rank]] |
-      | Enlisted | [[rank]] | [[rank]] | [[rank]] |
-      | Entry | Initiate | Initiate | Initiate |
-
-      ## The orders
-
-      - **Scribes** keep, study and copy the Brotherhood's knowledge. They run
-        research, maintain the archives and treat the wounded.
-      - **Knights** build, repair and maintain the Brotherhood's equipment, and form
-        the bulk of its fighting strength.
-      - **Paladins** are the Brotherhood's elite soldiers, trusted with its best
-        armor and its hardest tasks.
-
-      [[Add, remove or rename orders to match the faction.]]
-
-      ## Promotion
-
-      [[How are promotions earned? Who can promote whom? Any time-in-rank or training requirements?]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 05 */
-  {
-    title: "The Chain That Binds",
-    body: `
-      The Chain That Binds is the oldest law of the Brotherhood. It governs how
-      orders are given and how they are followed.
-
-      ## The law
-
-      - Orders travel down the chain one link at a time. A superior gives orders to
-        those directly beneath them.
-      - Concerns travel up the chain the same way. Take them to your direct superior,
-        not over their head.
-      - A lawful order is obeyed, promptly and without public argument.
-      - Whoever gives an order is responsible for what comes of it.
-
-      ## When the chain is broken
-
-      If your superior is dead, missing or unfit, command passes to the next most
-      senior member present. In the field, the ranking member present speaks for
-      the Brotherhood.
-
-      ## Unlawful orders
-
-      No one may order a Brother or Sister to break the Codex. If you are given such
-      an order, refuse it respectfully and report it up the chain at the first
-      opportunity.
-
-      [[Add any chapter-specific rules: who may bypass the chain, how the orders outrank each other, etc.]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 06 */
-  {
-    title: "Core Tenets (IC)",
-    body: `
-      These are the beliefs every member is expected to hold and act on in character.
-
-      1. **Technology is to be preserved.** The old world destroyed itself with
-         tools it did not respect. We recover those tools and keep them from those
-         who would misuse them.
-      2. **The Brotherhood comes first.** Before personal gain, before friendships
-         outside the walls, before your own comfort.
-      3. **Obey the Chain That Binds.** Discipline is what separates us from raiders
-         in stolen armor.
-      4. **Never abandon a Brother or Sister.** We bring our people home, and we
-         bring their equipment home with them.
-      5. **Knowledge is to be recorded.** What is learned and not written down is
-         lost the moment its keeper dies.
-      6. **Carry yourself with honour.** You represent the Brotherhood to everyone
-         who sees you. Act like it.
-
-      [[Add, remove or reword tenets to match your chapter.]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 07 */
-  {
-    title: "Core Tenets (OOC)",
-    body: `
-      These are out-of-character expectations for everyone playing in the faction.
-      They sit on top of the server's own rules, which always apply.
-
-      [[This whole file is a draft. Replace it with the faction's real OOC rules.]]
-
-      - Follow the server rules at all times. Faction rank gives no exemption.
-      - Keep in-character conflict in character. Do not carry grudges into OOC chat.
-      - Respect the people you play with, inside the faction and out of it.
-      - Stay in character while on duty. Use the proper OOC channels when you must speak out of it.
-      - Do not use faction equipment, armor or weapons for anything other than faction roleplay.
-      - Report rule-breaking to [[who? faction leadership / staff]] rather than dealing with it yourself.
-      - [[Activity requirements, if any.]]
-      - [[Rules about alternate characters in other factions, if any.]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 08 */
-  {
-    title: "The Sanctity of Technology",
-    body: `
-      The Brotherhood exists because of technology: to find it, to understand it and
-      to keep it safe. Every member is a custodian of whatever they carry.
-
-      ## What we protect
-
-      - Energy weapons and their components.
-      - Power armor and its frames, plates and fusion cores.
-      - Pre-war military, medical and scientific equipment.
-      - Data: holotapes, terminals, schematics and research notes.
-
-      ## A member's duties
-
-      - Maintain your issued equipment. Report damage, do not hide it.
-      - Never sell, trade, gift or lend Brotherhood technology to an outsider.
-      - Never leave technology behind in the field if it can be carried or destroyed.
-      - Hand in anything recovered. It belongs to the Brotherhood, not to its finder.
-
-      [[List anything your chapter treats as restricted that is not covered above.]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 09 */
-  {
-    title: "Technological Authority",
-    body: `
-      The Brotherhood claims the right to decide who may hold dangerous technology.
-      That claim has to be exercised with discipline, or it is only banditry.
-
-      ## Confiscation
-
-      [[Set out the faction's rules on confiscating tech from outsiders. The points below are a starting draft.]]
-
-      - Confiscation must be ordered or approved by [[which rank and above?]].
-      - Identify yourself and state your demand before any force is used.
-      - Take the technology in question and nothing else. Caps, food and personal
-        effects are not ours to take.
-      - A person who surrenders their technology peacefully is not to be harmed.
-      - Everything confiscated is logged and handed to [[the Scribes / the quartermaster]].
-
-      ## What may be confiscated
-
-      [[e.g. energy weapons, power armor, pre-war military hardware. List exceptions, such as allied factions.]]
-
-      ## What may not
-
-      [[e.g. common firearms, medical supplies in use, property of allies.]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 10 */
-  {
-    title: "Arms and Armor",
-    body: `
-      The Brotherhood's equipment is issued, not owned. It is given according to
-      rank and training, and it can be taken back.
-
-      ## Power armor
-
-      | Armor | Issued to | Notes |
-      | T-45 | [[rank and above]] | [[training or certification needed?]] |
-      | T-51 | [[rank and above]] | [[training or certification needed?]] |
-
-      - Power armor is worn on duty and returned to [[where?]] afterwards.
-      - Loss of a suit is reported immediately and investigated.
-
-      ## Weapons
-
-      | Weapon | Issued to |
-      | Laser pistol | [[rank and above]] |
-      | Laser rifle | [[rank and above]] |
-      | [[other weapons]] | [[rank and above]] |
-
-      ## Uniform
-
-      [[What do members wear off duty or below power armor rank? Any rules on insignia or colours?]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 11 */
-  {
-    title: "Research",
-    body: `
-      Recovering technology is half the work. Understanding it is the other half,
-      and that work belongs to the Scribes.
-
-      ## How research is run
-
-      [[Describe how research works for the faction on the server: who can start a project, how it is approved, where results are recorded.]]
-
-      - Research projects are approved by [[which rank?]].
-      - Findings are written up and filed in the archive. Unrecorded work does not count.
-      - Dangerous experiments require [[what sign-off or precautions?]].
-
-      ## Forbidden study
-
-      The Brotherhood was founded by soldiers who saw what unrestrained science did
-      to living people. Some lines are not crossed.
-
-      - No experimentation on unwilling human subjects.
-      - No work with the Forced Evolutionary Virus or its derivatives.
-      - [[Anything else your chapter forbids.]]
-    `
-  },
-
-  /* ---------------------------------------------------------- 12 */
-  {
     title: "Abominations",
     body: `
       The Brotherhood holds that some things born of the old world's sins cannot be
@@ -381,9 +163,53 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 13 */
+  /* ---------------------------------------------------------- 05 */
   {
-    title: "Chems, Alcohol and Gambling",
+    title: "Core Tenets (IC)",
+    body: `
+      These are the beliefs every member is expected to hold and act on in character.
+
+      1. **Technology is to be preserved.** The old world destroyed itself with
+         tools it did not respect. We recover those tools and keep them from those
+         who would misuse them.
+      2. **The Brotherhood comes first.** Before personal gain, before friendships
+         outside the walls, before your own comfort.
+      3. **Obey the Chains That Bind.** Discipline is what separates us from raiders
+         in stolen armor.
+      4. **Never abandon a Brother or Sister.** We bring our people home, and we
+         bring their equipment home with them.
+      5. **Knowledge is to be recorded.** What is learned and not written down is
+         lost the moment its keeper dies.
+      6. **Carry yourself with honour.** You represent the Brotherhood to everyone
+         who sees you. Act like it.
+
+      [[Add, remove or reword tenets to match your chapter.]]
+    `
+  },
+
+  /* ---------------------------------------------------------- 06 */
+  {
+    title: "Core Tenets (OOC)",
+    body: `
+      These are out-of-character expectations for everyone playing in the faction.
+      They sit on top of the server's own rules, which always apply.
+
+      [[This whole file is a draft. Replace it with the faction's real OOC rules.]]
+
+      - Follow the server rules at all times. Faction rank gives no exemption.
+      - Keep in-character conflict in character. Do not carry grudges into OOC chat.
+      - Respect the people you play with, inside the faction and out of it.
+      - Stay in character while on duty. Use the proper OOC channels when you must speak out of it.
+      - Do not use faction equipment, armor or weapons for anything other than faction roleplay.
+      - Report rule-breaking to [[who? faction leadership / staff]] rather than dealing with it yourself.
+      - [[Activity requirements, if any.]]
+      - [[Rules about alternate characters in other factions, if any.]]
+    `
+  },
+
+  /* ---------------------------------------------------------- 07 */
+  {
+    title: "Chems",
     body: `
       A soldier who is not in control of themselves is a danger to everyone beside them.
 
@@ -394,6 +220,59 @@ CODEX.files = [
         the direction of a Scribe where one is available.
       - Combat chems may only be used when [[authorised by whom, and in what circumstances?]].
       - Addiction is to be reported and treated. Hiding it is the offence.
+    `
+  },
+
+  /* ---------------------------------------------------------- 08 */
+  {
+    title: "Scribal Prescriptions",
+    body: `
+      Chems are medicine before they are anything else, and medicine is the
+      business of the Scribes.
+
+      [[Set out how prescriptions work in the chapter. The points below are a starting draft.]]
+
+      - Only [[which Scribe ranks?]] may prescribe chems to a member.
+      - A prescription names the member, the chem, the dose and how long it lasts.
+      - Prescriptions are recorded in [[where?]] so that any superior can check them.
+      - Using a chem outside of a prescription is treated as recreational use. See the file on Chems.
+      - A Scribe who prescribes carelessly answers for the result.
+    `
+  },
+
+  /* ---------------------------------------------------------- 09 */
+  {
+    title: "Tech Mugging",
+    body: `
+      Tech mugging is the confiscation of dangerous technology from outsiders. It
+      has to be done with discipline, or it is only banditry.
+
+      ## How it is done
+
+      [[Set out the faction's rules on confiscating tech from outsiders. The points below are a starting draft.]]
+
+      - Confiscation must be ordered or approved by [[which rank and above?]].
+      - Identify yourself and state your demand before any force is used.
+      - Take the technology in question and nothing else. Caps, food and personal
+        effects are not ours to take.
+      - A person who surrenders their technology peacefully is not to be harmed.
+      - Everything confiscated is logged and handed to [[the Scribes / the quartermaster]].
+
+      ## What may be confiscated
+
+      [[e.g. energy weapons, power armor, pre-war military hardware. List exceptions, such as allied factions.]]
+
+      ## What may not
+
+      [[e.g. common firearms, medical supplies in use, property of allies.]]
+    `
+  },
+
+  /* ---------------------------------------------------------- 10 */
+  {
+    title: "Gambling/Alcohol",
+    body: `
+      Off-duty vices are tolerated only so far as they never touch a member's duty.
 
       ## Alcohol
 
@@ -405,65 +284,40 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 14 */
+  /* ---------------------------------------------------------- 11 */
   {
-    title: "Foreign Policy",
+    title: "Divisions and Ranks",
     body: `
-      The Brotherhood is not a government and does not seek to rule the wasteland.
-      Its dealings with outsiders are guided by one question: does this serve the
-      mission?
+      The Brotherhood is divided into orders, each with its own duty. Rank within an
+      order runs from its entry rank, through the non-commissioned officers and the
+      officers, to the High Council. Every member starts in the enlisted ranks
+      before joining an order. Above them all sits the Elder.
 
-      ## Standing with other factions
+      | **Elder** / Sentinel / Advisor (former Elders) |
+      | Tier | Scribes | Knights | Paladins |
+      | High Council | Head Scribe | Head Knight | Head Paladin |
+      | Officers | Scribe Proctor / Scribe Scholar | Knight Commander / Knight Captain / Knight Lieutenant / Lancer Officer | Paladin Commander / Star Paladin / Paladin Lord |
+      | Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
+      | NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
+      | Entry Rank | Acolyte | Squire | Junior Paladin |
+      | **Enlisted** / Aspirant / Senior Initiate / Initiate |
 
-      [[Fill in the factions present on the server and where the Brotherhood stands with each.]]
+      ## The orders
 
-      | Faction | Standing | Notes |
-      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
-      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
-      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
+      - **Scribes** keep, study and copy the Brotherhood's knowledge. They run
+        research, maintain the archives and treat the wounded.
+      - **Knights** build, repair and maintain the Brotherhood's equipment, and form
+        the bulk of its fighting strength.
+      - **Paladins** are the Brotherhood's elite soldiers, trusted with its best
+        armor and its hardest tasks.
 
-      ## Dealing with outsiders
+      ## Promotion
 
-      - Be civil. Hostility without cause makes enemies the Brotherhood does not need.
-      - Only [[which rank and above?]] may negotiate or make agreements on the Brotherhood's behalf.
-      - Outsiders are not brought onto Brotherhood ground without [[whose permission?]].
-      - Nothing about the Brotherhood's numbers, stores or defences is shared with outsiders.
+      [[How are promotions earned? Who can promote whom? Any time-in-rank or training requirements?]]
     `
   },
 
-  /* ---------------------------------------------------------- 15 */
-  {
-    title: "Judgement and Penance",
-    body: `
-      Breaking the Codex has consequences. Judgement is given through the chain, and
-      penance is set to fit the offence.
-
-      ## Who judges
-
-      [[Who can hand out punishment at each level? e.g. NCOs for minor offences, officers for major, the Elder for capital.]]
-
-      ## Offences and penance
-
-      [[Replace with your chapter's real scale.]]
-
-      | Level | Examples | Penance |
-      | Minor | Lateness, poor upkeep of gear, disrespect | Reprimand, extra duties, drills |
-      | Serious | Disobeying an order, losing equipment through neglect, chem use | Demotion, loss of armor or weapon privileges, confinement |
-      | Grave | Desertion, giving technology to outsiders, harming a Brother or Sister | Stripping of rank, exile, or execution |
-
-      ## The right to be heard
-
-      Any member accused of a serious or grave offence may speak in their own
-      defence before judgement is passed.
-
-      ## Exile
-
-      An exile leaves with nothing that belongs to the Brotherhood. Their name is
-      struck from the rolls.
-    `
-  },
-
-  /* ---------------------------------------------------------- 16 */
+  /* ---------------------------------------------------------- 12 */
   {
     title: "History of the Brotherhood",
     body: `
@@ -498,21 +352,176 @@ CODEX.files = [
       Lost Hills. Some returned. Others put down roots and became chapters in their
       own right, each shaped by the land it found itself in.
 
-      Ours is one of them. Its story is in the next file.
+      Utah is one of them.
+    `
+  },
+
+  /* ---------------------------------------------------------- 13 */
+  {
+    title: "The Chains That Bind",
+    body: `
+      The Chains That Bind is the oldest law of the Brotherhood. It governs how
+      orders are given and how they are followed.
+
+      ## The law
+
+      - Orders travel down the chain one link at a time. A superior gives orders to
+        those directly beneath them.
+      - Concerns travel up the chain the same way. Take them to your direct superior,
+        not over their head.
+      - A lawful order is obeyed, promptly and without public argument.
+      - Whoever gives an order is responsible for what comes of it.
+
+      ## When the chain is broken
+
+      If your superior is dead, missing or unfit, command passes to the next most
+      senior member present. In the field, the ranking member present speaks for
+      the Brotherhood.
+
+      ## Unlawful orders
+
+      No one may order a Brother or Sister to break the Codex. If you are given such
+      an order, refuse it respectfully and report it up the chain at the first
+      opportunity.
+
+      [[Add any chapter-specific rules: who may bypass the chain, how the orders outrank each other, etc.]]
+    `
+  },
+
+  /* ---------------------------------------------------------- 14 */
+  {
+    title: "Research",
+    body: `
+      Recovering technology is half the work. Understanding it is the other half,
+      and that work belongs to the Scribes.
+
+      ## How research is run
+
+      [[Describe how research works for the faction on the server: who can start a project, how it is approved, where results are recorded.]]
+
+      - Research projects are approved by [[which rank?]].
+      - Findings are written up and filed in the archive. Unrecorded work does not count.
+      - Dangerous experiments require [[what sign-off or precautions?]].
+
+      ## Forbidden study
+
+      The Brotherhood was founded by soldiers who saw what unrestrained science did
+      to living people. Some lines are not crossed.
+
+      - No experimentation on unwilling human subjects.
+      - No work with the Forced Evolutionary Virus or its derivatives.
+      - [[Anything else your chapter forbids.]]
+    `
+  },
+
+  /* ---------------------------------------------------------- 15 */
+  {
+    title: "The Sanctity of Technology",
+    body: `
+      The Brotherhood exists because of technology: to find it, to understand it and
+      to keep it safe. Every member is a custodian of whatever they carry.
+
+      ## What we protect
+
+      - Energy weapons and their components.
+      - Power armor and its frames, plates and fusion cores.
+      - Pre-war military, medical and scientific equipment.
+      - Data: holotapes, terminals, schematics and research notes.
+
+      ## A member's duties
+
+      - Maintain your issued equipment. Report damage, do not hide it.
+      - Never sell, trade, gift or lend Brotherhood technology to an outsider.
+      - Never leave technology behind in the field if it can be carried or destroyed.
+      - Hand in anything recovered. It belongs to the Brotherhood, not to its finder.
+
+      [[List anything your chapter treats as restricted that is not covered above.]]
+    `
+  },
+
+  /* ---------------------------------------------------------- 16 */
+  {
+    title: "Technological Authority",
+    body: `
+      The Brotherhood claims the right to decide who may hold dangerous technology.
+      Within the chapter, that right is held through rank.
+
+      [[Set out who has authority over technology in the chapter. The points below are a starting draft.]]
+
+      - [[Who decides what counts as restricted technology?]]
+      - [[Who holds the armory and the archive, and who may issue from them?]]
+      - [[Which ranks may carry laser weapons, and which may wear T-45 or T-51 power armor?]]
+      - [[Who may approve technology being lent, traded or destroyed?]]
     `
   },
 
   /* ---------------------------------------------------------- 17 */
   {
-    title: "History of This Chapter",
+    title: "Foreign Policy",
     body: `
-      [[This file is for your chapter's own story. Some things worth covering:]]
+      The Brotherhood is not a government and does not seek to rule the wasteland.
+      Its dealings with outsiders are guided by one question: does this serve the
+      mission?
 
-      - [[The chapter's name and where it is based.]]
-      - [[Where it came from: which expedition, sent by whom, and why.]]
-      - [[Its founding Elder and any notable leaders since.]]
-      - [[The major events that shaped it.]]
-      - [[The state of the chapter today, and what it is working towards.]]
+      ## Standing with other factions
+
+      [[Fill in the factions present on the server and where the Brotherhood stands with each.]]
+
+      | Faction | Standing | Notes |
+      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
+      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
+      | [[faction]] | [[allied / neutral / hostile]] | [[notes]] |
+
+      ## Dealing with outsiders
+
+      - Be civil. Hostility without cause makes enemies the Brotherhood does not need.
+      - Only [[which rank and above?]] may negotiate or make agreements on the Brotherhood's behalf.
+      - Outsiders are not brought onto Brotherhood ground without [[whose permission?]].
+      - Nothing about the Brotherhood's numbers, stores or defences is shared with outsiders.
+    `
+  },
+
+  /* ---------------------------------------------------------- 18 */
+  {
+    title: "Judgement and Penance",
+    body: `
+      Breaking the Codex has consequences. Judgement is given through the chain, and
+      penance is set to fit the offence.
+
+      ## Who judges
+
+      [[Who can hand out punishment at each level? e.g. NCOs for minor offences, officers for major, the Elder for capital.]]
+
+      ## Offences and penance
+
+      [[Replace with your chapter's real scale.]]
+
+      | Level | Examples | Penance |
+      | Minor | Lateness, poor upkeep of gear, disrespect | Reprimand, extra duties, drills |
+      | Serious | Disobeying an order, losing equipment through neglect, chem use | Demotion, loss of armor or weapon privileges, confinement |
+      | Grave | Desertion, giving technology to outsiders, harming a Brother or Sister | Stripping of rank, exile, or execution |
+
+      ## The right to be heard
+
+      Any member accused of a serious or grave offence may speak in their own
+      defence before judgement is passed.
+
+      ## Exile
+
+      An exile leaves with nothing that belongs to the Brotherhood. Their name is
+      struck from the rolls.
+    `
+  },
+
+  /* ---------------------------------------------------------- 19 */
+  {
+    title: "The Future of Utah",
+    body: `
+      [[This file is for the chapter's own direction. Some things worth covering:]]
+
+      - [[Where the Utah Chapter stands today.]]
+      - [[What Elder Titus has set as its goals.]]
+      - [[What is expected of every member in getting there.]]
     `
   }
 
