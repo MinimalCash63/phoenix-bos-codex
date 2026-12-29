@@ -1309,6 +1309,7 @@ CODEX.files = [
       | Enclave Remnants | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
       | Unity Remnants | Hostile | Super mutants and those who make them. See the file on Abominations. |
       | Fiends | Hostile | Raiders ruled by post-war chems. |
+      | Chimera | Hostile | Declared hostile by High Command. |
 
       (OOC) The server requires the four core factions to be hostile to one another.
       Standing with every other faction is decided by High Command and recorded
