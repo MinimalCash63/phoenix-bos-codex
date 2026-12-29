@@ -49,7 +49,7 @@ CODEX.settings = {
   headerTerminal: "Project: Phoenix",               // top left, after the //
   coverLine:      "The Utah Brotherhood of Steel",  // small line above the big title
   title:          "CODEX",
-  motto:          "Honour the Architect. Preserve his teachings. Uphold the Codex. Serve the Brotherhood.",
+  motto:          "Honour Arthur Maxson. Preserve his teachings. Uphold the Codex. Serve the Brotherhood.",
   credits:        "By Decree of Elder Titus\nCredited to Proctor Greyson Creed & Sentinel Maxson Black",
   footerRight:    "Scribe Archive // Read Only"     // bottom right
 };
@@ -60,23 +60,43 @@ CODEX.files = [
   {
     title: "Introduction",
     body: `
-      This is the Codex of the Utah Chapter of the Brotherhood of Steel. It sets out who we are, what we
-      believe, how we are organised and what is expected of every Brother and Sister
-      who wears our colours.
+      This is the Codex of the Utah Chapter of the Brotherhood of Steel. It sets out
+      who we are, what we believe, how we are organised and what is expected of
+      every Brother and Sister who wears our colours.
 
-      Every member, from the newest Initiate to the Elder, is bound by it. Not knowing
-      what the Codex says is no defence for breaking it. Read it in full, and come
-      back to it whenever you are unsure.
+      ## Who we are
 
-      The Codex is a living document. It may be amended by the Elder, and amendments
-      take effect when they are recorded here.
+      The Utah Chapter is not a new arrival. It has held its ground here for
+      generations, and it has kept to the Brotherhood as Roger Maxson founded it:
+      a closed order of soldiers and scholars, sworn to gather the technology of
+      the old world and keep it out of hands that cannot be trusted with it.
+
+      ## Enforcers, not saviours
+
+      Some chapters have set the mission aside to play protector to the wasteland.
+      Utah has not. We are not here to govern outsiders, feed them or fight their
+      wars. We are here to see that the weapons which ended the old world are never
+      turned loose on what is left of it.
+
+      That makes us enforcers. Where dangerous technology is found, we take custody
+      of it. Where it is being misused, we put a stop to it. Outsiders who keep to
+      their own business have nothing to fear from us, and nothing to expect from
+      us either. Any good we do them comes from the mission, not in place of it.
+
+      ## The Codex
+
+      Every member, from the newest Initiate to the Elder, is bound by this
+      document. Not knowing what it says is no defence for breaking it. It may be
+      amended by the Elder, and amendments take effect when they are recorded here.
 
       ## How to read this terminal
 
       - Pick a file from the directory, or use PREV and NEXT to read straight through.
       - The left and right arrow keys also turn the page. Escape returns to the directory.
       - Files marked (IC) describe how the Brotherhood behaves in character.
-      - Files marked (OOC) are rules for players, out of character.
+      - Files marked (OOC) are rules for players, out of character. Server rules
+        always come first: where anything in this Codex conflicts with them, the
+        server rules win.
     `
   },
 
@@ -84,16 +104,18 @@ CODEX.files = [
   {
     title: "Our Oath",
     body: `
-      Every Initiate swears the Oath before a ranking member when they are accepted
-      into the Brotherhood. It is spoken aloud, standing, and it is binding for life.
+      Every Initiate swears the Oath of Fraternity before a ranking member when they
+      are accepted into the Brotherhood. It is spoken aloud, standing, and it is
+      binding for life.
 
-      [[Replace this with your chapter's own oath if it has one. The wording below is a stand-in.]]
+      [[This is the oath rewritten to fit the chapter's current doctrine. If the chapter has official wording, paste it over this.]]
 
-      > I give my arm to the Brotherhood, that it may be strong.
-      > I give my mind to the Brotherhood, that it may be wise.
-      > I will recover what was lost and guard what remains.
-      > I will follow the chain that binds me, and answer for those bound to me.
-      > I will keep the Codex, and I will not abandon my Brothers and Sisters.
+      > I swear myself to the Brotherhood of Steel and to its Codex.
+      > I will seek out the technology of the old world, and I will keep it from those unfit to hold it.
+      > I will obey the Chains That Bind, and answer for those bound to me.
+      > I will stand apart from the wasteland, and I will not put its causes before my own.
+      > I will honour Arthur Maxson and preserve his teachings.
+      > I will not abandon my Brothers and Sisters, in life or in death.
       > Ad Victoriam.
 
       ## What the Oath means
@@ -182,6 +204,12 @@ CODEX.files = [
          lost the moment its keeper dies.
       6. **Carry yourself with honour.** You represent the Brotherhood to everyone
          who sees you. Act like it.
+      7. **Every weapon is branded and catalogued.** Any weapon held by the
+         Brotherhood, whether issued or recovered, is marked with the chapter's
+         brand and entered in the Scribes' catalogue with its type, its condition
+         and the name of whoever carries it. An unbranded weapon is handed to a
+         Scribe for cataloguing before it is used. Carrying uncatalogued arms is
+         an offence.
 
       [[Add, remove or reword tenets to match your chapter.]]
     `
@@ -213,13 +241,27 @@ CODEX.files = [
     body: `
       A soldier who is not in control of themselves is a danger to everyone beside them.
 
-      ## Chems
+      ## General rules
 
       - Recreational chem use is forbidden.
       - Medical chems (stimpaks, Rad-X, RadAway, Med-X) are used as treatment, under
         the direction of a Scribe where one is available.
-      - Combat chems may only be used when [[authorised by whom, and in what circumstances?]].
       - Addiction is to be reported and treated. Hiding it is the offence.
+
+      ## Prescription-only chems
+
+      Because of how quickly they take hold of the people who use them, the
+      following may only be carried or used by a member who holds a prescription
+      from a Scribe:
+
+      | Chem | Why it is controlled |
+      | Psycho | Addictive. A combat stimulant that brings on aggression and poor judgement. |
+      | Buffout | Addictive. A steroid that wears the body down with repeated use. |
+      | Daytripper | Addictive. Dulls the body and the senses while it lasts. |
+
+      Using any of the three without a prescription is treated as recreational
+      use. How prescriptions are given is set out in the file on Scribal
+      Prescriptions.
     `
   },
 
@@ -232,6 +274,8 @@ CODEX.files = [
 
       [[Set out how prescriptions work in the chapter. The points below are a starting draft.]]
 
+      - Psycho, Buffout and Daytripper are prescription-only. No member may carry
+        or use them without one.
       - Only [[which Scribe ranks?]] may prescribe chems to a member.
       - A prescription names the member, the chem, the dose and how long it lasts.
       - Prescriptions are recorded in [[where?]] so that any superior can check them.
@@ -251,6 +295,12 @@ CODEX.files = [
 
       [[Set out the faction's rules on confiscating tech from outsiders. The points below are a starting draft.]]
 
+      - Always approach wastelanders in a neutral or friendly manner. An outsider
+        is not an enemy for simply being armed.
+      - Confirm what they are carrying before acting. Confiscation is warranted
+        only once dangerous technology has been confirmed, not on suspicion.
+      - For less critical technology, offer to buy it at a fair price. If the
+        owner refuses to sell, that is the end of the matter.
       - Confiscation must be ordered or approved by [[which rank and above?]].
       - Identify yourself and state your demand before any force is used.
       - Take the technology in question and nothing else. Caps, food and personal
@@ -276,11 +326,25 @@ CODEX.files = [
 
       ## Alcohol
 
-      [[e.g. permitted off duty and in moderation; never in armor, never on duty.]]
+      - No member may drink while on duty.
+      - Off duty, members below Officer rank may drink in moderation.
+      - Officers and above, and all Paladins of any rank, are prohibited from
+        drinking alcohol at all, on duty or off.
 
       ## Gambling
 
-      [[e.g. permitted between members for caps only; never with Brotherhood equipment as a stake.]]
+      Gambling is allowed only with approval.
+
+      - You must hold written permission from an Officer or the High Command of
+        your own caste before you gamble.
+      - Permission is a pass that lasts one day.
+      - You may lose no more than 10,000 caps on a single pass.
+      - You must report your finances before you gamble and again afterwards.
+        Failing to make either report earns a reprimand and a ban from gambling.
+      - If you are found to have deceived an officer about your finances, or you
+        are judged to be addicted to or obsessed with the pastime, you will be
+        investigated and banned from gambling.
+      - Brotherhood equipment and technology are never to be used as a stake.
     `
   },
 
@@ -352,7 +416,10 @@ CODEX.files = [
       Lost Hills. Some returned. Others put down roots and became chapters in their
       own right, each shaped by the land it found itself in.
 
-      Utah is one of them.
+      Not all of them kept to the founder's path. Some opened their gates and their
+      armories to the wasteland and spent themselves defending it. The Utah
+      Chapter is one of those that did not. It has stood here for generations and
+      still holds to the mission as Roger Maxson gave it.
     `
   },
 

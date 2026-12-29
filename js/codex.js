@@ -84,6 +84,18 @@
       while (i < lines.length && test(lines[i].trim())) { out.push(lines[i].trim()); i++; }
       return out;
     }
+    // Same, for lists: a plain line straight after a list item carries that item on.
+    function collectItems(test) {
+      var out = [];
+      while (i < lines.length) {
+        var l = lines[i].trim();
+        if (test(l)) out.push(l);
+        else if (out.length && isPlain(l)) out[out.length - 1] += " " + l;
+        else break;
+        i++;
+      }
+      return out;
+    }
     var isBullet = function (l) { return /^- /.test(l); };
     var isNumber = function (l) { return /^\d+\. /.test(l); };
     var isTable  = function (l) { return /^\|/.test(l); };
@@ -101,11 +113,11 @@
         html.push("<h3>" + inline(line.slice(3)) + "</h3>");
         i++;
       } else if (isBullet(line)) {
-        html.push("<ul>" + collect(isBullet).map(function (l) {
+        html.push("<ul>" + collectItems(isBullet).map(function (l) {
           return "<li>" + inline(l.slice(2)) + "</li>";
         }).join("") + "</ul>");
       } else if (isNumber(line)) {
-        html.push("<ol>" + collect(isNumber).map(function (l) {
+        html.push("<ol>" + collectItems(isNumber).map(function (l) {
           return "<li>" + inline(l.replace(/^\d+\. /, "")) + "</li>";
         }).join("") + "</ol>");
       } else if (isTable(line)) {
