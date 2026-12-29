@@ -161,8 +161,8 @@ CODEX.files = [
         when the relay is cycled at an ordinary pace. After rapid cycling the technician
         logged a stray signal on the line, source not in the inventory. No action taken.
       - *Scr%be's n#te:* [REDACTED] reports the seal on th!s unit is not [REDACTED].
-        A n@me st//ds at the foot of the f1rst page; it was str%ck [REDACTED] times
-        before the gl@ss g#ve. //// ENTRY CORRUPTED //// [REDACTED] the tr&e Br0th////
+        A [REDACTED] st//ds at the f##t of [REDACTED]; str%ck [REDACTED] t!mes
+        bef0re the gl@ss g#ve. //// ENTRY CORRUPTED //// [REDACTED] tr&e [REDACTED]////
     `
   },
 
