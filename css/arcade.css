@@ -1,0 +1,81 @@
+/* ------------------------------------------------------------
+   Hidden arcade. Goes with js/arcade.js; delete both to remove it.
+   ------------------------------------------------------------ */
+
+#arcade {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  overflow: auto;
+
+  /* The arcade's own colours: black, purple dots, gold trim.
+     The games read these too, so change them here to recolour everything. */
+  --fg:     #f2c14e;   /* gold */
+  --bright: #fff3c4;   /* pale gold */
+  --dim:    #a978ff;   /* purple */
+  --line:   #4a2596;   /* deep purple */
+  --bg:     #000000;
+  --glow:   rgba(169, 120, 255, 0.45);
+  --panel:  rgba(242, 193, 78, 0.10);
+  color: var(--fg);
+  text-shadow: 0 0 5px rgba(242, 193, 78, 0.35);
+  background:
+    radial-gradient(circle, #7a3cf0 1.6px, transparent 2.2px) 0 0 / 22px 22px,
+    radial-gradient(circle, #3a1a80 1.2px, transparent 1.8px) 11px 11px / 22px 22px,
+    #000;
+}
+#arcade[hidden] { display: none; }
+body.arcade-open { overflow: hidden; }
+
+.arc-box {
+  width: min(100%, 760px);
+  padding: 1.2rem 1.4rem 1.3rem;
+  background: #000;
+  border: 3px double var(--fg);            /* gold trim */
+  outline: 1px solid var(--fg); outline-offset: 5px;
+  box-shadow: 0 0 28px rgba(122, 60, 240, 0.55), inset 0 0 0 1px #000;
+}
+#arcade button { color: var(--fg); border-color: var(--fg); background: transparent; }
+#arcade button:hover, #arcade button:focus-visible { background: var(--fg); color: #000; }
+#arcade button:hover span, #arcade button:focus-visible span { color: #000; }
+.arc-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding-bottom: 0.6rem; margin-bottom: 0.4rem;
+  border-bottom: 1px solid var(--fg);
+  color: var(--bright); letter-spacing: 0.2em; font-size: 0.9rem;
+}
+.arc-note { margin: 0 0 1rem; color: var(--dim); font-size: 0.8rem; letter-spacing: 0.08em; }
+
+#arc-menu { list-style: none; margin: 0; padding: 0; }
+#arc-menu button {
+  display: flex; gap: 0.9rem; align-items: baseline;
+  width: 100%; padding: 0.55rem 0.7rem; margin: 0 0 0.3rem;
+  text-align: left; letter-spacing: 0.14em;
+}
+#arc-menu .n { color: var(--dim); }
+#arc-menu .t { flex: 1; }
+#arc-menu .hi { color: var(--dim); font-size: 0.8em; }
+
+#arc-screen {
+  display: block; width: 100%; height: auto;
+  max-height: 66vh; object-fit: contain;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--fg);
+  background: #000;
+  image-rendering: pixelated;
+  touch-action: none;
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+#arc-help { margin: 0.7rem 0 0; color: var(--dim); font-size: 0.8rem; line-height: 1.5; }
+
+/* On-screen buttons, for phones and tablets only */
+.arc-pad { display: none; gap: 0.4rem; margin-top: 0.7rem; }
+.arc-pad button { flex: 1; padding: 0.9rem 0; font-size: 1rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.arc-pad .fire { flex: 1.6; }
+@media (pointer: coarse) { .arc-pad { display: flex; } }
+
+@media (max-width: 600px) {
+  .arc-box { padding: 0.9rem 0.8rem; }
+  .arc-bar { font-size: 0.72rem; letter-spacing: 0.1em; }
+  .arc-pad button { padding: 0.9rem 0; font-size: 0.85rem; }
+}
