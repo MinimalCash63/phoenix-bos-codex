@@ -152,6 +152,9 @@ button:focus-visible, a:focus-visible {
   color: var(--fg);
   filter: drop-shadow(0 0 10px var(--glow));
 }
+/* dark outline round the wings, ring and gears, to match the sword */
+.emblem .edge { stroke: var(--bg2); stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke; }
+.emblem .ring-edge { stroke: var(--bg2); }
 .emblem .sword { stroke: var(--bg2); stroke-width: 3.6; paint-order: stroke; }
 .emblem .sword .hole { fill: var(--bg2); stroke: none; }
 .emblem .sword .fine { stroke-width: 1.4; }
