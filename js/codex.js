@@ -22,8 +22,9 @@
   }
 
   var prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["green", "orange", "blue"];   // the COLOR button steps through these
   var state = {
-    color: load("color", "green"),
+    color: COLORS.indexOf(load("color", "green")) >= 0 ? load("color", "green") : "green",
     sound: load("sound", "off"),
     motion: load("motion", prefersStill ? "off" : "on")
   };
@@ -42,22 +43,129 @@
     applyState();
   }
 
-  /* ---------- Sound (quiet key ticks, off by default) ---------- */
+  /* ---------- Sound (off until the SOUND button is pressed) ----------
+     The sounds are made in the browser: short bursts of filtered noise
+     for the key clacks, a relay clunk for page turns, and a low hum
+     underneath. To use your own recordings instead, put the files in a
+     "sounds" folder and list them under "sounds" in content.js.        */
 
-  var audio = null;
-  function tick(pitch) {
-    if (state.sound !== "on") return;
-    try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      var osc = audio.createOscillator();
+  var audio = null, noise = null, hum = null, clips = {};
+
+  function startAudio() {
+    if (audio) return audio;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audio = new AC();
+
+    // Half a second of static, reused for every clack.
+    noise = audio.createBuffer(1, Math.floor(audio.sampleRate / 2), audio.sampleRate);
+    var data = noise.getChannelData(0);
+    for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+
+    // Any recordings listed in content.js.
+    var custom = settings.sounds || {};
+    Object.keys(custom).forEach(function (kind) {
+      [].concat(custom[kind] || []).forEach(function (url) {
+        fetch(url).then(function (r) { return r.arrayBuffer(); })
+          .then(function (b) { return audio.decodeAudioData(b); })
+          .then(function (buf) { (clips[kind] = clips[kind] || []).push(buf); })
+          .catch(function () {});
+      });
+    });
+    return audio;
+  }
+
+  // The quiet mains hum of an old monitor.
+  function setHum(on) {
+    if (!on) { if (hum) { hum.gain.gain.setTargetAtTime(0, audio.currentTime, 0.1); } return; }
+    if (!startAudio()) return;
+    if (!hum) {
       var gain = audio.createGain();
-      osc.type = "square";
-      osc.frequency.value = pitch || 900 + Math.random() * 300;
-      gain.gain.setValueAtTime(0.025, audio.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.04);
-      osc.connect(gain).connect(audio.destination);
-      osc.start();
-      osc.stop(audio.currentTime + 0.05);
+      gain.gain.value = 0;
+      gain.connect(audio.destination);
+      [60, 120, 180].forEach(function (f, i) {
+        var osc = audio.createOscillator(), g = audio.createGain();
+        osc.type = i ? "sine" : "triangle";
+        osc.frequency.value = f;
+        g.gain.value = [1, 0.5, 0.2][i];
+        osc.connect(g).connect(gain);
+        osc.start();
+      });
+      hum = { gain: gain };
+    }
+    hum.gain.gain.setTargetAtTime(0.018, audio.currentTime, 0.4);
+  }
+
+  // One burst of filtered static: pitch in Hz, length in seconds.
+  function clack(pitch, length, volume, when) {
+    var src = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain();
+    var t = audio.currentTime + (when || 0);
+    src.buffer = noise;
+    filter.type = "bandpass";
+    filter.frequency.value = pitch;
+    filter.Q.value = 1.4;
+    gain.gain.setValueAtTime(volume, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    src.connect(filter).connect(gain).connect(audio.destination);
+    src.start(t, Math.random() * 0.4, length + 0.02);
+  }
+
+  // The low knock under a heavy key or relay.
+  function thump(pitch, length, volume, when) {
+    var osc = audio.createOscillator(), gain = audio.createGain();
+    var t = audio.currentTime + (when || 0);
+    osc.frequency.setValueAtTime(pitch, t);
+    osc.frequency.exponentialRampToValueAtTime(pitch / 2, t + length);
+    gain.gain.setValueAtTime(volume, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + length + 0.02);
+  }
+
+  // kind is one of: "type", "page", "button", "hover", "done"
+  function sound(kind) {
+    if (state.sound !== "on" || !startAudio()) return;
+    try {
+      if (audio.state === "suspended") audio.resume();
+
+      var own = clips[kind];
+      if (own && own.length) {
+        var src = audio.createBufferSource(), g = audio.createGain();
+        src.buffer = own[Math.floor(Math.random() * own.length)];
+        g.gain.value = 0.5;
+        src.connect(g).connect(audio.destination);
+        src.start();
+        return;
+      }
+
+      if (kind === "type") {                 // light, quick key
+        clack(2600 + Math.random() * 1800, 0.022, 0.16 + Math.random() * 0.08);
+        thump(190, 0.02, 0.04);
+      } else if (kind === "hover") {         // faint tick
+        clack(4200, 0.012, 0.07);
+      } else if (kind === "button") {        // firm key press and release
+        clack(1900, 0.05, 0.3);
+        thump(150, 0.05, 0.14);
+        clack(3200, 0.03, 0.12, 0.085);
+      } else if (kind === "page") {          // heavy enter key, then the drive seeking
+        clack(1300, 0.08, 0.38);
+        thump(110, 0.09, 0.22);
+        clack(2800, 0.03, 0.14, 0.1);
+        for (var i = 0; i < 5; i++) clack(900 + Math.random() * 500, 0.018, 0.07, 0.17 + i * 0.045);
+      } else if (kind === "done") {          // two-tone confirmation beep
+        [880, 1320].forEach(function (f, i) {
+          var osc = audio.createOscillator(), gain = audio.createGain();
+          var t = audio.currentTime + i * 0.09;
+          osc.type = "square";
+          osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.04, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+          osc.connect(gain).connect(audio.destination);
+          osc.start(t);
+          osc.stop(t + 0.1);
+        });
+      }
     } catch (e) {}
   }
 
@@ -205,7 +313,7 @@
         if (shown >= item.text.length) { index++; shown = 0; }
       }
 
-      if (sinceTick > 6) { tick(); sinceTick = 0; }
+      if (sinceTick > 9) { sound("type"); sinceTick = 0; }
 
       if (index < nodes.length) job.frame = requestAnimationFrame(step);
       else finishTyping();
@@ -259,7 +367,7 @@
     $("ftr-keys").textContent = "← → turn page · esc directory";
     document.title = file.title + " • " + settings.tabTitle;
     window.scrollTo(0, 0);
-    tick(520);
+    sound("page");
     typeOut($("file-body"));
   }
 
@@ -303,7 +411,7 @@
     var text = $("file-title").textContent + "\n\n" + $("file-body").innerText.trim() + "\n";
     var done = function (ok) {
       $("btn-copy").textContent = ok ? "[ COPIED ]" : "[ SELECT AND COPY BY HAND ]";
-      tick(1200);
+      sound(ok ? "done" : "button");
       setTimeout(function () { $("btn-copy").textContent = "[ COPY FILE ]"; }, 1800);
     };
     // Older way of copying, for browsers that refuse the modern one.
@@ -384,11 +492,20 @@
         escapeHtml(file.title) + '<span class="hit"></span></a></li>';
     }).join("");
 
-    $("btn-color").addEventListener("click", function () { toggle("color", "green", "amber"); tick(700); });
-    $("btn-sound").addEventListener("click", function () { toggle("sound", "off", "on"); tick(700); });
+    $("btn-color").addEventListener("click", function () {
+      state.color = COLORS[(COLORS.indexOf(state.color) + 1) % COLORS.length];
+      save("color", state.color);
+      applyState();
+      sound("button");
+    });
+    $("btn-sound").addEventListener("click", function () {
+      toggle("sound", "off", "on");
+      setHum(state.sound === "on");
+      sound("button");
+    });
     $("btn-motion").addEventListener("click", function () {
       toggle("motion", "on", "off");
-      tick(700);
+      sound("button");
       if (state.motion === "off") finishTyping();
     });
     $("btn-copy").addEventListener("click", copyFile);
@@ -405,7 +522,7 @@
     // A soft tick when the pointer moves onto a directory line.
     $("dir-list").addEventListener("mouseover", function (e) {
       var a = e.target.closest("a");
-      if (a && !a.contains(e.relatedTarget)) tick(1500);
+      if (a && !a.contains(e.relatedTarget)) sound("hover");
     });
 
     // Click the text (or press space/enter) to skip the typing.
@@ -440,6 +557,16 @@
         $("dir-search").focus();
       }
     });
+
+    // If sound was left on last visit, start the hum on the first click or key press
+    // (browsers do not allow sound before that).
+    var wake = function () {
+      if (state.sound === "on") setHum(true);
+      document.removeEventListener("pointerdown", wake);
+      document.removeEventListener("keydown", wake);
+    };
+    document.addEventListener("pointerdown", wake);
+    document.addEventListener("keydown", wake);
 
     window.addEventListener("hashchange", route);
     applyState();
