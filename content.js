@@ -78,7 +78,7 @@ CODEX.settings = {
   coverLine:      "The Utah Brotherhood of Steel",  // small line above the big title
   title:          "CODEX",
   motto:          "Honour Arthur Maxson. Preserve his teachings. Uphold the Codex. Serve the Brotherhood.",
-  credits:        "By Decree of Elder Titus\nCredited to Proctor Greyson Creed & Sentinel Maxson Black",
+  credits:        "By Decree of Elder Titus\nCredited to Proctor Grayson Creed & Sentinel Maxson Black",
   footerRight:    "Scribe Archive // Read Only",    // bottom right
   // bottom bar status line. The part in [square brackets] blinks.
   footerUplink:   "Uplink: Lost Hills [NO SIGNAL] // Courier: en route",
@@ -205,6 +205,42 @@ CODEX.files = [
   /* ---------------------------------------------------------- 03 */
   {
     title: "Introduction",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "Preface: The Living Interpretation",
+      body: `
+      **SOURCE:** The Eastern Codex, Preface // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      Brotherhood of Steel, Eastern Division. Doctrinal Volume of the Lyons
+      Chapter. Authorized by Elder Jameson Longsworth; recorded by Chapter
+      Advisor Maxson Black.
+
+      ## Archival proclamation
+
+      Filed within the Eastern Strategic Archive under High Doctrinal Record.
+      This volume constitutes binding military guidance, philosophical
+      directive, and structural authority for all sworn personnel operating
+      under the banner of the Lyons Chapter.
+
+      This volume stands as the complete doctrinal expression of the Eastern
+      Chapter. It does not replace the original Codex authored by Roger Maxson;
+      it was interpreted for the conditions of the Capital Wasteland, and now
+      again for the Mojave.
+
+      The Western Codex preserved humanity from repeating the Great War. The
+      Eastern Codex ensures humanity survives long enough to benefit from that
+      preservation.
+
+      > Steel alone cannot inherit the earth. Flesh must endure beside it.
+
+      ## Scholarly annotation
+
+      Doctrine evolves under fire. Preservation without adaptation becomes
+      extinction.
+      `
+    },
     body: `
       This is the Codex of the Utah Chapter of the Brotherhood of Steel. It sets
       out who we are, what we believe, how we are organised, and what is expected
@@ -243,6 +279,45 @@ CODEX.files = [
   /* ---------------------------------------------------------- 04 */
   {
     title: "History of the Brotherhood",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "The Schism and Succession",
+      body: `
+      **SOURCE:** The Eastern Codex, Books VII and XI // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## Book VII: The schism and lessons of fracture
+
+      Archive classification: internal historical record.
+
+      When ideological conflict arose with those later known as the Outcasts, the
+      Elder chose non-aggression. The Codex records:
+
+      > Division is preferable to internal war.
+
+      Steel may separate without shattering.
+
+      *Scholarly reflection:* Survival sometimes demands separation rather than
+      annihilation.
+
+      ## Book XI: Succession
+
+      Following Elder Lyons, command passed to Sarah Lyons, who maintained the
+      Doctrine of the Shield.
+
+      Succession criteria:
+
+      - Tactical mastery.
+      - Codex literacy.
+      - Moral fortitude.
+
+      No Elder shall assume command without Council confirmation.
+
+      *Continuity directive:* Leadership transition must preserve doctrinal
+      integrity above personal legacy.
+      `
+    },
     body: `
       ## Mariposa
 
@@ -352,6 +427,40 @@ CODEX.files = [
   /* ---------------------------------------------------------- 05 */
   {
     title: "The Future of Utah",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "Philosophy of Steel and Flesh",
+      body: `
+      **SOURCE:** The Eastern Codex, Book XII and Final Declaration // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## Book XII: Philosophy of steel and flesh
+
+      The Eastern Codex answers a single question: what is the purpose of
+      preservation?
+
+      Technology without humanity is relic worship. Humanity without technology
+      repeats annihilation. The Lyons Chapter exists to hold both in
+      equilibrium.
+
+      *Doctrinal reflection:* Without purpose, preservation becomes obsession.
+      Without discipline, protection becomes tyranny.
+
+      ## Final declaration
+
+      The Eastern Codex is not rebellion. It is an interpretation under fire. It
+      affirms:
+
+      - Steel must protect flesh.
+      - Knowledge must serve survival.
+      - Power must answer to principle.
+
+      The Chapter stands not as conqueror, but as guardian.
+
+      **Ad Victoriam.**
+      `
+    },
     body: `
       We seek to bring order back to the wasteland and to give it some measure of
       stability, but that is not our sworn duty.
@@ -569,6 +678,41 @@ CODEX.files = [
   /* ---------------------------------------------------------- 07 */
   {
     title: "Our Oath",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "Oaths of the Brotherhood",
+      body: `
+      **SOURCE:** The Eastern Codex, Book IV // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      *Ceremonial protocol:* All oaths shall be administered beneath the Chapter
+      banner. Power armor gauntlet placed over heart plate. Witnessed by rank
+      authority.
+
+      ## 4.1 Oath of Initiation
+
+      > By steel and by sacrifice, I (your name) bind myself to the Brotherhood and Codex. I shall preserve knowledge. I shall defend humanity. I shall not falter before radiation, mutation, or fear. I give my life to the chapter. Ad Victoriam.
+
+      (OOC) Breaking this oath is grounds for a PK.
+
+      ## 4.2 Oath of the Scribe
+
+      > I, (your name), swear my mind, my memory, and all knowledge I possess to the Scribes Caste of the Brotherhood of Steel, and I bind my research, my records, and my discoveries to the Order alone, guarding them with unwavering discipline and devotion under the Elder and in accordance with the Codex. No classified study or sacred archive shall pass my lips without authorization, and any breach of entrusted knowledge will be regarded as treason, punishable by permanent removal and PK as decreed by command. Ad Victoriam.
+
+      ## 4.3 Oath of the Knight
+
+      > My armor is unbreaking. My weapon is disciplined. My will is indomitable. I stand as the sword and shield.
+
+      ## 4.4 Oath of the Paladin
+
+      > I, (your name), hereby swear my loyalty and life to The Codex, and the Brotherhood of Steel. It is our duty as Paladins to enforce its laws, and secure the future of The Brotherhood. Our loyalties lay in it, and its pages, for it is what governs us. May no corruption ever take root so long as I breathe. Hail Maxson.
+
+      ## 4.5 Oath of the Elder
+
+      > I shall interpret without corruption. I shall protect without tyranny. I shall bear the burden of every decision.
+      `
+    },
     body: `
       Every Initiate swears the Oath of Fraternity before a ranking member when they
       are accepted into the Brotherhood; it is spoken aloud, standing, and it is
@@ -623,6 +767,32 @@ CODEX.files = [
   /* ---------------------------------------------------------- 09 */
   {
     title: "Core Tenets (IC)",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "Tenets of the Eastern Doctrine",
+      body: `
+      **SOURCE:** The Eastern Codex, Book II // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      *Ceremonial record:* The Seven Tenets are recited quarterly within the
+      courtyard. Helmets are removed. Weapons remain secured. Silence is
+      mandatory.
+
+      ## 2.1 The Seven Eastern Tenets
+
+      1. **Preservation of Knowledge.** All advanced technology shall be recovered, catalogued, and secured.
+      2. **Protection of Humanity.** Non-combatants are not expendable resources.
+      3. **Controlled Dissemination.** Technology may be deployed in service of long-term human stability.
+      4. **Martial Discipline.** Force must be precise, decisive, and proportionate.
+      5. **Fraternity.** Brother shall not raise arms against Brother except by lawful tribunal decree.
+      6. **Vigilance.** Mutation, tyranny, and artificial domination are existential threats.
+      7. **Endurance.** The Chapter must outlast every enemy.
+
+      *Strategic commentary:* These tenets are not philosophy alone. They are
+      operational filters through which every battlefield decision must pass.
+      `
+    },
     section: "Doctrine and Order",   // heading shown above this file in the directory
     body: `
       These are the beliefs every member is expected to hold and act on in character.
@@ -676,6 +846,54 @@ CODEX.files = [
   /* ---------------------------------------------------------- 11 */
   {
     title: "Orders and Ranks",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "Foundations of Authority",
+      body: `
+      **SOURCE:** The Eastern Codex, Book I // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      > Order precedes victory. Discipline precedes order. Authority precedes discipline.
+
+      ## 1.1 The chain of command
+
+      *Command enforcement notice:* All operational structure derives legitimacy
+      from codified hierarchy. Unauthorized assumption of authority constitutes
+      insubordination.
+
+      Authority within the Lyons Chapter flows as follows:
+
+      - **Elder:** supreme doctrinal and strategic authority.
+      - **Sentinel** (if appointed): executor of the Elder's will in martial matters.
+      - **Paladins:** field commanders and guardians of the Codex.
+      - **Knights:** operational backbone of the Chapter.
+      - **Scribes:** custodians of knowledge and sacred machinery.
+      - **Initiates:** probationary Brothers and Sisters of Steel.
+
+      Obedience is mandatory. Debate is permitted only within formal council
+      chambers. Public dissent undermines unity and is punishable.
+
+      > A fractured Chapter is weaker than rusted steel.
+
+      ## 1.2 The Elder's mandate
+
+      *High Command directive:* The Elder carries strategic, moral, and
+      operational accountability for all Chapter outcomes.
+
+      The Elder shall:
+
+      - Interpret the Codex in light of current threats.
+      - Safeguard both technology and humanity.
+      - Avoid tyranny.
+      - Accept accountability before the Council.
+
+      The Elder may be removed only by unanimous Council tribunal in cases of
+      heresy, corruption, or abandonment of Brotherhood purposes.
+
+      > The authority to command is secondary to the burden to protect.
+      `
+    },
     body: `
       **CLASS:** Roster // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -765,6 +983,35 @@ CODEX.files = [
   /* ---------------------------------------------------------- 13 */
   {
     title: "Customs and Address",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "Heraldry and Symbolism",
+      body: `
+      **SOURCE:** The Eastern Codex, Book V // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      *Symbolic registry entry:* The crimson modification signifies blood shed in
+      defense, not conquest.
+
+      ## 5.1 Chapter crest
+
+      The Lyons Chapter crest modifies the traditional Brotherhood insignia.
+
+      | Part | Meaning |
+      | Sword | Righteous strength. |
+      | Gear | Continuity of knowledge. |
+      | Wings | Reach across the wastes. |
+      | Crimson field | Blood shed in defense of civilians. |
+
+      ## 5.2 Rank markings
+
+      | Rank | Marking |
+      | Knight | Steel gear emblem. |
+      | Paladin | Silver-etched winged sword. |
+      | Lyons' Pride | Crimson vertical chest stripe. |
+      `
+    },
     body: `
       A chapter is held together by its habits as much as by its laws; these are ours.
 
@@ -806,6 +1053,51 @@ CODEX.files = [
   /* ---------------------------------------------------------- 14 */
   {
     title: "The Sanctity of Technology",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "On Technology and Power Armor",
+      body: `
+      **SOURCE:** The Eastern Codex, Book III, Article I, and Book VI // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## 3.1 Article I: On technology
+
+      *Armory directive:* All recovered equipment shall be catalogued within
+      twenty-four operational hours. Power armor frames shall undergo inspection
+      prior to redeployment.
+
+      - No advanced weapon shall be traded or researched, but it may be loaned under the authority of the Elder and Council after a vote, as long as it goes to people who will assist in preserving humanity.
+      - Power armor shall not be abandoned except under catastrophic structural failure.
+      - Artificial intelligence research requires Elder approval.
+      - Experimental weapons testing must occur outside civilian population zones.
+      - Unauthorized tampering with reactor cores is treason.
+
+      **Penalty:** confiscation, rank reduction, exile, or penance.
+
+      > Steel is sacred only when disciplined.
+
+      ## 6.1 T-45d Eastern Pattern
+
+      Primary operational frame. Modifications include:
+
+      - Reinforced knee articulation for rubble terrain.
+      - Servo recalibration for extended patrol endurance.
+      - External radiation seal reinforcement.
+
+      ## 6.2 T-51b Command Variant
+
+      Issued to senior Paladins and honor guard units. Superior in:
+
+      - Energy dispersion.
+      - Radiation resistance.
+      - Structural plating integrity.
+
+      Armor abandonment without cause is grounds for tribunal.
+
+      > Armor is inheritance. It carries the memory of every prior wearer.
+      `
+    },
     section: "Technology",   // heading shown above this file in the directory
     body: `
       **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
@@ -900,6 +1192,23 @@ CODEX.files = [
   /* ---------------------------------------------------------- 16 */
   {
     title: "Abominations",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "On Super Mutants",
+      body: `
+      **SOURCE:** The Eastern Codex, Book III, Article VI // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## 3.6 Article VI: On super mutants
+
+      - Super mutants are declared hostile combatants.
+      - No negotiation is authorized.
+      - Containment and eradication are lawful objectives.
+
+      > Mutation at scale is extinction in progress.
+      `
+    },
     section: "Field Operations",   // heading shown above this file in the directory
     body: `
       **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
@@ -931,6 +1240,57 @@ CODEX.files = [
   /* ---------------------------------------------------------- 17 */
   {
     title: "Foreign Policy",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "On Civilians, Raiders and the Enclave",
+      body: `
+      **SOURCE:** The Eastern Codex, Book III, Articles IV, V and VII, and Book X // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## 3.4 Article IV: On civilian engagement
+
+      *Strategic doctrine expansion:* Civilian stabilization reduces raider
+      recruitment, limits mutant territorial expansion, and strengthens regional
+      supply sustainability.
+
+      - Settlements under super mutant or raider threat may request Brotherhood aid.
+      - Aid shall be granted when strategically viable.
+      - Civilian governance remains civilian; the Brotherhood shall not rule settlements.
+      - Clean water and infrastructure is classified as strategic humanitarian technology.
+
+      This article codifies the defense of Project Purity.
+
+      > Water is not mercy. It is a strategy.
+
+      ## 3.5 Article V: On raiders and tribals
+
+      - Raiders, cannibals, and other lost souls are declared hostile combatants.
+      - Tribals are to be dealt with on an individual basis, determined by their actions, beliefs, and aggressiveness.
+
+      *Threat assessment note:* Hostility classification is operational, not
+      emotional.
+
+      ## 3.7 Article VII: On Enclave remnants
+
+      - Former federal continuity elements that misuse advanced technology constitute high-priority threats.
+      - Capture of energy weapons is mandatory.
+      - Recovery of power armor frames takes precedence over pursuit when battlefield conditions demand choice.
+      - Only under extreme conditions may negotiations be held, and a Council vote must unanimously agree.
+
+      > Technology in the hands of tyranny is a multiplier of catastrophe.
+
+      ## Book X: Strategic infrastructure
+
+      Water purification is designated as a force multiplier. Power grid
+      stabilization increases settlement survivability, reducing long-term
+      mutant recruitment vectors.
+
+      *Logistics commentary:* Infrastructure equals survivability. Survivability
+      equals stability. Stability equals long-term preservation. Stability is
+      strategic.
+      `
+    },
     body: `
       **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -962,6 +1322,30 @@ CODEX.files = [
   /* ---------------------------------------------------------- 18 */
   {
     title: "Rules of Engagement",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "Battlefield Doctrine",
+      body: `
+      **SOURCE:** The Eastern Codex, Book IX // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## 9.1 Urban engagement
+
+      - Maintain vertical dominance.
+      - Secure rooftops before street advancement.
+      - Avoid prolonged firefights in open plazas.
+
+      ## 9.2 Civilian extraction
+
+      - Two-Knight escort minimum.
+      - Suppressive Paladin overwatch.
+      - Evacuation corridors pre-cleared.
+
+      *Operational manual entry:* Urban warfare favors elevation, crossfire, and
+      controlled advance.
+      `
+    },
     body: `
       **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -1020,6 +1404,41 @@ CODEX.files = [
   /* ---------------------------------------------------------- 20 */
   {
     title: "Chems and Prescriptions",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "On Chemical Usage",
+      body: `
+      **SOURCE:** The Eastern Codex, Book III, Article III // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## 3.3 Article III: On chemical usage
+
+      *Medical Corps regulation:* Combat efficiency shall not compromise
+      long-term operational integrity.
+
+      1. Authorized chemicals may be used for combat purposes only.
+      2. Illegal chemicals must be approved by the Council via vote per individual, and the user must be subject to regular chemical tests by Paladins for addictions.
+      3. Addictions are not allowed and are punishable if found. Should you get addicted, seek immediate medical assistance to avoid punishment.
+      4. Alcohol is strictly forbidden unless off duty. Paladins are forbidden from alcohol.
+      5. Natural plants that have side effects, like barrel cactus, are forbidden.
+
+      ## Authorized chemicals
+
+      - Stimpaks
+      - Healing Powder
+      - Super Stimpaks
+      - Med-X
+      - Buffout
+      - Psycho
+      - Mentats
+      - RadAway
+      - Rad-X
+      - Addictol
+
+      > A compromised Knight endangers more than himself.
+      `
+    },
     section: "Discipline",   // heading shown above this file in the directory
     body: `
       **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
@@ -1092,6 +1511,27 @@ CODEX.files = [
   /* ---------------------------------------------------------- 21 */
   {
     title: "Alcohol and Gambling",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "On Gambling",
+      body: `
+      **SOURCE:** The Eastern Codex, Book III, Article II // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## 3.2 Article II: On gambling
+
+      Off-duty gambling regulations:
+
+      - Gambling is permitted as long as you do not become addicted, nor spend an exorbitant amount of funds in a short sitting.
+      - 10k in one sitting is too much.
+      - 30k over a few days' time is too much.
+      - Some exceptions can be made should you have donated a large sum of caps recently. A large sum is 100k.
+
+      Alcohol is covered under Article III: it is strictly forbidden unless off
+      duty, and Paladins are forbidden from it entirely.
+      `
+    },
     body: `
       **CLASS:** Regulation (IC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -1122,6 +1562,42 @@ CODEX.files = [
   /* ---------------------------------------------------------- 22 */
   {
     title: "Judgement and Penance",
+    // What this file shows instead while the secret Outcast colours are on:
+    // the matching part of the old Eastern Codex. Delete these lines (down to
+    // the closing "},") to have the file blacked out there instead.
+    outcast: {
+      title: "Tribunals and Discipline",
+      body: `
+      **SOURCE:** The Eastern Codex, Book VIII // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Recovered
+
+      ## 8.1 Tribunal structure
+
+      - Presided over by the Council.
+      - Scribe recorder present.
+      - The accused may present defense.
+
+      ## Punishments
+
+      - Reassignment to hazardous patrol.
+      - Assignment to Internal Security (sandbag RP).
+      - Rank demotion.
+      - Exile.
+      - Armor revocation (rare, severe).
+      - Penance.
+
+      The High Council must agree upon the final punishment for serious matters
+      in a 50/50 vote. Should it be split, the vote goes to Council members.
+      Paladins have the right to hand out field punishments should they be
+      necessary, or should the matter be an inconvenience to bring to the
+      Council.
+
+      Execution is reserved for treason involving technological sabotage,
+      betrayal, or threat of defection or mutiny.
+
+      *Judicial enforcement notice:* Justice must be visible. Discipline must be
+      consistent.
+      `
+    },
     body: `
       **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** In force
 
@@ -1265,111 +1741,14 @@ CODEX.files = [
 
       The Codex in question was the Eastern Codex of the Lyons Chapter, which
       Maxson Black had himself set down as Chapter Advisor, under the authority
-      of Elder Jameson Longsworth. What survives of it is kept here, in
-      {{The Eastern Codex}}.
+      of Elder Jameson Longsworth. What survives of it is kept in this
+      terminal, in place of the chapter records it has overwritten.
 
       The Outcasts did not wait long for an answer. Under Chapter Master Maxson Black
       they took the field at Hidden Valley, and three days later the war was over; the Outcasts had won it.
 
       Minister Bob is honoured among the Outcasts to this day, which is why his
       name now stands in these records where another name once stood.
-    `
-  },
-
-  /* ------------------------------------------- hidden: Outcast colours only
-     Passages from the old Eastern Codex, in its own words. To remove it,
-     delete this whole block and the paragraph that links to it above.     */
-  {
-    title: "The Eastern Codex",
-    hidden: true,
-    outcastOnly: true,
-    plain: true,
-    clearance: "OUTCAST",
-    stamp: "RECOVERED",
-    body: `
-      **CLASS:** Doctrinal volume, recovered // **ARCHIVE:** Citadel Archive Vault 01-A // **STATUS:** Abandoned by those it bound
-
-      Brotherhood of Steel, Eastern Division. Doctrinal Volume of the Lyons
-      Chapter. Authorized by Elder Jameson Longsworth; recorded by Chapter
-      Advisor Maxson Black. These are the passages that survive.
-
-      ## Preface: the living interpretation
-
-      This volume stands as the complete doctrinal expression of the Eastern
-      Chapter. It does not replace the original Codex authored by Roger Maxson;
-      it was interpreted for the conditions of the Capital Wasteland, and now
-      again for the Mojave.
-
-      The Western Codex preserved humanity from repeating the Great War. The
-      Eastern Codex ensures humanity survives long enough to benefit from that
-      preservation.
-
-      > Steel alone cannot inherit the earth. Flesh must endure beside it.
-
-      ## The Seven Eastern Tenets
-
-      The Seven Tenets are recited quarterly within the courtyard. Helmets are
-      removed. Weapons remain secured. Silence is mandatory.
-
-      1. **Preservation of Knowledge.** All advanced technology shall be recovered, catalogued, and secured.
-      2. **Protection of Humanity.** Non-combatants are not expendable resources.
-      3. **Controlled Dissemination.** Technology may be deployed in service of long-term human stability.
-      4. **Martial Discipline.** Force must be precise, decisive, and proportionate.
-      5. **Fraternity.** Brother shall not raise arms against Brother except by lawful tribunal decree.
-      6. **Vigilance.** Mutation, tyranny, and artificial domination are existential threats.
-      7. **Endurance.** The Chapter must outlast every enemy.
-
-      ## The chain of command
-
-      - **Elder:** supreme doctrinal and strategic authority.
-      - **Sentinel** (if appointed): executor of the Elder's will in martial matters.
-      - **Paladins:** field commanders and guardians of the Codex.
-      - **Knights:** operational backbone of the Chapter.
-      - **Scribes:** custodians of knowledge and sacred machinery.
-      - **Initiates:** probationary Brothers and Sisters of Steel.
-
-      > A fractured Chapter is weaker than rusted steel.
-
-      ## The oaths
-
-      **Oath of Initiation**
-
-      > By steel and by sacrifice, I bind myself to the Brotherhood and Codex. I shall preserve knowledge. I shall defend humanity. I shall not falter before radiation, mutation, or fear. I give my life to the chapter. Ad Victoriam.
-
-      **Oath of the Knight**
-
-      > My armor is unbreaking. My weapon is disciplined. My will is indomitable. I stand as the sword and shield.
-
-      **Oath of the Paladin**
-
-      > I hereby swear my loyalty and life to The Codex, and the Brotherhood of Steel. It is our duty as Paladins to enforce its laws, and secure the future of The Brotherhood. Our loyalties lay in it, and its pages, for it is what governs us. May no corruption ever take root so long as I breathe. Hail Maxson.
-
-      **Oath of the Elder**
-
-      > I shall interpret without corruption. I shall protect without tyranny. I shall bear the burden of every decision.
-
-      ## The schism and the lessons of fracture
-
-      When ideological conflict arose with those later known as the Outcasts, the
-      Elder chose non-aggression. The Codex records:
-
-      > Division is preferable to internal war.
-
-      Steel may separate without shattering. Survival sometimes demands
-      separation rather than annihilation.
-
-      ## Final declaration
-
-      The Eastern Codex is not rebellion. It is an interpretation under fire. It
-      affirms:
-
-      - Steel must protect flesh.
-      - Knowledge must serve survival.
-      - Power must answer to principle.
-
-      The Chapter stands not as conqueror, but as guardian.
-
-      **Ad Victoriam.**
     `
   },
 

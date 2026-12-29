@@ -647,28 +647,30 @@
 
   function showFile(n) {
     var file = files[n - 1];
-    var prev = files[n - 2], next = files[n];
+    var oc = outcast && file.outcast;          // the Eastern Codex text, in the Outcast colours
+    var pn = step(n, -1), nn = step(n, 1);
+    var prev = files[pn - 1], next = files[nn - 1];
     $("view-home").hidden = true;
     $("view-file").hidden = false;
     enter($("view-file"));
 
-    plain = false;
-    $("file-title").innerHTML = pad(n) + " / " + outcastWords(escapeHtml(file.title));
-    showMeta(file, pad(n), "INITIATE");
-    $("file-body").innerHTML = render(file.body);
+    plain = !!oc;
+    $("file-title").innerHTML = pad(n) + " / " + (oc ? escapeHtml(oc.title) : outcastWords(escapeHtml(file.title)));
+    showMeta(oc ? { stamp: "RECOVERED", body: "" } : file, pad(n), oc ? "OUTCAST" : "INITIATE");
+    $("file-body").innerHTML = render(oc ? oc.body : file.body);
 
-    $("nav-prev").href = $("end-prev").href = linkTo(n - 1);
-    $("nav-next").href = $("end-next").href = linkTo(n + 1);
+    $("nav-prev").href = $("end-prev").href = linkTo(pn);
+    $("nav-next").href = $("end-next").href = linkTo(nn);
     ["nav-prev", "end-prev"].forEach(function (id) { $(id).classList.toggle("off", !prev); });
     ["nav-next", "end-next"].forEach(function (id) { $(id).classList.toggle("off", !next); });
-    $("end-prev").querySelector("span").textContent = prev ? pad(n - 1) + " / " + prev.title : "";
-    $("end-next").querySelector("span").textContent = next ? pad(n + 1) + " / " + next.title : "";
+    $("end-prev").querySelector("span").textContent = prev ? pad(pn) + " / " + titleOf(prev) : "";
+    $("end-next").querySelector("span").textContent = next ? pad(nn) + " / " + titleOf(next) : "";
 
     $("ftr-status").textContent = "> ACCESS GRANTED // FILE " + pad(n) + " OF " + pad(files.length);
     $("ftr-progress").hidden = false;
     $("ftr-progress").firstElementChild.style.width = (n / files.length * 100) + "%";
     $("ftr-keys").textContent = "← → turn page · esc directory";
-    document.title = file.title + " • " + settings.tabTitle;
+    document.title = titleOf(file) + " • " + settings.tabTitle;
     window.scrollTo(0, 0);
     sound("page");
     typeOut($("file-body"));
@@ -709,6 +711,25 @@
     return 0;
   }
 
+  // A title turned to noise, the same every time for the same title.
+  function garble(title) {
+    var glyphs = "\u2593\u2592\u2591#%@&?/\\=+<>!$", out = "", seed = 7;
+    for (var i = 0; i < title.length; i++) {
+      seed = (seed * 31 + title.charCodeAt(i)) % 9973;
+      out += title[i] === " " ? " " : (seed % 5 === 0 ? title[i].toUpperCase() : glyphs[seed % glyphs.length]);
+    }
+    return escapeHtml(out);
+  }
+
+  // In the Outcast colours: the next file up or down that can still be read.
+  function step(n, by) {
+    var m = n + by;
+    if (outcast) while (files[m - 1] && !files[m - 1].outcast) m += by;
+    return files[m - 1] ? m : 0;
+  }
+  // The title a file goes by at the moment.
+  function titleOf(file) { return outcast && file.outcast ? file.outcast.title : file.title; }
+
   var tearOnce = function () {};   // filled in by setup()
   function denied() {
     sound("denied");
@@ -717,7 +738,7 @@
 
   function route() {
     var n = currentFile();
-    if (n && outcast) {            // the chapter's files cannot be read in the Outcast colours
+    if (n && outcast && !files[n - 1].outcast) {   // a corrupted file cannot be read
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
       denied();
       showHome();
@@ -877,8 +898,12 @@
 
     $("dir-list").innerHTML = files.map(function (file, i) {
       var heading = file.section ? '<li class="sec" style="--i:' + i + '"><span class="ttl">' + escapeHtml(file.section) + "</span></li>" : "";
-      return heading + '<li style="--i:' + i + '"><a href="' + linkTo(i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
-        '<span class="ttl">' + outcastWords(escapeHtml(file.title)) + '</span><span class="hit"></span></a></li>';
+      // In the Outcast colours a file shows its Eastern Codex title, or is corrupted.
+      var other = file.outcast ? escapeHtml(file.outcast.title)
+        : '<span class="garble">' + garble(file.title) + '</span> <span class="corrupt">[CORRUPTED]</span>';
+      return heading + '<li class="' + (file.outcast ? "has-oc" : "no-oc") + '" style="--i:' + i + '"><a href="' + linkTo(i + 1) +
+        '"><span class="num">[' + pad(i + 1) + "]</span>" +
+        '<span class="ttl">' + swap(escapeHtml(file.title), other) + '</span><span class="hit"></span></a></li>';
     }).join("") + hiddenFiles.filter(function (f) { return f.outcastOnly; }).map(function (file) {
       return '<li class="oc-file" hidden><a href="#' + slug(file.title) + '"><span class="num">[--]</span>' +
         escapeHtml(file.title) + "</a></li>";
@@ -888,7 +913,7 @@
     // not open, and trying gives an error noise and a tear across the screen.
     $("dir-list").addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest("a") : null;
-      if (!outcast || !a || a.closest(".oc-file")) return;
+      if (!outcast || !a || !a.closest(".no-oc")) return;
       e.preventDefault();
       denied();
     }, true);
@@ -916,6 +941,7 @@
         outcast = false; save("outcast", "off"); applyState(); setBuzz(); sound("button");
         var open = hiddenAt(location.hash);
         if (open && open.outcastOnly) location.hash = "#";
+        else if (currentFile()) route();
         return;
       }
       state.color = COLORS[(COLORS.indexOf(state.color) + 1) % COLORS.length];
@@ -971,8 +997,8 @@
       }
 
       if (n) {
-        if (e.key === "ArrowRight" && n < files.length) location.hash = linkTo(n + 1);
-        else if (e.key === "ArrowLeft" && n > 1) location.hash = linkTo(n - 1);
+        if (e.key === "ArrowRight" && step(n, 1)) location.hash = linkTo(step(n, 1));
+        else if (e.key === "ArrowLeft" && step(n, -1)) location.hash = linkTo(step(n, -1));
         else if (e.key === "Escape") location.hash = "#";
         else if ((e.key === " " || e.key === "Enter") && typing && e.target === document.body) {
           e.preventDefault();
