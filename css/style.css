@@ -40,6 +40,21 @@
   --todo:   #9fe8ff;
 }
 
+/* The Outcasts' red and black. Not on the COLOR button: it is switched on
+   by clicking "Maxson" in the credits six times. */
+:root[data-color="outcast"] {
+  --fg:     #ff5d4f;
+  --bright: #ffd6d0;
+  --dim:    #b53d33;
+  --line:   #6e211b;
+  --bg:     #070101;
+  --bg2:    #2a0806;
+  --panel:  rgba(255, 95, 75, 0.05);
+  --glow:   rgba(255, 70, 50, 0.4);
+  --todo:   #ffd166;
+}
+#secret { -webkit-user-select: none; user-select: none; }
+
 * { box-sizing: border-box; }
 
 html { background: var(--bg); scrollbar-color: var(--line) var(--bg); }

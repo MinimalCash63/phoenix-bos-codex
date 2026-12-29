@@ -43,10 +43,13 @@
     motion: load("motion", prefersStill ? "off" : "on")
   };
 
+  // The hidden Outcast colours: click "Maxson" in the credits six times.
+  var outcast = load("outcast", "") === "on";
+
   function applyState() {
-    document.documentElement.dataset.color = state.color;
+    document.documentElement.dataset.color = outcast ? "outcast" : state.color;
     document.body.classList.toggle("motion", state.motion === "on");
-    $("btn-color").textContent = "COLOR [" + state.color.toUpperCase() + "]";
+    $("btn-color").textContent = "COLOR [" + (outcast ? "OUTCAST" : state.color.toUpperCase()) + "]";
     $("btn-sound").textContent = "SOUND [" + state.sound.toUpperCase() + "]";
     $("btn-motion").textContent = "MOTION [" + state.motion.toUpperCase() + "]";
   }
@@ -643,7 +646,24 @@
         escapeHtml(file.title) + '<span class="hit"></span></a></li>';
     }).join("");
 
+    // The secret switch. Six quick clicks on "Maxson" in the credits turn the
+    // Outcast colours on; six more, or the COLOR button, turn them off again.
+    $("cover-credits").innerHTML = $("cover-credits").innerHTML.replace("Sentinel Maxson", 'Sentinel <span id="secret">Maxson</span>');
+    var secret = $("secret"), clicks = 0, clickTimer = 0;
+    if (secret) secret.addEventListener("click", function () {
+      clicks++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(function () { clicks = 0; }, 2500);
+      if (clicks < 6) return;
+      clicks = 0;
+      outcast = !outcast;
+      save("outcast", outcast ? "on" : "off");
+      applyState();
+      sound("done");
+    });
+
     $("btn-color").addEventListener("click", function () {
+      if (outcast) { outcast = false; save("outcast", "off"); applyState(); sound("button"); return; }
       state.color = COLORS[(COLORS.indexOf(state.color) + 1) % COLORS.length];
       save("color", state.color);
       applyState();
