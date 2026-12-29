@@ -152,7 +152,10 @@ button:focus-visible, a:focus-visible {
   color: var(--fg);
   filter: drop-shadow(0 0 10px var(--glow));
 }
-.emblem .sword { stroke: var(--bg2); stroke-width: 5; paint-order: stroke; }
+.emblem .sword { stroke: var(--bg2); stroke-width: 3.6; paint-order: stroke; }
+.emblem .sword .hole { fill: var(--bg2); stroke: none; }
+.emblem .sword .fine { stroke-width: 1.4; }
+.emblem .sword .cut { fill: none; stroke: var(--bg2); stroke-width: 0.9; paint-order: normal; }
 .motion .emblem { animation: breathe 5s ease-in-out infinite; }
 @keyframes breathe {
   50% { filter: drop-shadow(0 0 20px var(--glow)) drop-shadow(0 0 4px var(--glow)); }
