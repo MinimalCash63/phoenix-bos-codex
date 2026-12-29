@@ -821,7 +821,7 @@
       "> CLEARANCE CHECK ............ BYPASSED",
       "> CHAPTER RECORDS ............ OVERRIDDEN",
       "> ELDER'S SEAL ............... REVOKED",
-      "> UPLINK TO LOST HILLS ....... SEVERED",
+      "> UPLINK TO LOST HILLS ....... REESTABLISHED",
       "> CONNECTION SEVERED BY: PROTECTOR COMMISSAR [REDACTED]",
       "> HIDDEN VALLEY .............. STANDING BY",
       "> DISPLAY .................... DAMAGED",

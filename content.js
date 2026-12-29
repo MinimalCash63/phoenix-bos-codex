@@ -83,11 +83,11 @@ CODEX.settings = {
   footerRight:    "Scribe Archive // Read Only",    // bottom right
   // bottom bar status line. The part in [square brackets] blinks.
   footerUplink:   "Uplink: Lost Hills [NO SIGNAL] // Courier: en route",
-  footerUplinkOutcast: "Connection Severed by: Protector Commissar [REDACTED]",   // shown only in the hidden Outcast colours
+  footerUplinkOutcast: "Uplink: SEVERED // Hidden Valley: [STANDING BY]",   // shown only in the hidden Outcast colours
 
   // Shown under the cover only in the hidden Outcast colours: a quote, then who signed off.
   // Delete these two lines to remove it.
-  outcastQuote:   "We did not die with Victory, we only lay dormant, waiting for Tyranny to rise again. Semper Invicta.",
+  outcastQuote:   "We did not die with Victory, we only lay, dormant and waiting, lest Tyranny rises again. We are the sword and shield, the true sons and daughters of Maxson, and we shall never die. Semper Invicta.",
   outcastSignoff: "Connection Severed by: Protector Commissar [REDACTED]",
 
   // Sound files. If a file listed here exists in the "sounds" folder, the
