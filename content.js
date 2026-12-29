@@ -135,35 +135,37 @@ CODEX.files = [
   {
     title: "Introduction",
     body: `
-      This is the Codex of the Utah Chapter of the Brotherhood of Steel. It sets out
-      who we are, what we believe, how we are organised and what is expected of
-      every Brother and Sister who wears our colours.
+      This is the Codex of the Utah Chapter of the Brotherhood of Steel. It sets
+      out who we are, what we believe, how we are organised, and what is expected
+      of every Brother and Sister who wears our colours.
 
       ## Who we are
 
-      The Utah Chapter is not a new arrival. It has held its ground here for
-      generations, and it has kept to the Brotherhood as Roger Maxson founded it:
-      a closed order of soldiers and scholars, sworn to gather the technology of
-      the old world and keep it out of hands that cannot be trusted with it.
+      The Utah Chapter is no new arrival. It has held its ground here for
+      generations, and in all that time it has kept to the Brotherhood as Roger
+      Maxson founded it: a closed order of soldiers and scholars, sworn to gather
+      the technology of the old world and to keep it out of hands that cannot be
+      trusted with it.
 
       ## Enforcers, not saviours
 
-      Some chapters have set the mission aside to play protector to the wasteland.
-      Utah has not. We are not here to govern outsiders, feed them or fight their
-      wars. We are here to see that the weapons which ended the old world are never
-      turned loose on what is left of it.
+      Some chapters have set the mission aside to play protector to the wasteland;
+      Utah has not. We are not here to govern outsiders, to feed them, or to fight
+      their wars for them. We are here to see that the weapons which ended the old
+      world are never turned loose on what is left of it.
 
-      That makes us enforcers. Where dangerous technology is found, we take custody
-      of it. Where it is being misused, we put a stop to it. Outsiders who keep to
-      their own business have nothing to fear from us, and nothing to expect from
-      us either. If they are better off for our being here, that is a consequence
-      of the mission and no part of it.
+      That makes us enforcers. Where dangerous technology is found, we take
+      custody of it; where it is being misused, we put a stop to it. Outsiders who
+      keep to their own business have nothing to fear from us, though they have
+      nothing to expect from us either, and if they are better off for our being
+      here, that is a consequence of the mission rather than a part of it.
 
       ## The Codex
 
       Every member, from the newest Initiate to the Elder, is bound by this
-      document. Not knowing what it says is no defence for breaking it. It may be
-      amended by the Elder, and amendments take effect when they are recorded here.
+      document, and not knowing what it says is no defence for breaking it. It may
+      be amended only by the Elder, and an amendment takes effect once it is
+      recorded here.
     `
   },
 
@@ -174,34 +176,35 @@ CODEX.files = [
       ## Mariposa
 
       The Brotherhood began with a mutiny. In October 2077, soldiers of the United
-      States Army guarding the Mariposa Military Base in California learned what the
-      scientists there were doing: testing the Forced Evolutionary Virus on military
-      prisoners. Captain Roger Maxson took command of the base. The scientists were
-      questioned and executed, and on the 20th of October Maxson went on the
-      radio and declared his unit in full desertion from the Army.
+      States Army guarding the Mariposa Military Base in California learned what
+      the scientists there were doing: testing the Forced Evolutionary Virus on
+      military prisoners. Captain Roger Maxson took command of the base and had
+      the scientists questioned and executed, and on the 20th of October he went
+      on the radio and declared his unit in full desertion from the Army.
 
-      Three days later the bombs fell, and there was no government left to desert from.
+      Three days later the bombs fell, and there was no longer a government left
+      to desert from.
 
       ## The Exodus
 
       Maxson led the soldiers and their families out of Mariposa and across the
       ruined country to the bunker at Lost Hills. Many did not survive the march,
-      Maxson's own wife among them. Those who did became the first of the
+      Maxson's own wife among them; those who did became the first of the
       Brotherhood of Steel.
 
       ## The founding
 
-      Maxson gave his people a purpose that would outlast him. They would gather
-      the technology of the old world and guard it, so that the mistakes that ended
-      that world could not be made again. From him came the orders of Scribes,
-      Knights and Paladins, the rule of the Elders, and the first words of the
-      Codex. He died in 2135, and his line led the Brotherhood after him.
+      Maxson gave his people a purpose that would outlast him: they would gather
+      the technology of the old world and guard it, so that the mistakes which
+      ended that world could never be made again. From him came the orders of
+      Scribes, Knights and Paladins, the rule of the Elders, and the first words
+      of the Codex. He died in 2135, and his line led the Brotherhood after him.
 
       ## The chapters
 
       In the generations since, expeditions have carried the Brotherhood far from
-      Lost Hills. Some returned. Others put down roots and became chapters in their
-      own right, each shaped by the land it found itself in.
+      Lost Hills. Some returned, while others put down roots and became chapters
+      in their own right, each one shaped by the land it found itself in.
 
       Not all of them kept to the founder's path. In the east, Elder Lyons turned
       his chapter to defending the people of the Capital Wasteland, and those who
@@ -212,65 +215,66 @@ CODEX.files = [
       ## Arthur Maxson
 
       Arthur Maxson, born in 2267, is the last of the founder's line. He was made
-      Elder of the eastern chapter in 2283, at sixteen, the youngest the
-      Brotherhood has had. He brought the Outcasts back into the fold, turned his
-      chapter back to the recovery of technology, and restored contact with the
-      Elders of the west.
+      Elder of the eastern chapter in 2283, at the age of sixteen, the youngest
+      Elder the Brotherhood has ever had. He brought the Outcasts back into the
+      fold, turned his chapter back to the recovery of technology, and restored
+      contact with the Elders of the west.
 
-      That is why this chapter honours him. He showed that a chapter which had
-      drifted could be brought back to the mission.
+      That is why this chapter honours him: he showed that a chapter which had
+      drifted from the mission could be brought back to it.
 
       ## The road east
 
-      Roger Maxson did not mean the Brotherhood to stay behind one door. In his
-      own lifetime he sent teams east from Lost Hills to learn what was left of
-      the country, and claimed shelters along the way to stage them from. The
-      Utah Chapter traces its line to those first expeditions. Its founders
-      carried his orders as he gave them, and the chapter has never had cause to
+      Roger Maxson never meant the Brotherhood to stay behind a single door. In
+      his own lifetime he sent teams east from Lost Hills to learn what was left
+      of the country, claiming shelters along the way to stage them from. The Utah
+      Chapter traces its line to those first expeditions; its founders carried his
+      orders exactly as he gave them, and the chapter has never had cause to
       rewrite them.
 
       ## Cut off
 
       For generations the chapter answered to Lost Hills. Then the Brotherhood in
       the west went to war with the New California Republic over who should hold
-      the old world's technology. It won its early battles and lost the war, and
-      retreated behind its bunker doors. In 2276 the Mojave chapter lost more
-      than half its Knights and Paladins at HELIOS One. The road west closed.
+      the old world's technology; it won its early battles, lost the war, and
+      retreated behind its bunker doors. In 2276 the Mojave chapter lost more than
+      half of its Knights and Paladins at HELIOS One, and the road west was
+      closed.
 
       The chapter has no long-range communications array, and with the road shut
       it had no other way to reach Lost Hills. Its founders came east as a small
-      expedition with short-range field radios, and the mountains between Utah
-      and California swallow those signals whole. The pre-war relay stations
-      that might have carried them further were stripped or burned out long ago.
+      expedition carrying short-range field radios, whose signals die in the
+      mountains between Utah and California, and the pre-war relay stations that
+      might have carried them further were stripped or burned out long ago.
 
       The chapter has never built an array of its own, and that is by choice. A
       signal strong enough to reach Lost Hills would also tell the Republic, the
-      Legion and every tribe in Utah exactly where the bunker is, and what is
-      kept inside it. New Canaan showed what follows when that is known.
+      Legion and every tribe in Utah exactly where the bunker is and what is kept
+      inside it, and New Canaan showed what follows once that is known.
 
-      So for years Utah stood on its own.
-      Only recently has contact begun again, and only by courier: word is carried
-      west by vertibird and by ground transport, and the answers come back the
-      same way.
+      So, for years, Utah stood on its own. Only recently has contact begun again,
+      and only by courier: word is carried west by vertibird and by ground
+      transport, and the answers come back the same way.
 
       ## The land we hold
 
-      Utah was hit less hard than most. Zion Canyon came through the Great War
-      nearly untouched. Salt Lake City did not, and its ruins are no place for
-      the careless. The old Interstate 80 belongs to the tribe that took its name
-      from it, the 80s, and lesser tribes hold the country around them.
+      Utah wasn't hit as hard as other areas. Zion Canyon came through the Great
+      War nearly untouched, although Salt Lake City did not, and its ruins are no
+      place for the careless. The old Interstate 80 belongs to the 80s, the tribe
+      that took its name from the road, while lesser tribes hold the country
+      around them.
 
       ## New Canaan
 
-      For years the nearest thing to civilisation here was New Canaan, a
-      settlement of the faithful built in the ruins of Ogden, by the Great Salt
-      Lake. In 2281 the White Legs burned it to the ground. They did not do it
-      with spears. An agent of Caesar's Legion had led them to pre-war armories
-      and taught them to use what was inside.
+      For years, the nearest thing to civilisation here was New Canaan: a
+      settlement of the faithful, built in the ruins of Ogden on the shore of the
+      Great Salt Lake. In 2281 the White Legs burned it to the ground, and they
+      did not do it with spears; an agent of Caesar's Legion had led them to pre-
+      war armories and taught them to use what they found inside.
 
-      The chapter has not forgotten New Canaan. One store of old-world weapons,
-      opened by the wrong hands, was enough to end a city. Keeping that from
-      happening again is why we are here.
+      The chapter has not forgotten New Canaan. A single store of old-world
+      weapons, opened by the wrong hands, was enough to end a city, and keeping
+      that from happening again is why we are here.
     `
   },
 
@@ -478,7 +482,7 @@ CODEX.files = [
     title: "Our Oath",
     body: `
       Every Initiate swears the Oath of Fraternity before a ranking member when they
-      are accepted into the Brotherhood. It is spoken aloud, standing, and it is
+      are accepted into the Brotherhood; it is spoken aloud, standing, and it is
       binding for life.
 
       > By steel and sacrifice, I, (your name), bind myself to the Brotherhood of Steel.
@@ -488,7 +492,7 @@ CODEX.files = [
 
       ## What the Oath means
 
-      Breaking the Oath is the gravest thing a member can do. Whoever turns their
+      Breaking the Oath is the gravest thing a member can do: whoever turns their
       back on it has turned their back on everyone who swore it beside them, and
       will be judged accordingly. See the file on Judgement and Penance.
 
@@ -505,8 +509,8 @@ CODEX.files = [
       1. **Technology is to be preserved.** The old world destroyed itself with
          tools it did not respect. We recover those tools and keep them from those
          who would misuse them.
-      2. **The Brotherhood comes first.** Before personal gain, before friendships
-         outside the walls, before your own comfort.
+      2. **The Brotherhood comes first.** It comes before personal gain, before
+         friendships outside the walls, and before your own comfort.
       3. **Obey the Chains That Bind.** Discipline is what separates us from raiders
          in stolen armor.
       4. **Never abandon a Brother or Sister.** We bring our people home, and we
@@ -514,7 +518,7 @@ CODEX.files = [
       5. **Knowledge is to be recorded.** What is learned and not written down is
          lost the moment its keeper dies.
       6. **Carry yourself with honour.** You represent the Brotherhood to everyone
-         who sees you. Act like it.
+         who sees you, so act like it.
       7. **Every weapon is branded and catalogued.** Any weapon held by the
          Brotherhood, whether issued or recovered, is marked with the chapter's
          brand and entered in the Scribes' catalogue with its type, its condition
@@ -641,7 +645,7 @@ CODEX.files = [
   {
     title: "Customs and Address",
     body: `
-      A chapter is held together by its habits as much as its laws. These are ours.
+      A chapter is held together by its habits as much as by its laws; these are ours.
 
       ## Greeting and salute
 
@@ -1041,15 +1045,15 @@ CODEX.files = [
     title: "The Future of Utah",
     body: `
       We seek to bring order back to the wasteland and to give it some measure of
-      stability. But that is not our sworn duty.
+      stability, but that is not our sworn duty.
 
-      Our duty is the one Roger Maxson gave us: to gather the technology of the old
-      world and keep it from those who would repeat its mistakes. Where order
-      serves that duty, we will build it. Where it does not, we will not spend
+      Our duty is the one Roger Maxson gave us: to gather the technology of the
+      old world and keep it from those who would repeat its mistakes. Where order
+      serves that duty, we will build it; where it does not, we will not spend
       Brotherhood lives chasing it.
 
       Utah is ours to hold. What the wasteland makes of the peace we leave behind
-      us is the wasteland's affair.
+      us is the wasteland's own affair.
     `
   }
 
