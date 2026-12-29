@@ -48,8 +48,12 @@
 
            section: "Technology",
 
-       ((chevron 2))  <- a small rank mark. The kinds are pip, chevron, bar
-                         and star, and the number is how many (1 to 3).
+       ((shield 3))   <- a rank mark in the style of the Brotherhood's armour
+                         decals. The number is the tier, 1 (lowest) to 7:
+                         1 hollow shield, 2 solid shield, 3 shield and chevron,
+                         4 shield and two chevrons, 5 shield under two bars,
+                         6 winged shield with sword and lozenge, 7 winged
+                         shield with three lozenges.
 
        A file gets a stamp under its title automatically: RESTRICTED for a
        hidden file, OOC for a file with (OOC) in its title, IN FORCE for a
@@ -683,14 +687,14 @@ CODEX.files = [
 
       ## Rank chart
 
-      | ((star 3)) **Elder** / Sentinel / Advisor (former Elders) |
+      | ((shield 7)) **Elder** / Sentinel / Advisor (former Elders) |
       | Tier | Scribes | Knights | Paladins |
-      | ((star 1)) High Council | Head Scribe / Scribe Proctor | Head Knight / Knight Commander | Head Paladin / Paladin Commander |
-      | ((bar 2)) Officers | Scribe Scholar | Knight Captain / Knight Lieutenant / Lancer Officer | Star Paladin / Paladin Lord |
-      | ((chevron 3)) Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
-      | ((chevron 2)) NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
-      | ((chevron 1)) Entry Rank | Acolyte | Squire | Junior Paladin |
-      | ((pip 1)) **Enlisted** / Aspirant / Senior Initiate / Initiate |
+      | ((shield 6)) High Council | Head Scribe / Scribe Proctor | Head Knight / Knight Commander | Head Paladin / Paladin Commander |
+      | ((shield 5)) Officers | Scribe Scholar | Knight Captain / Knight Lieutenant / Lancer Officer | Star Paladin / Paladin Lord |
+      | ((shield 4)) Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
+      | ((shield 3)) NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
+      | ((shield 2)) Entry Rank | Acolyte | Squire | Junior Paladin |
+      | ((shield 1)) **Enlisted** / Aspirant / Senior Initiate / Initiate |
 
       ## The orders
 

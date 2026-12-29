@@ -345,7 +345,36 @@
     chevron: '<path d="M1.5 9 L6 3.5 L10.5 9" fill="none" stroke="currentColor" stroke-width="2"/>',
     star:    '<path d="M6 0.8 L7.5 4.4 L11.4 4.7 L8.4 7.2 L9.3 11 L6 9 L2.7 11 L3.6 7.2 L0.6 4.7 L4.5 4.4 Z"/>'
   };
+  // ((shield 1)) to ((shield 7)): rank marks in the style of the Brotherhood's
+  // armour decals. A shield, hollow for the lowest tier and solid above it;
+  // chevrons under it, bars over it, then wings, a sword and lozenges.
+  var SHIELD = "M0 0 H10 V6.8 L5 10.9 L0 6.8 Z";
+  var WING = "M5.2 0.4 C2 1.2 0.3 4 0.4 7 L1.5 6.6 L0.9 8.9 L2.1 8.5 L1.8 10.6 L3 10.1 L3.2 12 L4.3 11.3 " +
+             "L5.2 12.8 V10.4 C3.6 9.4 2.9 7.2 3.1 5 C3.3 3.2 4 1.6 5.2 0.4 Z";
+  var WINGS = '<path d="' + WING + '"/><path transform="translate(22 0) scale(-1 1)" d="' + WING + '"/>';
+  var TALL = "M0 0 H10 V11.9 L5 16 L0 11.9 Z";
+  var SWORD = "M5 .8 L5.6 1.8 V10.7 H7.7 L8.25 11.2 L7.7 11.7 H5.6 V15.5 H4.4 V11.7 H2.3 L1.75 11.2 L2.3 10.7 H4.4 V1.8 Z";
+  function lozenge(cx, cy, w, h) {
+    return '<path d="M' + cx + " " + (cy - h / 2) + " L" + (cx + w / 2) + " " + cy + " L" + cx + " " + (cy + h / 2) + " L" + (cx - w / 2) + " " + cy + ' Z"/>';
+  }
+  var TIERS = [
+    null,
+    { w: 10, h: 10.9, d: '<path d="M.65 .65 H9.35 V6.5 L5 10.05 L.65 6.5 Z" fill="none" stroke="currentColor" stroke-width="1.3"/>' },
+    { w: 10, h: 10.9, d: '<path d="' + SHIELD + '"/>' },
+    { w: 10, h: 15,   d: '<path d="' + SHIELD + '"/><path d="M0 8.3 L5 12.4 L10 8.3 V10.9 L5 15 L0 10.9 Z"/>' },
+    { w: 10, h: 19.1, d: '<path d="' + SHIELD + '"/><path d="M0 8.3 L5 12.4 L10 8.3 V10.9 L5 15 L0 10.9 Z"/>' +
+                         '<path d="M0 12.4 L5 16.5 L10 12.4 V15 L5 19.1 L0 15 Z"/>' },
+    { w: 10, h: 16.3, d: '<rect width="10" height="2"/><rect y="2.7" width="10" height="2"/><path transform="translate(0 5.4)" d="' + SHIELD + '"/>' },
+    { w: 22, h: 21.1, d: WINGS + '<path transform="translate(6 0)" fill-rule="evenodd" d="' + TALL + " " + SWORD + '"/>' + lozenge(11, 18.85, 5.7, 4.5) },
+    { w: 22, h: 16.4, d: WINGS + '<path transform="translate(6 0)" d="M.4 .4 H9.6 V11.7 L5 15.5 L.4 11.7 Z" fill="none" stroke="currentColor" stroke-width=".8"/>' +
+                         lozenge(11, 3.1, 3.6, 4.2) + lozenge(11, 7.3, 3.6, 4.2) + lozenge(11, 11.5, 3.6, 4.2) }
+  ];
+
   function rankMark(whole, kind, count) {
+    if (kind === "shield" && TIERS[+count]) {
+      var t = TIERS[+count];
+      return '<svg class="mark" style="height:' + (t.h * 0.16).toFixed(2) + 'em" viewBox="0 0 ' + t.w + " " + t.h + '" aria-hidden="true">' + t.d + "</svg>";
+    }
     if (!MARKS[kind]) return whole;
     var n = Math.max(1, Math.min(3, +count)), out = "";
     for (var k = 0; k < n; k++) out += '<g transform="translate(' + (k * 12) + ' 0)">' + MARKS[kind] + "</g>";

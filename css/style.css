@@ -435,7 +435,7 @@ article h3::after {                 /* the rule that runs out to the right of a 
 .redacted::selection { color: var(--bg); }
 
 /* Small rank marks */
-.mark { height: 0.8em; width: auto; margin-right: 0.6em; vertical-align: -0.05em; fill: currentColor; color: var(--fg); }
+.mark { height: 0.8em; width: auto; margin-right: 0.6em; vertical-align: middle; fill: currentColor; color: var(--fg); }
 
 article td:first-child:not(.wide) .mark { display: block; margin: 0 auto 0.35em; }
 
