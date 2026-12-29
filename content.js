@@ -641,6 +641,8 @@ CODEX.files = [
       | New California Republic | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
       | Caesar's Legion | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
       | Enclave Remnants | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
+      | Unity Remnants | Hostile | Super mutants and those who make them. See the file on Abominations. |
+      | Fiends | Hostile | Raiders ruled by post-war chems. |
 
       (OOC) The server requires the four core factions to be hostile to one another.
       Standing with every other faction is decided by High Command and recorded
