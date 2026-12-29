@@ -5,8 +5,8 @@
    1. Type AD VICTORIAM into the search box: the terminal answers.
    2. Click the lamp at the top left: it signals "A V" in Morse.
 
-   3. Click "Head Knight" in the rank table four times: five pictures
-      (img/unit-1.webp to unit-5.webp) fade in for a few seconds, then out.
+   3. Click "Head Knight" in the rank table four times: four pictures
+      (img/unit-1, -2, -3 and -5.webp) fade in for a few seconds, then out.
       It has a harder hint in the same log.
 
    Delete this file and its line in index.html to remove all three.
@@ -84,13 +84,12 @@
       document.body.appendChild(show);
     }
     show.innerHTML = "";
-    // one above, three in a row, one below: [file, width / height, height in vh, widest in vw]
+    // three in a row, one below: [file, width / height, height in vh, widest in vw]
     var rows = [
-      [["img/unit-4.webp?v=3", 420 / 1093, 30, 30]],
-      [["img/unit-1.webp", 768 / 1040, 40, 28], ["img/unit-2.webp", 1018 / 1204, 40, 28], ["img/unit-3.webp", 847 / 1405, 40, 28]],
-      [["img/unit-5.webp", 1242 / 518, 21, 80]]
+      [["img/unit-1.webp", 768 / 1040, 50, 28], ["img/unit-2.webp", 1018 / 1204, 50, 28], ["img/unit-3.webp", 847 / 1405, 50, 28]],
+      [["img/unit-5.webp", 1242 / 518, 26, 80]]
     ];
-    var left = 5;
+    var left = 4;
     rows.forEach(function (row) {
       var line = document.createElement("div");
       line.style.cssText = "display:flex;align-items:center;justify-content:center;gap:3vw";
