@@ -715,7 +715,15 @@
       b.innerHTML = "<span class='n'>[" + (i + 1) + "]</span> <span class='t'></span> <span class='hi'>...</span>";
       b.querySelector(".t").textContent = d.name;
       loadBoard(d.id, function (rows) {
-        b.querySelector(".hi").textContent = rows.length ? "TOP: " + rows[0].name + " " + rows[0].score : "NO SCORES YET";
+        // gold, silver and bronze
+        var hi = b.querySelector(".hi");
+        hi.textContent = rows.length ? "" : "NO SCORES YET";
+        rows.slice(0, 3).forEach(function (r, k) {
+          var m = document.createElement("span");
+          m.className = "medal m" + (k + 1);
+          m.textContent = ["1ST", "2ND", "3RD"][k] + " " + r.name + " " + r.score;
+          hi.appendChild(m);
+        });
       });
       b.addEventListener("click", function () { play(d); });
       li.appendChild(b);

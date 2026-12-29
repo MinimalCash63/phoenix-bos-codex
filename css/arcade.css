@@ -133,3 +133,12 @@ body.arcade-open { overflow: hidden; }
 #arc-board .none { color: var(--dim); }
 #arc-screen { max-height: 54vh; }
 @media (max-width: 600px) { #arc-board { columns: 1; } }
+
+/* Medals on the menu: gold, silver, bronze */
+#arc-menu button { flex-wrap: wrap; }
+#arc-menu .hi { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; justify-content: flex-end; }
+#arc-menu .medal { white-space: nowrap; }
+#arc-menu .m1 { color: #ffd24a; }
+#arc-menu .m2 { color: #cfd6e4; }
+#arc-menu .m3 { color: #c98a52; }
+@media (max-width: 600px) { #arc-menu .hi { flex-basis: 100%; justify-content: flex-start; } }
