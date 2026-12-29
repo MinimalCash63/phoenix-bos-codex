@@ -16,6 +16,11 @@
   // Left empty, scores are only kept on the visitor's own device.
   var DB = "https://phoenix-bos-arcade-default-rtdb.firebaseio.com";
 
+  // A copy of the site opened on your own computer keeps its scores to itself,
+  // so testing never writes to the real board.
+  var LOCAL = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+  if (LOCAL) DB = "";
+
   var W = 320, H = 240;                 // size of the game screen, in game pixels
   var SCALE = 3;                        // how sharply it is drawn
   var root, canvas, g, current = null, def = null;
@@ -120,6 +125,8 @@
       } else body.pop();
     };
 
+    s.peek = function () { return { body: body, cap: cap, drums: drums, dir: dir, cols: cols, rows: rows }; };
+
     s.draw = function () {
       ring(-1, oy - 1, cols * C + 2, rows * C + 2, col.line);
       body.forEach(function (b, i) { box(b.x * C + 1, oy + b.y * C + 1, C - 2, C - 2, i ? col.fg : col.bright); });
@@ -178,7 +185,7 @@
       ghouls = [];
       for (i = 0; i < Math.min(2 + level, 6); i++) {
         var p = far[i % far.length];
-        ghouls.push({ x: p.x, y: p.y, t: R(0.3), from: null });
+        ghouls.push({ x: p.x, y: p.y, t: -1.5 + R(0.3), from: null });   // they take a moment to notice you
       }
       me = { x: 1, y: 1 }; want = null; pt = 0; cloak = 0;
     }
@@ -241,6 +248,8 @@
       });
       if (caught()) s.over = true;
     };
+
+    s.peek = function () { return { me: me, ghouls: ghouls, tapes: tapes, boys: boys, grid: grid, cloak: cloak, level: level }; };
 
     s.draw = function () {
       var x, y;
@@ -319,6 +328,8 @@
       if (!bunkers.some(function (b) { return b.up; })) s.over = true;
     };
 
+    s.peek = function () { return { heads: heads, bunkers: bunkers, clock: clock }; };
+
     s.draw = function () {
       box(0, GROUND, W, 1, col.dim);
       bunkers.forEach(function (b) { spr(b.up ? ART.bunker : ART.rubble, b.x - 10, GROUND - 10, b.up ? col.fg : col.dim, 2); });
@@ -391,6 +402,8 @@
       if (!bugs.length) { s.score += 100; beep(880, 0.3); muster(); }
     };
 
+    s.peek = function () { return { me: me, bugs: bugs, spit: spit, heat: heat, jam: jam, wave: wave }; };
+
     s.draw = function () {
       bugs.forEach(function (b) { spr(frame ? ART.bug : ART.bug2, b.x, b.y, col.fg); });
       shots.forEach(function (p) { box(p.x, p.y, 1, 5, col.bright); });
@@ -408,14 +421,17 @@
   /* ---------- Game 5: Relay Climb (vertical jumper) ---------- */
 
   function gameClimb() {
-    var me = { x: W / 2, y: 200, vy: -250 }, cam = 0, top = 210, start = 200, plats = [];
+    var me = { x: W / 2, y: 200, vy: -250 }, cam = 0, top = 210, start = 200, plats = [], lastX = W / 2;
     var s = { score: 0, over: false };
 
     function grow() {
       while (top > cam - 40) {
         var h = (start - top) / 10;
         var kind = h > 40 && Math.random() < 0.22 ? 1 : h > 80 && Math.random() < 0.22 ? 2 : 0;
-        plats.push({ x: 8 + R(W - 56), y: top, w: 40 - Math.min(14, h / 20), kind: kind, dx: R(1) < 0.5 ? 30 : -30, gone: false });
+        var w = 40 - Math.min(14, h / 20);
+        // never further sideways than one jump can cover
+        lastX = clamp(lastX + R(190) - 95, 8 + w / 2, W - 8 - w / 2);
+        plats.push({ x: lastX - w / 2, y: top, w: w, kind: kind, dx: R(1) < 0.5 ? 30 : -30, gone: false });
         top -= 26 + R(Math.min(20, 6 + h / 12));
       }
     }
@@ -436,8 +452,10 @@
         if (p.kind === 1) { p.x += p.dx * dt; if (p.x < 4 || p.x + p.w > W - 4) p.dx = -p.dx; }
         if (!p.gone && me.vy > 0 && before <= p.y && me.y >= p.y && me.x > p.x - 4 && me.x < p.x + p.w + 4) {
           me.y = p.y; me.vy = -250; beep(440, 0.04);
-          if (p.kind === 2) p.gone = true;
+          if (p.kind === 2) { p.gone = true; p.back = 2.5; }
         }
+        // a girder that gave way swings back, so the climb can never dead-end
+        if (p.gone) { p.back -= dt; if (p.back <= 0) p.gone = false; }
       });
 
       cam = Math.min(cam, me.y - 110);
@@ -446,6 +464,8 @@
       s.score = Math.max(s.score, Math.round((start - me.y) / 4));
       if (me.y - cam > H + 12) s.over = true;
     };
+
+    s.peek = function () { return { me: me, plats: plats, cam: cam }; };
 
     s.draw = function () {
       // the mast the girders hang from
@@ -474,11 +494,11 @@
       me.y = Math.min(GROUND, me.y + me.vy * dt);
       if (me.y >= GROUND) me.vy = 0;
 
-      speed = Math.min(260, speed + 3 * dt);
+      speed = Math.min(330, speed + 3.5 * dt);
       dist += speed * dt;
       gap -= dt;
       if (gap <= 0) {
-        gap = 0.85 + R(0.9) * (140 / speed + 0.3);
+        gap = Math.max(0.74, 0.9 - (speed - 120) / 900) + R(0.9) * (140 / speed + 0.3);
         var k = Math.random();
         if (k < 0.4) things.push({ x: W + 10, y: GROUND - 14, w: 16, h: 14, kind: "wreck" });
         else if (k < 0.65) things.push({ x: W + 10, y: GROUND - 26, w: 10, h: 26, kind: "stack" });
@@ -497,6 +517,8 @@
       s.duck = duck;
       s.score = Math.round(dist / 10) + (s.bonus || 0);
     };
+
+    s.peek = function () { return { me: me, things: things, speed: speed }; };
 
     s.draw = function () {
       box(0, GROUND, W, 1, col.fg);
@@ -808,6 +830,13 @@
     document.body.classList.add("arcade-open");
     menu();
   }
+
+  // For testing on your own computer only: lets a test script drive the games.
+  if (LOCAL) window.__arcade = {
+    games: GAMES, taps: taps, pointer: pointer,
+    hold: function (k, on) { if (on) press(k); else release(k); },
+    reset: function () { held = {}; taps.length = 0; pointer.used = false; pointer.down = false; }
+  };
 
   // The way in: type ARCADE into the directory search box.
   document.addEventListener("input", function (e) {

@@ -151,6 +151,12 @@ CODEX.files = [
       - Files marked (OOC) are rules for players, out of character. Server rules
         always come first: where anything in this Codex conflicts with them, the
         server rules win.
+
+      ## Maintenance log
+
+      - *Scribe's note:* the recreation subroutines found on this unit were ordered
+        purged. The purge was never logged as complete. Do not go typing ARCADE into
+        SEARCH to check.
     `
   },
 
