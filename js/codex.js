@@ -960,7 +960,8 @@
       sound("button");
     });
     // Hidden: switch the sound on and off six times inside ten seconds and
-    // the music in sounds/hail-maxson.mp3 plays the next time the sound is on.
+    // the music in sounds/hail-maxson.mp3 plays the next time the sound is on,
+    // with img/hail.webp shown in place of the emblem.
     // Switching the sound off stops it. Delete this block and the file to remove it.
     var flips = [], musicArmed = false, music = null;
     function secretMusic() {
@@ -971,7 +972,14 @@
       if (state.sound !== "on") { if (music) music.pause(); return; }
       if (!musicArmed) return;
       musicArmed = false;
-      if (!music) music = new Audio("sounds/hail-maxson.mp3");
+      if (!music) {
+        music = new Audio("sounds/hail-maxson.mp3");
+        // The emblem gives way to the picture for as long as the music plays.
+        music.addEventListener("playing", function () { document.body.classList.add("hail-on"); });
+        ["pause", "ended"].forEach(function (e) {
+          music.addEventListener(e, function () { document.body.classList.remove("hail-on"); });
+        });
+      }
       music.currentTime = 0;
       music.play().catch(function () {});
     }

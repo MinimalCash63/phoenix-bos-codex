@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=50">
+  <link rel="stylesheet" href="css/style.css?v=51">
 </head>
 <body>
 
@@ -39,6 +39,7 @@
       <section id="view-home" class="home" hidden>
         <div class="cover">
           <!-- Emblem. It uses the current text colour, so it follows the colour toggle. -->
+          <div class="emblem-wrap">
           <svg class="emblem bos" viewBox="0 0 200 240" role="img" aria-label="Sword, gears and wings emblem">
             <g class="edge" fill="currentColor">
               <path id="wing" d="M36 46 A79 79 0 0 0 96 170.5 L94 210 Q70 212 40 188 L53 186 Q28 180 15 163 L29 164 Q8 150 4 131 L17 137 Q2 115 5 92 L16 105 Q12 70 36 46 Z"/>
@@ -84,6 +85,9 @@
             <use href="#oc-shapes" class="rim"/>
             <path class="oc-cut" d="M100 58 V214"/>
           </svg>
+          <!-- Picture that takes the emblem's place while the hidden music plays. -->
+          <div class="hail" aria-hidden="true"></div>
+          </div>
 
           <p class="cover-org" id="cover-org"></p>
           <h1 class="cover-title" id="cover-title"></h1>
@@ -180,7 +184,7 @@
   <noscript><p style="color:#7fd4ff;padding:2rem;font-family:monospace">This terminal needs JavaScript switched on.</p></noscript>
 
   <!-- content.js holds all the words. codex.js is the machinery that shows them. -->
-  <script src="content.js?v=50"></script>
-  <script src="js/codex.js?v=50"></script>
+  <script src="content.js?v=51"></script>
+  <script src="js/codex.js?v=51"></script>
 </body>
 </html>

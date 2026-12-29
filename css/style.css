@@ -238,6 +238,23 @@ button:focus-visible, a:focus-visible {
   color: var(--fg);
   filter: drop-shadow(0 0 10px var(--glow));
 }
+/* The picture shown in place of the emblem while the hidden music plays.
+   img/hail.webp is only a stencil; the colour comes from the colour toggle. */
+.emblem-wrap { position: relative; }
+.emblem { transition: opacity 1.4s ease; }
+.hail {
+  position: absolute; inset: 0; margin: auto;
+  width: 100%; aspect-ratio: 3 / 2;
+  background: var(--fg);
+  -webkit-mask: url(../img/hail.webp) center / contain no-repeat;
+          mask: url(../img/hail.webp) center / contain no-repeat;
+  filter: drop-shadow(0 0 6px var(--glow));
+  opacity: 0; pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+.hail-on .emblem { opacity: 0 !important; animation: none; }
+.hail-on .hail { opacity: 1; }
+
 /* dark outline round the wings, ring and gears, to match the sword */
 .emblem .edge { stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
 .emblem.outcast .edge { fill: var(--bg); stroke-width: 4.6; }
