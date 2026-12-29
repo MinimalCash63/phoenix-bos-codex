@@ -78,6 +78,7 @@ CODEX.settings = {
   footerRight:    "Scribe Archive // Read Only",    // bottom right
   // bottom bar status line. The part in [square brackets] blinks.
   footerUplink:   "Uplink: Lost Hills [NO SIGNAL] // Courier: en route",
+  footerUplinkOutcast: "Uplink: SEVERED // Hidden Valley: [STANDING BY]",   // shown only in the hidden Outcast colours
 
   // Sound files. If a file listed here exists in the "sounds" folder, the
   // site plays it. If it is missing, the built-in sound is used instead.
@@ -164,7 +165,7 @@ CODEX.files = [
       | OOC | Out of character. What you, the player, say and know. |
       | PK | Perma-kill. A sanctioned killing of a character. It needs a valid reason under the server rules and staff approval. |
       | CK | Character kill. The character is removed from the server entirely. It needs Management approval. |
-      | FearRP | Playing your character's fear for their life. When you are outnumbered or held at gunpoint, you comply. |
+      | FearRP | The server's rule on when you must comply. You are under FearRP when two or more people have their weapons aimed at you and are giving commands; in power armor it takes three. A group of four or more is immune, and once you are handcuffed a single aimed weapon is enough to keep you under it. |
       | Metagaming | Using out-of-character knowledge in character. |
       | Minging | Playing to disrupt, or refusing to take the roleplay seriously. |
       | F3 | Your character's name, as it is shown in game. |
@@ -1196,6 +1197,73 @@ CODEX.files = [
         rules and a staff member to approve it.
       - Removing a character from the server entirely (a CK) needs Management approval.
       - Taking faction equipment back from a discharged member needs a reason that staff approve.
+    `
+  },
+
+  /* ------------------------------------------- hidden: Outcast colours only
+     This file shows in the directory only while the secret Outcast colours
+     are on. To remove it, delete this whole block.                        */
+  {
+    title: "The Hidden Valley Proclamation",
+    hidden: true,
+    outcastOnly: true,       // listed only in the Outcast colours
+    plain: true,             // its words are left exactly as written
+    clearance: "OUTCAST",
+    stamp: "PROCLAIMED",
+    body: `
+      **CLASS:** Public declaration // **PLACE:** Hidden Valley, the Mojave // **STATUS:** Proclaimed
+
+      What follows is the declaration that opened the last Outcast civil war,
+      set down word for word as it was spoken at Hidden Valley.
+
+      ## The proclamation
+
+      Hear this, denizens of the Wastes and defenders of true honor:
+
+      By our witness and by the unbroken truth of ancient oaths, the Paladins of
+      BOS, the False Lyons Paladins, and the traitor known as Cassius now stand
+      indicted in the court of conscience.
+
+      They have abandoned the ancient Codex: the sacred code that once bound
+      warriors to honor, duty, and the defense of the weak. They have twisted its
+      words into excuses for self-interest and arrogance, forsaking its spirit for
+      their own pride. In doing so, they have torn asunder the very principles
+      they claimed to uphold. Their betrayal is not subtle; it is plain for all
+      who still believe in justice to see.
+
+      More damning still is the blood on their hands. The murder of Minister Bob,
+      a humble servant of peace and protector of the innocent, rests squarely upon
+      their consciences. Let it be declared that his fall was not the whim of
+      fate, but the direct consequence of their cruelty, their disregard for life,
+      and their broken vows. This blood will stain their armor and mark them as
+      oathbreakers for all ages.
+
+      To the Paladins of BOS who still hold a sliver of truth in your hearts:
+      repent, or be remembered as the betrayers of your own legacy.
+
+      To the False Lyons Paladins and Cassius: you have chosen your path, and
+      history will not forget that you betrayed your code, shattered your honor,
+      and have murder on your souls.
+
+      Let every voice across the Wastes carry this announcement; let it echo from
+      ruined vaults to shattered citadels:
+
+      **Their betrayal is known. Their guilt is proclaimed. And justice shall be relentless.**
+
+      *Signed, Protector Maxson Black, of the Brotherhood Outcasts*
+
+      ## The Three Days' War
+
+      The proclamation named three parties: the Paladins of the Brotherhood, the
+      False Lyons Paladins, and the traitor Cassius. It laid two charges against
+      them: that they had abandoned the Codex they claimed to keep, and that
+      Minister Bob had died by their hands.
+
+      The Outcasts did not wait long for an answer. Under Protector Maxson Black
+      they took the field at Hidden Valley, and three days later the war was over; the Outcasts had won it.
+
+      Minister Bob is honoured among the Outcasts to this day, which is why his
+      name now stands in these records where another name once stood.
     `
   },
 

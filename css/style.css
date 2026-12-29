@@ -626,8 +626,15 @@ a.xref {
   .file-nav { font-size: 0.8rem; }
   .file-end { grid-template-columns: 1fr; }
   #end-next { grid-column: auto; }
-  article th, article td { padding: 0.45rem 0.5rem; }
+  /* tables: smaller type and tighter cells, so they fit without sideways scrolling */
+  article table { font-size: 0.78rem; line-height: 1.45; }
+  article th, article td { padding: 0.4rem 0.3rem; overflow-wrap: break-word; letter-spacing: 0; }
+  article td:first-child { letter-spacing: 0; }
+  article .ln { white-space: normal; line-height: 1.25; }
+  article .ln + .ln { margin-top: 0.5em; }            /* keeps each rank apart when names wrap */
   footer.bar { font-size: 0.7rem; }
+  .boot { padding: 1rem; }
+  .boot pre { font-size: 11px; letter-spacing: 0; }   /* keeps each start-up line on one row */
 }
 
 /* Respect "reduce motion" even before the MOTION button is touched */

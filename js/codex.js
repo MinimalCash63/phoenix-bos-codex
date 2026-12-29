@@ -18,6 +18,9 @@
     for (var i = 0; i < files.length; i++) if (files[i].title.toLowerCase() === String(title).toLowerCase()) return i + 1;
     return 0;
   }
+  // The address of file number n. It goes by the file's title ("#tech-mugging"),
+  // so a link keeps working when files are added, removed or put in a new order.
+  function linkTo(n) { return files[n - 1] ? "#" + slug(files[n - 1].title) : "#"; }
   function hiddenAt(hash) {
     var want = decodeURIComponent(hash.slice(1));
     for (var i = 0; i < hiddenFiles.length; i++) if (slug(hiddenFiles[i].title) === want) return hiddenFiles[i];
@@ -48,6 +51,8 @@
 
   function applyState() {
     document.documentElement.dataset.color = outcast ? "outcast" : state.color;
+    // files that are listed only in the Outcast colours
+    document.querySelectorAll("#dir-list li.oc-file").forEach(function (li) { li.hidden = !outcast; });
     document.body.classList.toggle("motion", state.motion === "on");
     $("btn-color").textContent = "COLOR [" + (outcast ? "OUTCAST" : state.color.toUpperCase()) + "]";
     $("btn-sound").textContent = "SOUND [" + state.sound.toUpperCase() + "]";
@@ -324,7 +329,7 @@
   function fileLink(whole, title) {
     var name = title.trim(), want = name.toLowerCase();
     var n = numberOf(name);
-    if (n) return '<a class="xref" href="#' + n + '">[ ' + name + ' ]</a>';
+    if (n) return '<a class="xref" href="' + linkTo(n) + '">[ ' + name + ' ]</a>';
     for (var i = 0; i < hiddenFiles.length; i++) {
       if (hiddenFiles[i].title.toLowerCase() === want) {
         return '<a class="xref" href="#' + slug(name) + '">[ ' + name + ' ]</a>';
@@ -413,6 +418,7 @@
       .replace(/\*(.+?)\*/g, "<i>$1</i>"));
   }
 
+  var plain = false;   // true while showing a file whose words are left as written
   function render(text) {
     var lines = text.replace(/\r/g, "").split("\n");
     var html = [];
@@ -483,7 +489,7 @@
         html.push("<p>" + collect(isPlain).map(inline).join(" ") + "</p>");
       }
     }
-    return outcastWords(html.join("\n"));
+    return plain ? html.join("\n") : outcastWords(html.join("\n"));
   }
 
   /* ---------- Typewriter ---------- */
@@ -613,12 +619,13 @@
     $("view-file").hidden = false;
     enter($("view-file"));
 
+    plain = false;
     $("file-title").innerHTML = pad(n) + " / " + outcastWords(escapeHtml(file.title));
     showMeta(file, pad(n), "INITIATE");
     $("file-body").innerHTML = render(file.body);
 
-    $("nav-prev").href = $("end-prev").href = "#" + (n - 1);
-    $("nav-next").href = $("end-next").href = "#" + (n + 1);
+    $("nav-prev").href = $("end-prev").href = linkTo(n - 1);
+    $("nav-next").href = $("end-next").href = linkTo(n + 1);
     ["nav-prev", "end-prev"].forEach(function (id) { $(id).classList.toggle("off", !prev); });
     ["nav-next", "end-next"].forEach(function (id) { $(id).classList.toggle("off", !next); });
     $("end-prev").querySelector("span").textContent = prev ? pad(n - 1) + " / " + prev.title : "";
@@ -637,13 +644,14 @@
   // A hidden file: opened from its parent, and leads back to it.
   function showHidden(file) {
     var p = numberOf(file.parent);
-    var back = p ? "#" + p : "#";
+    var back = linkTo(p);
     $("view-home").hidden = true;
     $("view-file").hidden = false;
     enter($("view-file"));
 
-    $("file-title").innerHTML = (p ? pad(p) + ".A" : "--") + " / " + outcastWords(escapeHtml(file.title));
-    showMeta(file, p ? pad(p) + ".A" : "--", "RECRUITER");
+    plain = !!file.plain;
+    $("file-title").innerHTML = (p ? pad(p) + ".A" : "--") + " / " + (plain ? escapeHtml(file.title) : outcastWords(escapeHtml(file.title)));
+    showMeta(file, p ? pad(p) + ".A" : "--", file.clearance || "RECRUITER");
     $("file-body").innerHTML = render(file.body);
 
     $("nav-prev").href = $("end-prev").href = back;
@@ -662,13 +670,18 @@
   }
 
   function currentFile() {
-    var n = parseInt(location.hash.slice(1), 10);
-    return n >= 1 && n <= files.length ? n : 0;
+    var want = decodeURIComponent(location.hash.slice(1));
+    if (/^\d+$/.test(want)) return +want >= 1 && +want <= files.length ? +want : 0;   // old numbered links
+    for (var i = 0; i < files.length; i++) if (slug(files[i].title) === want) return i + 1;
+    return 0;
   }
 
   function route() {
     var n = currentFile();
     var h = n ? null : hiddenAt(location.hash);
+    // an old numbered link is quietly given its permanent address
+    if (n && location.hash !== linkTo(n)) { try { history.replaceState(null, "", linkTo(n)); } catch (e) {} }
+    if (h && h.outcastOnly && !outcast) h = null;   // only readable in the Outcast colours
     if (n) showFile(n); else if (h) showHidden(h); else showHome();
   }
 
@@ -688,7 +701,8 @@
     var shown = 0;
     // Group headings are hidden while searching.
     document.querySelectorAll("#dir-list li.sec").forEach(function (li) { li.hidden = q !== ""; });
-    document.querySelectorAll("#dir-list li:not(.sec)").forEach(function (li, i) {
+    document.querySelectorAll("#dir-list li.oc-file").forEach(function (li) { li.hidden = !outcast || q !== ""; });
+    document.querySelectorAll("#dir-list li:not(.sec):not(.oc-file)").forEach(function (li, i) {
       var count = q ? searchText[i].split(q).length - 1 : 0;
       li.hidden = q !== "" && count === 0;
       li.querySelector(".hit").textContent = count ? "(" + count + (count === 1 ? " match)" : " matches)") : "";
@@ -729,12 +743,33 @@
 
   /* ---------- Start-up screen ---------- */
 
+  // The start-up screen shown when the hidden Outcast colours are switched on.
+  function outcastBoot() {
+    if (state.motion !== "on" || document.hidden) return;
+    playBoot([
+      "UTAH DETACHMENT FIELD TERMINAL",
+      "BROTHERHOOD OUTCASTS // SALVAGED UNIT",
+      "",
+      "> WARNING .................... UNAUTHORISED ACCESS",
+      "> CLEARANCE CHECK ............ FAILED",
+      "> CLEARANCE CHECK ............ BYPASSED",
+      "> CHAPTER RECORDS ............ OVERRIDDEN",
+      "> ELDER'S SEAL ............... REVOKED",
+      "> UPLINK TO LOST HILLS ....... SEVERED",
+      "> HIDDEN VALLEY .............. STANDING BY",
+      "> DISPLAY .................... DAMAGED",
+      "",
+      "WE ARE THE TRUE BROTHERHOOD."
+    ], 900);
+  }
+
   function boot() {
     var seen = false;
     try { seen = sessionStorage.getItem("codex-booted"); sessionStorage.setItem("codex-booted", "1"); } catch (e) {}
     if (seen || state.motion !== "on" || document.hidden) return;
+    if (outcast) { outcastBoot(); return; }
 
-    var lines = [
+    playBoot([
       settings.headerName.toUpperCase() + " ARCHIVE TERMINAL",
       "BROTHERHOOD OF STEEL // SCRIBE NETWORK",
       "",
@@ -746,10 +781,15 @@
       "> VERIFYING CLEARANCE ........ GRANTED",
       "",
       "AD VICTORIAM."
-    ];
+    ], 650);
+  }
+
+  // Types the given lines over the whole screen, then fades away.
+  function playBoot(lines, pause) {
     var text = lines.join("\n");
     var el = $("boot"), out = $("boot-text");
     var shown = 0, timer = 0, closed = false;
+    el.classList.remove("done");
     el.hidden = false;
 
     function close() {
@@ -760,6 +800,7 @@
       enter($(currentFile() || hiddenAt(location.hash) ? "view-file" : "view-home"));
       setTimeout(function () { el.hidden = true; }, 450);
       document.removeEventListener("keydown", close, true);
+      el.removeEventListener("click", close);
     }
     el.addEventListener("click", close);
     document.addEventListener("keydown", close, true);
@@ -767,7 +808,7 @@
     timer = setInterval(function () {
       shown += 3;
       out.textContent = text.slice(0, shown) + "█";
-      if (shown >= text.length) { clearInterval(timer); setTimeout(close, 650); }
+      if (shown >= text.length) { clearInterval(timer); setTimeout(close, pause); }
     }, 16);
   }
 
@@ -784,12 +825,18 @@
       return '<span class="credit-line">' + inline(line) + "</span>";
     }).join("\n");
     $("ftr-right").textContent = settings.footerRight;
-    $("ftr-uplink").innerHTML = strike(escapeHtml(settings.footerUplink || "")).replace(/\[(.+?)\]/g, '<span class="alert">[$1]</span>');
+    var uplink = function (s) { return escapeHtml(s || "").replace(/\[(.+?)\]/g, '<span class="alert">[$1]</span>'); };
+    $("ftr-uplink").innerHTML = settings.footerUplinkOutcast
+      ? swap(uplink(settings.footerUplink), uplink(settings.footerUplinkOutcast))
+      : uplink(settings.footerUplink);
 
     $("dir-list").innerHTML = files.map(function (file, i) {
       var heading = file.section ? '<li class="sec" style="--i:' + i + '">' + escapeHtml(file.section) + "</li>" : "";
-      return heading + '<li style="--i:' + i + '"><a href="#' + (i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
+      return heading + '<li style="--i:' + i + '"><a href="' + linkTo(i + 1) + '"><span class="num">[' + pad(i + 1) + "]</span>" +
         outcastWords(escapeHtml(file.title)) + '<span class="hit"></span></a></li>';
+    }).join("") + hiddenFiles.filter(function (f) { return f.outcastOnly; }).map(function (file) {
+      return '<li class="oc-file" hidden><a href="#' + slug(file.title) + '"><span class="num">[--]</span>' +
+        escapeHtml(file.title) + "</a></li>";
     }).join("");
 
     // The secret switch. Six quick clicks on "Maxson" in the credits turn the
@@ -807,10 +854,16 @@
       applyState();
       setBuzz();
       sound(outcast ? "shatter" : "done");
+      if (outcast) outcastBoot();
     });
 
     $("btn-color").addEventListener("click", function () {
-      if (outcast) { outcast = false; save("outcast", "off"); applyState(); setBuzz(); sound("button"); return; }
+      if (outcast) {
+        outcast = false; save("outcast", "off"); applyState(); setBuzz(); sound("button");
+        var open = hiddenAt(location.hash);
+        if (open && open.outcastOnly) location.hash = "#";
+        return;
+      }
       state.color = COLORS[(COLORS.indexOf(state.color) + 1) % COLORS.length];
       save("color", state.color);
       applyState();
@@ -854,7 +907,7 @@
 
       if (h) {
         var p = numberOf(h.parent);
-        if (e.key === "ArrowLeft") location.hash = "#" + (p || "");
+        if (e.key === "ArrowLeft") location.hash = linkTo(p);
         else if (e.key === "Escape") location.hash = "#";
         else if ((e.key === " " || e.key === "Enter") && typing && e.target === document.body) {
           e.preventDefault();
@@ -864,8 +917,8 @@
       }
 
       if (n) {
-        if (e.key === "ArrowRight" && n < files.length) location.hash = "#" + (n + 1);
-        else if (e.key === "ArrowLeft" && n > 1) location.hash = "#" + (n - 1);
+        if (e.key === "ArrowRight" && n < files.length) location.hash = linkTo(n + 1);
+        else if (e.key === "ArrowLeft" && n > 1) location.hash = linkTo(n - 1);
         else if (e.key === "Escape") location.hash = "#";
         else if ((e.key === " " || e.key === "Enter") && typing && e.target === document.body) {
           e.preventDefault();
