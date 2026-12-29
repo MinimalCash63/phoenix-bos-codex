@@ -260,14 +260,19 @@
     return '<svg class="mark" viewBox="0 0 ' + (n * 12) + ' 12" aria-hidden="true">' + out + "</svg>";
   }
 
+  // These names are struck out in the hidden Outcast colours.
+  function strike(html) {
+    return html.replace(/(Arthur Maxson|Roger Maxson|Utah Chapter|Lost Hills)(?![^<]*>)/gi, '<span class="oc">$1</span>');
+  }
+
   function inline(s) {
-    return escapeHtml(s)
+    return strike(escapeHtml(s)
       .replace(/\(\((\w+) (\d)\)\)/g, rankMark)
       .replace(/\[REDACTED\]/g, '<span class="redacted" title="Redacted">[REDACTED]</span>')
       .replace(/\{\{(.+?)\}\}/g, fileLink)
       .replace(/\[\[(.+?)\]\]/g, '<mark class="todo">[$1]</mark>')
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-      .replace(/\*(.+?)\*/g, "<i>$1</i>");
+      .replace(/\*(.+?)\*/g, "<i>$1</i>"));
   }
 
   function render(text) {
@@ -631,14 +636,14 @@
   /* ---------- Setting up ---------- */
 
   function setup() {
-    $("hdr-name").textContent = settings.headerName;
+    $("hdr-name").innerHTML = strike(escapeHtml(settings.headerName));
     $("hdr-terminal").textContent = settings.headerTerminal;
     $("cover-org").textContent = settings.coverLine;
     $("cover-title").textContent = settings.title;
-    $("cover-motto").textContent = settings.motto;
+    $("cover-motto").innerHTML = strike(escapeHtml(settings.motto));
     $("cover-credits").innerHTML = inline(settings.credits);
     $("ftr-right").textContent = settings.footerRight;
-    $("ftr-uplink").innerHTML = escapeHtml(settings.footerUplink || "").replace(/\[(.+?)\]/g, '<span class="alert">[$1]</span>');
+    $("ftr-uplink").innerHTML = strike(escapeHtml(settings.footerUplink || "")).replace(/\[(.+?)\]/g, '<span class="alert">[$1]</span>');
 
     $("dir-list").innerHTML = files.map(function (file, i) {
       var heading = file.section ? '<li class="sec" style="--i:' + i + '">' + escapeHtml(file.section) + "</li>" : "";

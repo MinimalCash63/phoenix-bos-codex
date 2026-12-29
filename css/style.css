@@ -54,6 +54,43 @@
   --todo:   #ffd166;
 }
 #secret { -webkit-user-select: none; user-select: none; }
+:root:not([data-color="outcast"]) .emblem.outcast,
+:root[data-color="outcast"] .emblem.bos,
+:root:not([data-color="outcast"]) .cracks { display: none; }
+/* Outcast colours: certain names are struck out */
+:root[data-color="outcast"] .oc { background: var(--fg); color: var(--fg); text-shadow: none; }
+:root[data-color="outcast"] .oc::selection { color: var(--bg); }
+/* Outcast colours: a failing screen. Heavy flicker, and a brief tear now and then. */
+:root[data-color="outcast"] .motion .screen {
+  animation: flicker-hard 2.3s steps(1) infinite, tear 6.5s steps(1) infinite;
+}
+@keyframes flicker-hard {
+  0%, 100% { opacity: 1; }
+  7%  { opacity: 0.55; }  9%  { opacity: 1; }
+  23% { opacity: 0.8; }   24% { opacity: 0.4; }  26% { opacity: 1; }
+  48% { opacity: 0.7; }   50% { opacity: 1; }
+  71% { opacity: 0.35; }  72% { opacity: 0.9; }  74% { opacity: 0.6; }  76% { opacity: 1; }
+  90% { opacity: 0.75; }  92% { opacity: 1; }
+}
+@keyframes tear {
+  0%, 100% { transform: none; clip-path: none; }
+  58%   { transform: translateX(-22px) skewX(-8deg); clip-path: inset(18% 0 56% 0); }
+  59.2% { transform: translateX(16px);  clip-path: inset(46% 0 22% 0); }
+  60.4% { transform: translateX(-8px) skewX(4deg); clip-path: inset(0 0 70% 0); }
+  61.6% { transform: none; clip-path: none; }
+}
+.cracks {                            /* cracked glass over the whole screen */
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+}
+.cracks path { vector-effect: non-scaling-stroke; stroke-linejoin: bevel; }
+.crack-shade { stroke: rgba(0, 0, 0, 0.7); stroke-width: 3; transform: translate(1.5px, 1.5px); }
+.crack-line  { stroke: rgba(255, 225, 220, 0.38); stroke-width: 1; }
 
 * { box-sizing: border-box; }
 
@@ -564,5 +601,5 @@ a.xref {
 
 /* Respect "reduce motion" even before the MOTION button is touched */
 @media (prefers-reduced-motion: reduce) {
-  .lamp, .cursor, .screen, #ftr-uplink .alert { animation: none; }
+  .lamp, .cursor, .screen, #ftr-uplink .alert { animation: none !important; }
 }
