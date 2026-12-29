@@ -34,31 +34,22 @@
       <section id="view-home" class="home" hidden>
         <div class="cover">
           <!-- Emblem. It uses the current text colour, so it follows the colour toggle. -->
-          <svg class="emblem" viewBox="-16 0 232 232" role="img" aria-label="Sword, gears and wings emblem">
-            <g fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round">
-              <g id="wing">
-                <path d="M46 160 C 22 134 10 86 20 36"/>
-                <path d="M52 172 C 20 158 -4 118 -4 74"/>
-                <path d="M62 183 C 32 182 2 160 -10 118"/>
-                <path d="M75 192 C 50 198 20 188 -2 160"/>
-                <path d="M89 199 C 70 208 46 208 22 196"/>
-              </g>
+          <svg class="emblem" viewBox="0 0 200 232" role="img" aria-label="Sword, gears and wings emblem">
+            <g fill="currentColor">
+              <path id="wing" d="M36 46 A79 79 0 0 0 96 170.5 L94 210 Q70 212 40 188 L53 186 Q28 180 15 163 L29 164 Q8 150 4 131 L17 137 Q2 115 5 92 L16 105 Q12 70 36 46 Z"/>
               <use href="#wing" transform="translate(200 0) scale(-1 1)"/>
             </g>
-            <circle class="ring" cx="100" cy="96" r="63" fill="none" stroke="currentColor" stroke-width="3"/>
-            <g fill="none" stroke="currentColor">
-              <circle cx="123" cy="80" r="29" stroke-width="9" stroke-dasharray="9.11 9.11"/>
-              <circle cx="123" cy="80" r="21" stroke-width="10"/>
-              <circle cx="62" cy="92" r="14" stroke-width="6" stroke-dasharray="5.5 5.5"/>
-              <circle cx="62" cy="92" r="9.5" stroke-width="6"/>
-              <circle cx="78" cy="126" r="13" stroke-width="6" stroke-dasharray="5.1 5.1"/>
-              <circle cx="78" cy="126" r="8.5" stroke-width="6"/>
+            <circle cx="100" cy="91.5" r="72" fill="none" stroke="currentColor" stroke-width="3"/>
+            <g fill="currentColor" fill-rule="evenodd">
+              <path d="M153.5 68.9 L163.3 69.7 L163.3 78.3 L153.5 79.1 L150.8 87.5 L158.2 93.9 L153.2 100.8 L144.7 95.8 L137.6 100.9 L139.8 110.5 L131.7 113.1 L127.9 104.1 L119.1 104.1 L115.3 113.1 L107.2 110.5 L109.4 100.9 L102.3 95.8 L93.8 100.8 L88.8 93.9 L96.2 87.5 L93.5 79.1 L83.7 78.3 L83.7 69.7 L93.5 68.9 L96.2 60.5 L88.8 54.1 L93.8 47.2 L102.3 52.2 L109.4 47.1 L107.2 37.5 L115.3 34.9 L119.1 43.9 L127.9 43.9 L131.7 34.9 L139.8 37.5 L137.6 47.1 L144.7 52.2 L153.2 47.2 L158.2 54.1 L150.8 60.5 Z M103.5 74.0 a20.0 20.0 0 1 0 40.0 0 a20.0 20.0 0 1 0 -40.0 0 Z"/>
+              <path d="M72.6 81.5 L77.4 81.9 L77.4 86.1 L72.6 86.5 L71.3 90.6 L74.9 93.7 L72.5 97.1 L68.3 94.6 L64.9 97.1 L66.0 101.8 L62.0 103.1 L60.1 98.7 L55.9 98.7 L54.0 103.1 L50.0 101.8 L51.1 97.1 L47.7 94.6 L43.5 97.1 L41.1 93.7 L44.7 90.6 L43.4 86.5 L38.6 86.1 L38.6 81.9 L43.4 81.5 L44.7 77.4 L41.1 74.3 L43.5 70.9 L47.7 73.4 L51.1 70.9 L50.0 66.2 L54.0 64.9 L55.9 69.3 L60.1 69.3 L62.0 64.9 L66.0 66.2 L64.9 70.9 L68.3 73.4 L72.5 70.9 L74.9 74.3 L71.3 77.4 Z M49.5 84.0 a8.5 8.5 0 1 0 17.0 0 a8.5 8.5 0 1 0 -17.0 0 Z"/>
+              <path d="M92.6 118.8 L96.9 119.1 L96.9 122.9 L92.6 123.2 L91.4 126.9 L94.7 129.7 L92.5 132.7 L88.8 130.5 L85.7 132.8 L86.7 137.0 L83.1 138.1 L81.4 134.2 L77.6 134.2 L75.9 138.1 L72.3 137.0 L73.3 132.8 L70.2 130.5 L66.5 132.7 L64.3 129.7 L67.6 126.9 L66.4 123.2 L62.1 122.9 L62.1 119.1 L66.4 118.8 L67.6 115.1 L64.3 112.3 L66.5 109.3 L70.2 111.5 L73.3 109.2 L72.3 105.0 L75.9 103.9 L77.6 107.8 L81.4 107.8 L83.1 103.9 L86.7 105.0 L85.7 109.2 L88.8 111.5 L92.5 109.3 L94.7 112.3 L91.4 115.1 Z M72.0 121.0 a7.5 7.5 0 1 0 15.0 0 a7.5 7.5 0 1 0 -15.0 0 Z"/>
             </g>
             <g class="sword" fill="currentColor">
-              <path d="M100 6 L105.5 22 L105.5 184 L94.500 184 L94.5 22 Z"/>
-              <path d="M82 184 h36 v3 a4 4 0 0 1 0 6 v1 h-36 v-1 a4 4 0 0 1 0 -6 Z"/>
-              <rect x="96.500" y="194" width="7" height="22"/>
-              <circle cx="100" cy="221" r="6"/>
+              <path d="M100 5 L105 17 L105 180 L95 180 L95 17 Z"/>
+              <path d="M84 180 h32 a4.500 4.500 0 0 1 0 9 h-32 a4.500 4.500 0 0 1 0 -9 Z"/>
+              <rect x="96.500" y="189" width="7" height="27"/>
+              <circle cx="100" cy="221" r="5.500"/>
             </g>
           </svg>
 

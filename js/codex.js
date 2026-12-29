@@ -8,7 +8,21 @@
   "use strict";
 
   var settings = CODEX.settings;
-  var files = CODEX.files;
+  // Files marked "hidden: true" in content.js are left out of the directory.
+  // They are reached only through a {{link}} in the file named as their parent.
+  var files = CODEX.files.filter(function (f) { return !f.hidden; });
+  var hiddenFiles = CODEX.files.filter(function (f) { return f.hidden; });
+
+  function slug(title) { return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function numberOf(title) {
+    for (var i = 0; i < files.length; i++) if (files[i].title.toLowerCase() === String(title).toLowerCase()) return i + 1;
+    return 0;
+  }
+  function hiddenAt(hash) {
+    var want = decodeURIComponent(hash.slice(1));
+    for (var i = 0; i < hiddenFiles.length; i++) if (slug(hiddenFiles[i].title) === want) return hiddenFiles[i];
+    return null;
+  }
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- Saved preferences ---------- */
@@ -218,13 +232,15 @@
 
   // {{File Title}} becomes a link to the file with that title.
   function fileLink(whole, title) {
-    var want = title.trim().toLowerCase();
-    for (var i = 0; i < CODEX.files.length; i++) {
-      if (CODEX.files[i].title.toLowerCase() === want) {
-        return '<a class="xref" href="#' + (i + 1) + '">[ ' + title.trim() + ' ]</a>';
+    var name = title.trim(), want = name.toLowerCase();
+    var n = numberOf(name);
+    if (n) return '<a class="xref" href="#' + n + '">[ ' + name + ' ]</a>';
+    for (var i = 0; i < hiddenFiles.length; i++) {
+      if (hiddenFiles[i].title.toLowerCase() === want) {
+        return '<a class="xref" href="#' + slug(name) + '">[ ' + name + ' ]</a>';
       }
     }
-    return title;
+    return name;
   }
 
   function inline(s) {
@@ -425,6 +441,32 @@
     typeOut($("file-body"));
   }
 
+  // A hidden file: opened from its parent, and leads back to it.
+  function showHidden(file) {
+    var p = numberOf(file.parent);
+    var back = p ? "#" + p : "#";
+    $("view-home").hidden = true;
+    $("view-file").hidden = false;
+    enter($("view-file"));
+
+    $("file-title").textContent = (p ? pad(p) + ".A" : "--") + " / " + file.title;
+    $("file-body").innerHTML = render(file.body);
+
+    $("nav-prev").href = $("end-prev").href = back;
+    ["nav-prev", "end-prev"].forEach(function (id) { $(id).classList.remove("off"); });
+    ["nav-next", "end-next"].forEach(function (id) { $(id).classList.add("off"); });
+    $("end-prev").querySelector("span").textContent = p ? pad(p) + " / " + files[p - 1].title : "Directory";
+    $("end-next").querySelector("span").textContent = "";
+
+    $("ftr-status").textContent = "> ACCESS GRANTED // RESTRICTED FILE";
+    $("ftr-progress").hidden = true;
+    $("ftr-keys").textContent = "← back · esc directory";
+    document.title = file.title + " • " + settings.tabTitle;
+    window.scrollTo(0, 0);
+    sound("page");
+    typeOut($("file-body"));
+  }
+
   function currentFile() {
     var n = parseInt(location.hash.slice(1), 10);
     return n >= 1 && n <= files.length ? n : 0;
@@ -432,7 +474,8 @@
 
   function route() {
     var n = currentFile();
-    if (n) showFile(n); else showHome();
+    var h = n ? null : hiddenAt(location.hash);
+    if (n) showFile(n); else if (h) showHidden(h); else showHome();
   }
 
   /* ---------- Directory search ---------- */
@@ -516,7 +559,7 @@
       closed = true;
       clearInterval(timer);
       el.classList.add("done");
-      enter($(currentFile() ? "view-file" : "view-home"));
+      enter($(currentFile() || hiddenAt(location.hash) ? "view-file" : "view-home"));
       setTimeout(function () { el.hidden = true; }, 450);
       document.removeEventListener("keydown", close, true);
     }
@@ -586,6 +629,18 @@
     document.addEventListener("keydown", function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var n = currentFile();
+      var h = n ? null : hiddenAt(location.hash);
+
+      if (h) {
+        var p = numberOf(h.parent);
+        if (e.key === "ArrowLeft") location.hash = "#" + (p || "");
+        else if (e.key === "Escape") location.hash = "#";
+        else if ((e.key === " " || e.key === "Enter") && typing && e.target === document.body) {
+          e.preventDefault();
+          finishTyping();
+        }
+        return;
+      }
 
       if (n) {
         if (e.key === "ArrowRight" && n < files.length) location.hash = "#" + (n + 1);

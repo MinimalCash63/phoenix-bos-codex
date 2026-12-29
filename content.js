@@ -37,6 +37,12 @@
        {{Our Oath}}   <- a link to another file. Write that file's title
                          exactly as it appears, inside double curly brackets.
 
+       A file can be kept out of the directory by adding these two lines
+       under its title. It is then reached only through a link:
+
+           hidden: true,
+           parent: "Recruitment",
+
        [[Anything in double square brackets]] shows up highlighted on
        the site. These mark the bits that still need filling in.
        Search this file for [[ to find them all.
@@ -360,43 +366,34 @@ CODEX.files = [
       is a responsibility, not a favour, and the recruiter answers for the people
       they bring in.
 
-      ## Who may recruit
+      ## In brief
 
-      Knights, Scribes and Paladins, and every rank above them, may recruit. So may
-      Drill Sergeant Gutsy.
+      - **Who may recruit:** Knights, Scribes and Paladins, every rank above them,
+        and Drill Sergeant Gutsy.
+      - **Who may be recruited:** humans free of mutation, who come willingly, are
+        sound of mind, and are not sworn to another faction.
+      - **How it goes:** the recruiter interviews and vouches for the candidate,
+        the candidate reads the Codex and swears the Oath, and is entered into the
+        rolls as an Initiate under a superior.
+      - **The recruiter's burden:** for a recruit's first two weeks, the one who
+        vouched for them answers for their conduct.
 
-      ## Who may be recruited
+      ## For recruiters
 
-      - The candidate must be human and free of mutation.
-      - The candidate must come willingly and must not be bound by oath to another faction.
-      - The candidate must be judged sound of mind and able to follow orders.
-
-      ## The process
-
-      1. The recruiter interviews the candidate and vouches for them.
-      2. The candidate is given the Codex to read.
-      3. The candidate swears the Oath and is entered into the rolls as an Initiate.
-      4. The Initiate is assigned to a superior, who becomes responsible for their training.
-
-      Recruiters follow the full procedure, step by step, in the training manual:
+      The full procedure, step by step, is in the training manual:
 
       {{Recruit Training Manual}}
-
-      ## The recruiter's burden
-
-      For a recruit's first two weeks, the one who vouched for them is responsible
-      for their conduct. If the recruit disgraces the Brotherhood in that time,
-      the recruiter will be asked to explain why, and may share in the punishment.
     `
   },
 
   /* ---------------------------------------------------------- 10 */
   {
     title: "Recruit Training Manual",
+    hidden: true,            // not shown in the directory
+    parent: "Recruitment",   // the file it is opened from, and goes back to
     body: `
       This is the procedure a recruiter follows when bringing a new member into
-      the Utah Chapter. Work through it in order. It follows on from the file
-      {{Recruitment}}.
+      the Utah Chapter. Work through it in order.
 
       ## Before you begin
 
