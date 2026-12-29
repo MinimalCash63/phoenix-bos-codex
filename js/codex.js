@@ -959,7 +959,7 @@
       applyState();
       sound("button");
     });
-    // Hidden: switch the sound on and off six times inside ten seconds and
+    // Hidden: click the SOUND button ten times inside ten seconds and
     // the music in sounds/hail-maxson.mp3 plays the next time the sound is on,
     // with img/hail.webp shown in place of the emblem.
     // Switching the sound off stops it. Delete this block and the file to remove it.
@@ -968,7 +968,7 @@
       var now = Date.now();
       flips.push(now);
       flips = flips.filter(function (t) { return now - t <= 10000; });
-      if (flips.length >= 6) { musicArmed = true; flips = []; }
+      if (flips.length >= 10) { musicArmed = true; flips = []; }
       if (state.sound !== "on") { if (music) music.pause(); return; }
       if (!musicArmed) return;
       musicArmed = false;

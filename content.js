@@ -1697,7 +1697,7 @@ CODEX.files = [
         unit and ordered purged. The purge was never logged as complete. They no longer
         appear in the directory, though SEARCH may still answer to their old name.
         High scores logged by Initiates during duty hours have been noted.
-      - *Fault report 6-10:* output stage. Does not reproduce under ordinary use, only
+      - *Fault report 10-10:* output stage. Does not reproduce under ordinary use, only
         when the stage is worked hard. Stray signal logged, source not in the inventory.
         No action taken.
       - *Disciplinary note:* unauthorised images found stored on this unit for private,
