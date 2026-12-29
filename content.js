@@ -34,6 +34,9 @@
        | Column one | Column two |      <- a table; first row is the header.
        | cell       | cell       |         Use " / " in a cell for a new line.
 
+       {{Our Oath}}   <- a link to another file. Write that file's title
+                         exactly as it appears, inside double curly brackets.
+
        [[Anything in double square brackets]] shows up highlighted on
        the site. These mark the bits that still need filling in.
        Search this file for [[ to find them all.
@@ -375,14 +378,181 @@ CODEX.files = [
       3. The candidate swears the Oath and is entered into the rolls as an Initiate.
       4. The Initiate is assigned to a superior, who becomes responsible for their training.
 
+      Recruiters follow the full procedure, step by step, in the training manual:
+
+      {{Recruit Training Manual}}
+
       ## The recruiter's burden
 
-      If a recruit disgraces the Brotherhood during their time as an Initiate, the
-      one who vouched for them will be asked to explain why.
+      For a recruit's first two weeks, the one who vouched for them is responsible
+      for their conduct. If the recruit disgraces the Brotherhood in that time,
+      the recruiter will be asked to explain why, and may share in the punishment.
     `
   },
 
   /* ---------------------------------------------------------- 10 */
+  {
+    title: "Recruit Training Manual",
+    body: `
+      This is the procedure a recruiter follows when bringing a new member into
+      the Utah Chapter. Work through it in order. It follows on from the file
+      {{Recruitment}}.
+
+      ## Before you begin
+
+      - **The recruiter's burden.** For your recruit's first two weeks in the
+        faction, you are responsible for their conduct. Any failure, stupidity or
+        Codex violation on their part may bring punishment on you as well, shared
+        or separate.
+      - **Supervision.** NCOs are the Brotherhood's main instructors. A Squire may
+        only train a recruit with an NCO or above supervising at all times. Do
+        not start training unless an NCO or above is present to issue armor and
+        the whitelist.
+      - **Removal.** If at any point you judge a recruit unfit for service, you
+        may remove them from the base. If they refuse to leave, deadly force is
+        authorised.
+
+      ## Step 1: Introduction
+
+      1. Ask the recruit for their name (F3), and give yours if you wish. Every
+         recruit needs a proper first and last name. If the name is ridiculous,
+         copies a name from the lore or is mingey, have them change it or escort
+         them out of the bunker.
+      2. Check the recruit's stash, inventory and backpacks over a Discord
+         stream. Anything that violates the Codex, or that points to espionage or
+         ties to a hostile faction, is an instant denial. Report anyone you deny
+         to a Paladin or an Officer.
+      3. Ask what they know about the Utah Chapter, and whether they are up to
+         date with our current lore.
+      4. Tell them your name, rank and role, then explain the chapter's orders.
+      5. Tell them that all technology they hold now, or bring into the faction
+         later, belongs to the Utah Chapter. If they ever leave, they hand it all
+         in or are branded a defector. If they will not agree to this, escort
+         them out.
+
+      ## The orders, in brief
+
+      | Order | What they do |
+      | Paladins | Codex enforcement, punishment and courts martial, clandestine operations, hunting those marked for a PK, guard details. Paladins may detain any member of the Brotherhood in the course of their duties. |
+      | Knights | The backbone of the infantry, and the wearers of our most common power armor, the T-45. They hold most extractors and run the Brotherhood's patrols. |
+      | Scribes | Crafting, record-keeping, chem prescriptions and logistics. |
+      | Initiates | New members. They are mentored by those above them and shaped into well-rounded soldiers and Scribes. |
+
+      The full chart is in {{Divisions and Ranks}}.
+
+      ## Step 2: The mission and the motto
+
+      - Explain the mission: we gather the technology of the old world and keep
+        it from those who would misuse it. We are enforcers, not saviours. See
+        {{Introduction}}.
+      - "Ad Victoriam" means "to victory".
+      - "Semper Invictus" means "always undefeated". It is the chapter's second
+        call, given in victory or as a sign of the chapter's will to succeed
+        against all odds.
+
+      ## Step 3: The Codex crash course
+
+      The Codex is the Brotherhood's law and its core ideals. Cover the points
+      below, then tell the recruit to read the whole of it in their own time.
+
+      - **Chems.** Every pre-war chem is permitted. Every post-war chem is
+        forbidden, Jet and its variants included. Psycho, Buffout and Daytripper
+        need a prescription from a Senior Scribe or above. See {{Chems}} and
+        {{Scribal Prescriptions}}.
+      - **Duty.** No disobedience and no dereliction of duty.
+      - **Loyalty.** No association with hostile groups or people.
+      - **Voice.** (OOC) All members must be in voice chat while on duty.
+      - **Alcohol.** None on duty. Officers and above, and all Paladins, do not
+        drink at all.
+      - **Gambling.** Only with a written one-day pass from an Officer or the
+        High Command of your caste, with a limit of 10,000 caps lost and your
+        finances reported before and after. See {{Gambling/Alcohol}}.
+      - **Branding.** Every weapon is branded and catalogued before it is used.
+        See {{Core Tenets (IC)}}.
+
+      ## Step 4: The Chains That Bind
+
+      - Orders travel down the chain one link at a time, and concerns travel up
+        it the same way. Caste leadership gives orders to those directly beneath it.
+      - The Elder is the one exception. When no other member of High Command is
+        present, the Elder may give orders directly to any member of the chapter.
+      - See {{The Chains That Bind}}.
+
+      ## Step 5: Rules in the field
+
+      - **Rules of engagement.** Fire only if you are fired upon, or on the order
+        of an NCO or above. Kill-on-sight creatures are the exception.
+      - **Abominations.** Feral ghouls and mutated wildlife are killed on sight,
+        dogs excepted. Super mutants are immediately hostile. Non-feral ghouls,
+        synths and psykers are distrusted. Follow the server rules on escalation.
+        See {{Abominations}}.
+      - **Relations.** Only Officers may discuss relations with other factions,
+        and only High Command may make deals. Damaging relations is a Capital
+        offence. See {{Foreign Policy}}.
+      - **Technology.** Brotherhood technology is never traded, sold or lent to
+        an outsider. Technology may be bought from outsiders; check the
+        #tech-trading-hub channel for prices before you buy. See
+        {{The Sanctity of Technology}} and {{Tech Mugging}}.
+      - **Patrols.** A patrol needs two or three members, and is led by a senior
+        enlisted member with an NCO's supervision or approval. The more of you
+        there are, the less likely the group is to be put under FearRP.
+
+      ## Step 6: Armor and capture
+
+      - (OOC) If you are captured, equipped items, weapons and armor cannot be
+        forced off you or out of your stash. The exception is another faction's
+        own armor: if you hold it, that faction may stash-check you and take it back.
+      - If someone demands your Brotherhood armor or branded weapons, the answer is no.
+      - Losing your armor or your designated weapons is a Capital offence.
+      - Enemies will capture you to learn what you know and to steal faction gear.
+        Do not give them your name (F3). Do not touch your inventory while cuffed
+        or captured. Do not speak to your captors.
+      - (OOC) Captors cannot make you break faction ideology, even under FearRP.
+        That includes betraying the faction or handing over information or gear.
+
+      ## Step 7: Base tour
+
+      - Walk the recruit around the base and show them the key locations.
+      - If they are new to the server, explain how to level properly.
+      - Explain the stash, how faction lockers work, and how the faction's own
+        machines work: the Tech Recycler and the Fusion Core Reactor.
+      - Show them every exit and the common stash-camping spots, and teach them
+        how to enter the stash room safely so that they are not kidnapped.
+
+      ## Step 8: Born-ins
+
+      Encourage your recruit to write and submit a born-in application through
+      the Phoenix Discord. It makes for a smooth recruitment and gives the
+      chapter an extra layer of security.
+
+      A born-in member:
+
+      - has separate promotion requirements,
+      - is able to become an NCO,
+      - starts as a Senior Initiate on enlistment,
+      - has access to the Quartermaster system for power armor and faction armaments.
+
+      VIP born-ins do not need an application, as long as their born-in status
+      is recorded in the #recruitment-log format.
+
+      ## Step 9: The PK Oath
+
+      The Oath is mandatory for every recruit and every member, with no exceptions.
+
+      1. The recruit posts the Oath. See {{Our Oath}} for the wording.
+      2. Take a screenshot that shows the recruit's name, the Oath and their description.
+      3. Post the screenshot in the induction log so that it is filed.
+      4. Only then issue armor and the whitelist. Never before.
+
+      ## Step 10: After recruitment
+
+      Go to the #identity-terminal channel in Discord. This is where the chapter
+      tracks each member's performance and logs permanently issued equipment
+      and other logistics.
+    `
+  },
+
+  /* ---------------------------------------------------------- 11 */
   {
     title: "Chems",
     body: `
@@ -440,7 +610,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 11 */
+  /* ---------------------------------------------------------- 12 */
   {
     title: "Scribal Prescriptions",
     body: `
@@ -465,7 +635,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 12 */
+  /* ---------------------------------------------------------- 13 */
   {
     title: "Gambling/Alcohol",
     body: `
@@ -495,7 +665,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 13 */
+  /* ---------------------------------------------------------- 14 */
   {
     title: "The Sanctity of Technology",
     body: `
@@ -519,7 +689,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 14 */
+  /* ---------------------------------------------------------- 15 */
   {
     title: "Technological Authority",
     body: `
@@ -550,7 +720,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 15 */
+  /* ---------------------------------------------------------- 16 */
   {
     title: "Tech Mugging",
     body: `
@@ -594,7 +764,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 16 */
+  /* ---------------------------------------------------------- 17 */
   {
     title: "Abominations",
     body: `
@@ -625,7 +795,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 17 */
+  /* ---------------------------------------------------------- 18 */
   {
     title: "Foreign Policy",
     body: `
@@ -658,7 +828,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 18 */
+  /* ---------------------------------------------------------- 19 */
   {
     title: "Judgement and Penance",
     body: `
@@ -744,7 +914,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 19 */
+  /* ---------------------------------------------------------- 20 */
   {
     title: "History of the Brotherhood",
     body: `
@@ -804,7 +974,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 20 */
+  /* ---------------------------------------------------------- 21 */
   {
     title: "The Future of Utah",
     body: `

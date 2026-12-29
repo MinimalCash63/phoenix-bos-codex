@@ -339,6 +339,17 @@ mark.todo {
   text-shadow: 0 0 5px color-mix(in srgb, var(--todo) 40%, transparent);
 }
 
+/* A link from one file to another */
+a.xref {
+  color: var(--bright);
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  padding: 0.1em 0.5em;
+  white-space: nowrap;
+}
+
 /* Parts of a file that the typewriter has not reached yet */
 .pending { visibility: hidden; }
 

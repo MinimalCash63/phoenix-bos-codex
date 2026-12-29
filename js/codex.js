@@ -216,8 +216,20 @@
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  // {{File Title}} becomes a link to the file with that title.
+  function fileLink(whole, title) {
+    var want = title.trim().toLowerCase();
+    for (var i = 0; i < CODEX.files.length; i++) {
+      if (CODEX.files[i].title.toLowerCase() === want) {
+        return '<a class="xref" href="#' + (i + 1) + '">[ ' + title.trim() + ' ]</a>';
+      }
+    }
+    return title;
+  }
+
   function inline(s) {
     return escapeHtml(s)
+      .replace(/\{\{(.+?)\}\}/g, fileLink)
       .replace(/\[\[(.+?)\]\]/g, '<mark class="todo">[$1]</mark>')
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
       .replace(/\*(.+?)\*/g, "<i>$1</i>");
