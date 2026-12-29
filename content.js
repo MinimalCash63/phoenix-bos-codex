@@ -156,7 +156,8 @@ CODEX.files = [
       That makes us enforcers. Where dangerous technology is found, we take custody
       of it. Where it is being misused, we put a stop to it. Outsiders who keep to
       their own business have nothing to fear from us, and nothing to expect from
-      us either. Any good we do them comes from the mission, not in place of it.
+      us either. If they are better off for our being here, that is a consequence
+      of the mission and no part of it.
 
       ## The Codex
 
@@ -267,9 +268,9 @@ CODEX.files = [
       with spears. An agent of Caesar's Legion had led them to pre-war armories
       and taught them to use what was inside.
 
-      The chapter remembers New Canaan as the whole of its argument. One store of
-      old-world weapons, opened by the wrong hands, ended a city. That is what we
-      are here to prevent.
+      The chapter has not forgotten New Canaan. One store of old-world weapons,
+      opened by the wrong hands, was enough to end a city. Keeping that from
+      happening again is why we are here.
     `
   },
 
@@ -277,9 +278,8 @@ CODEX.files = [
   {
     title: "Recruitment",
     body: `
-      The Brotherhood may take in outsiders who prove themselves worthy. Recruitment
-      is a responsibility, not a favour, and the recruiter answers for the people
-      they bring in.
+      The Brotherhood may take in outsiders who prove themselves worthy. It is not
+      done lightly, and the recruiter answers for the people they bring in.
 
       ## In brief
 
@@ -344,7 +344,7 @@ CODEX.files = [
          born-in. See Step 8.
       5. Ask what they know about the Utah Chapter, and whether they are up to
          date with our current lore.
-      6. Tell them your name, rank and role, then explain the chapter's orders.
+      6. Tell them your rank and role, then explain the chapter's orders.
       7. Tell them that all technology they hold now, or bring into the faction
          later, belongs to the Utah Chapter. If they ever leave, they hand it all
          in or are branded a defector. If they will not agree to this, escort
@@ -488,9 +488,9 @@ CODEX.files = [
 
       ## What the Oath means
 
-      An oath-breaker is not simply a rule-breaker. Whoever turns their back on the
-      Oath has turned their back on everyone who swore it beside them, and will be
-      judged accordingly. See the file on Judgement and Penance.
+      Breaking the Oath is the gravest thing a member can do. Whoever turns their
+      back on it has turned their back on everyone who swore it beside them, and
+      will be judged accordingly. See the file on Judgement and Penance.
 
       (OOC) Breaking the Oath is grounds for a PK.
     `
@@ -671,8 +671,8 @@ CODEX.files = [
   {
     title: "The Sanctity of Technology",
     body: `
-      The Brotherhood exists because of technology: to find it, to understand it and
-      to keep it safe. Every member is a custodian of whatever they carry.
+      The Brotherhood exists to find the technology of the old world, to understand
+      it and to keep it safe. Every member is a custodian of whatever they carry.
 
       ## What we protect
 
@@ -805,8 +805,7 @@ CODEX.files = [
     title: "Foreign Policy",
     body: `
       The Brotherhood is not a government and does not seek to rule the wasteland.
-      Its dealings with outsiders are guided by one question: does this serve the
-      mission?
+      It deals with outsiders only so far as the mission is served by it.
 
       ## Standing with other factions
 
