@@ -1785,6 +1785,36 @@ CODEX.files = [
 
       Minister Bob is honoured among the Outcasts to this day, which is why his
       name now stands in these records where another name once stood.
+
+      ## Word from Lost Hills
+
+      When the Outcasts broke with the corrupted Paladins, one transmission came
+      through from the west. Most of it was lost to static. What was caught is
+      logged here as it was received.
+
+      > This... is... zzzttt... of the Lost Hills... zzzttt... zzzttt...
+      > We... zzzttt... with you.
+      > Do what... zzzttt... be done.
+
+      The Outcasts took it for what it plainly was: Lost Hills stood with them.
+
+      ## The Original Sons
+
+      These are the founders, the first to stand together under the Outcast
+      banner. Their names are etched here so that no purge, no overwrite and no
+      Elder's seal can strike them from the record.
+
+      - Chapter Master Maxson Black
+      - Inquisitor Jameson Longsworth
+      - Specialist Cleric Corvian Mechanicus
+      - Senior Specialist Jain Sulyvahn
+      - Squire James Bill
+      - Aspirant Nath II
+      - Senior Initiate Tex Crotchson
+      - Senior Initiate Krognakle Smarkov
+      - Senior Initiate Jubs Grime
+
+      *Semper Invicta.*
     `
   },
 
