@@ -136,6 +136,28 @@
     osc.stop(t + length + 0.02);
   }
 
+  // The soft rush of the drive that runs underneath while a file types out.
+  var bed = null;
+  function typingBed(on) {
+    if (on) {
+      if (bed || state.sound !== "on" || !startAudio()) return;
+      var src = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain();
+      src.buffer = noise;
+      src.loop = true;
+      filter.type = "bandpass";
+      filter.frequency.value = 1200;
+      filter.Q.value = 0.7;
+      gain.gain.value = 0.035;
+      src.connect(filter).connect(gain).connect(audio.destination);
+      src.start();
+      bed = { src: src, gain: gain };
+    } else if (bed) {
+      bed.gain.gain.setTargetAtTime(0, audio.currentTime, 0.02);
+      bed.src.stop(audio.currentTime + 0.15);
+      bed = null;
+    }
+  }
+
   // kind is one of: "type", "page", "back", "button", "hover", "done"
   function sound(kind) {
     if (state.sound !== "on" || !startAudio()) return;
@@ -152,29 +174,26 @@
         return;
       }
 
-      if (kind === "type") {                 // one soft key: a click, then the key bottoming out
-        var p = [1500, 1700, 1900, 2150][Math.floor(Math.random() * 4)];
-        clack(5200, 0.006, 0.10, 0, 0.8);
-        clack(p, 0.03, 0.22 + Math.random() * 0.06, 0.004, 5);
-        thump(140, 0.03, 0.06, 0.004);
+      if (kind === "type") {                 // a dry, low-pitched key click
+        clack(1000 + Math.random() * 700, 0.016, 0.34 + Math.random() * 0.1, 0, 1.2);
+        if (Math.random() < 0.3) clack(4300, 0.008, 0.1);                     // now and then a brighter edge
+        if (Math.random() < 0.2) clack(1300, 0.014, 0.22, 0.012, 1.2);        // or a slightly longer strike
       } else if (kind === "hover") {         // faint tick
         clack(4200, 0.012, 0.07);
       } else if (kind === "button") {        // firm key press and release
         clack(1900, 0.05, 0.3);
         thump(150, 0.05, 0.14);
         clack(3200, 0.03, 0.12, 0.085);
-      } else if (kind === "page") {          // heavy enter key, a rising blip, then the drive seeking
-        clack(900, 0.11, 0.75, 0, 2);
-        clack(2400, 0.04, 0.3);
-        thump(95, 0.14, 0.5);
-        blip(520, 0.05, 0.06, 0.07);
-        blip(780, 0.07, 0.06, 0.13);
-        for (var i = 0; i < 6; i++) clack(700 + Math.random() * 500, 0.02, 0.12, 0.24 + i * 0.05, 3);
-      } else if (kind === "back") {          // returning to the directory: clunk and a falling blip
-        clack(900, 0.1, 0.6, 0, 2);
-        thump(95, 0.12, 0.4);
-        blip(780, 0.05, 0.06, 0.07);
-        blip(520, 0.07, 0.06, 0.13);
+      } else if (kind === "page") {          // enter key, a short burst from the drive, two more clicks
+        clack(1200, 0.014, 0.6, 0, 1.2);
+        thump(120, 0.03, 0.12);
+        clack(1000, 0.05, 0.2, 0.045, 0.8);
+        clack(1500, 0.012, 0.3, 0.12, 1.2);
+        clack(1100, 0.012, 0.28, 0.19, 1.2);
+      } else if (kind === "back") {          // the same, shorter
+        clack(1200, 0.014, 0.55, 0, 1.2);
+        thump(120, 0.03, 0.12);
+        clack(1500, 0.012, 0.28, 0.09, 1.2);
       } else if (kind === "done") {          // two-tone confirmation beep
         blip(880, 0.08, 0.05, 0);
         blip(1320, 0.08, 0.05, 0.09);
@@ -273,6 +292,7 @@
   var typing = null; // the running animation, if any
 
   function finishTyping() {
+    typingBed(false);
     if (!typing) return;
     cancelAnimationFrame(typing.frame);
     typing.nodes.forEach(function (n) { n.node.nodeValue = n.text; });
@@ -301,7 +321,7 @@
     // Long files type faster so nothing takes more than a few seconds.
     var perSecond = Math.max(160, total / 3.5);
     var job = { root: root, nodes: nodes, frame: 0 };
-    var index = 0, shown = 0, done = 0, last = performance.now(), nextKey = last + 480;
+    var index = 0, shown = 0, done = 0, last = performance.now(), nextKey = last + 260;
     typing = job;
 
     function reveal(node) {
@@ -325,7 +345,7 @@
         if (shown >= item.text.length) { index++; shown = 0; }
       }
 
-      if (now >= nextKey) { sound("type"); nextKey = now + 55 + Math.random() * 45; }
+      if (now >= nextKey) { sound("type"); nextKey = now + 62 + Math.random() * 30; typingBed(true); }
 
       if (index < nodes.length) job.frame = requestAnimationFrame(step);
       else finishTyping();
@@ -514,6 +534,7 @@
     $("btn-sound").addEventListener("click", function () {
       toggle("sound", "off", "on");
       setHum(state.sound === "on");
+      if (state.sound !== "on") typingBed(false);
       sound("button");
     });
     $("btn-motion").addEventListener("click", function () {
