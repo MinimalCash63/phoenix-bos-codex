@@ -664,3 +664,11 @@ a.xref {
 @media (prefers-reduced-motion: reduce) {
   .lamp, .cursor, .screen, #ftr-uplink .alert { animation: none !important; }
 }
+
+/* Outcast colours only: the quote and sign-off under the cover */
+.cover-signoff { display: none; }
+:root[data-color="outcast"] .cover-signoff {
+  display: block; margin: 1.4rem auto 0; max-width: 30em;
+  font-size: 0.85em; color: var(--dim);
+}
+.cover-signoff .by { display: block; margin-top: 0.6rem; }

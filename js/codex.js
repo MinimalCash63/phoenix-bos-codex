@@ -822,7 +822,7 @@
       "> CHAPTER RECORDS ............ OVERRIDDEN",
       "> ELDER'S SEAL ............... REVOKED",
       "> UPLINK TO LOST HILLS ....... SEVERED",
-      "> CONNECTION SEVERED BY PROTECTOR COMMISSAR [REDACTED]",
+      "> CONNECTION SEVERED BY: PROTECTOR COMMISSAR [REDACTED]",
       "> HIDDEN VALLEY .............. STANDING BY",
       "> DISPLAY .................... DAMAGED",
       "",
@@ -903,6 +903,15 @@
     $("cover-credits").innerHTML = settings.credits.split("\n").map(function (line) {
       return '<span class="credit-line">' + inline(line) + "</span>";
     }).join("\n");
+    // Outcast colours only: a quote and a sign-off under the cover.
+    if (settings.outcastQuote) {
+      var signoff = document.createElement("p");
+      signoff.className = "cover-signoff";
+      signoff.innerHTML = "<i>&ldquo;" + escapeHtml(settings.outcastQuote) + "&rdquo;</i>" +
+        (settings.outcastSignoff ? '<span class="by">' + escapeHtml(settings.outcastSignoff)
+          .replace(/\[REDACTED\]/g, '<span class="redacted" title="Redacted">[REDACTED]</span>') + "</span>" : "");
+      $("cover-credits").parentNode.insertBefore(signoff, $("cover-credits").nextSibling);
+    }
     $("ftr-right").textContent = settings.footerRight;
     var uplink = function (s) {
       return escapeHtml(s || "").replace(/\[(.+?)\]/g, function (whole, word) {
