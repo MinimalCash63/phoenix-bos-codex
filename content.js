@@ -154,6 +154,8 @@ CODEX.files = [
 
       ## Maintenance log
 
+      - *Scribe's note:* this unit still answers the chapter's salute. Give SEARCH the
+        first half and it will return the second.
       - *Scribe's note:* recreational holotape programs were found installed on this
         unit and ordered purged. The purge was never logged as complete. They no longer
         appear in the directory, though SEARCH may still answer to their old name.

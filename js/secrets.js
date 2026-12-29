@@ -1,5 +1,6 @@
 /* ------------------------------------------------------------
-   Two small unhinted secrets. Nothing on the site points to them.
+   Two small secrets. The first has an easy hint in the maintenance log of
+   Operating This Terminal; nothing on the site points to the second.
 
    1. Type AD VICTORIAM into the search box: the terminal answers.
    2. Click the lamp at the top left: it signals "A V" in Morse.
