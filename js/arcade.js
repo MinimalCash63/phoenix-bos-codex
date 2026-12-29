@@ -14,7 +14,7 @@
   // Where the shared leaderboard is kept: the address of a Firebase Realtime
   // Database, such as "https://my-project-default-rtdb.firebaseio.com".
   // Left empty, scores are only kept on the visitor's own device.
-  var DB = "";
+  var DB = "https://phoenix-bos-arcade-default-rtdb.firebaseio.com";
 
   var W = 320, H = 240;                 // size of the game screen, in game pixels
   var SCALE = 3;                        // how sharply it is drawn
