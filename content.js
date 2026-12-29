@@ -340,7 +340,7 @@ CODEX.files = [
       - Their armor and weapons are recovered where it can be done. The technology
         outlives the one who carried it.
       - The names of the fallen are entered in the chapter's record by the Scribes
-        and read aloud. [[When? e.g. at each gathering of the chapter.]]
+        and read aloud at each gathering of the chapter.
 
       ## Bearing
 
