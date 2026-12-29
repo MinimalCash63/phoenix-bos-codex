@@ -64,9 +64,6 @@
 .oc-alt { display: none; }
 :root[data-color="outcast"] .oc-orig { display: none; }
 :root[data-color="outcast"] .oc-alt { display: inline; }
-/* Outcast colours: certain names are struck out */
-:root[data-color="outcast"] .oc { background: var(--fg); color: var(--fg); text-shadow: none; }
-:root[data-color="outcast"] .oc::selection { color: var(--bg); }
 /* Outcast colours: a failing screen. The picture dims and jumps; codex.js
    adds the tearing. */
 :root[data-color="outcast"] .motion .screen { animation: flicker-hard 3.1s linear infinite; }

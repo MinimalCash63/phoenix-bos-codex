@@ -260,10 +260,9 @@
     return '<svg class="mark" viewBox="0 0 ' + (n * 12) + ' 12" aria-hidden="true">' + out + "</svg>";
   }
 
-  // These names are struck out in the hidden Outcast colours.
-  function strike(html) {
-    return html.replace(/(Arthur Maxson|Roger Maxson|Utah Chapter|Lost Hills)(?![^<]*>)/gi, '<span class="oc">$1</span>');
-  }
+  // (Names used to be struck out in the Outcast colours. They are now swapped
+  // for other words instead, below, so this leaves the text as it is.)
+  function strike(html) { return html; }
 
   // In the hidden Outcast colours some words are swapped. Both versions are
   // put in the page and the styles show one or the other.
@@ -301,7 +300,7 @@
   var outcastMap = {}, outcastRe = new RegExp(
     "\\b(" + OUTCAST_WORDS.map(function (w) {
       outcastMap[w[0]] = w[1];
-      return (/^chapter/i.test(w[0]) ? "(?<!Utah )" : "") + w[0];   // "Utah Chapter" is struck out instead
+      return w[0];
     }).join("|") +
     ")\\b(?! Lyons)(?![^<]*>)", "g");
 
@@ -686,7 +685,7 @@
   /* ---------- Setting up ---------- */
 
   function setup() {
-    $("hdr-name").innerHTML = strike(escapeHtml(settings.headerName));
+    $("hdr-name").innerHTML = outcastWords(escapeHtml(settings.headerName));
     $("hdr-terminal").textContent = settings.headerTerminal;
     $("cover-org").innerHTML = outcastWords(escapeHtml(settings.coverLine));
     $("cover-title").textContent = settings.title;
