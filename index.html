@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brotherhood of Steel • Codex</title>
+  <meta name="description" content="The Codex of the Brotherhood of Steel.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="screen">
+
+    <!-- Top bar -->
+    <header class="bar">
+      <div class="bar-left">
+        <span class="lamp">◉</span>
+        <b id="hdr-name"></b>
+        <span class="sep">//</span>
+        <b id="hdr-terminal"></b>
+      </div>
+      <div class="bar-right">
+        <button id="btn-color" type="button">COLOR [GREEN]</button>
+        <button id="btn-sound" type="button">SOUND [OFF]</button>
+        <button id="btn-motion" type="button">MOTION [ON]</button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Front page: emblem on the left, list of files on the right -->
+      <section id="view-home" class="home" hidden>
+        <div class="cover">
+          <!-- Emblem. It uses the current text colour, so it follows the colour toggle. -->
+          <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="Sword, gear and wings emblem">
+            <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">
+              <g id="wing">
+                <path d="M58 76 C 40 72 20 62 5 42"/>
+                <path d="M56 92 C 40 90 24 82 11 66"/>
+                <path d="M58 108 C 44 108 30 102 20 90"/>
+                <path d="M64 124 C 52 125 40 120 32 112"/>
+                <path d="M74 138 C 64 141 54 138 47 132"/>
+              </g>
+              <use href="#wing" transform="translate(200 0) scale(-1 1)"/>
+            </g>
+            <g fill="none" stroke="currentColor">
+              <circle cx="100" cy="88" r="33" stroke-width="9" stroke-dasharray="8.64 8.64"/>
+              <circle cx="100" cy="88" r="25" stroke-width="9"/>
+            </g>
+            <g class="sword" fill="currentColor">
+              <path d="M100 10 L106 26 L106 138 L94 138 L94 26 Z"/>
+              <rect x="80" y="138" width="40" height="8"/>
+              <rect x="96.5" y="146" width="7" height="24"/>
+              <circle cx="100" cy="176" r="6.5"/>
+            </g>
+          </svg>
+
+          <p class="cover-org" id="cover-org"></p>
+          <h1 class="cover-title" id="cover-title"></h1>
+          <p class="cover-motto" id="cover-motto"></p>
+          <p class="cover-credits" id="cover-credits"></p>
+        </div>
+
+        <nav class="directory" aria-label="Directory">
+          <h2>&gt; DIRECTORY <span class="cursor">█</span></h2>
+          <ol id="dir-list"></ol>
+        </nav>
+      </section>
+
+      <!-- A single file -->
+      <section id="view-file" class="file" hidden>
+        <nav class="file-nav" aria-label="File navigation">
+          <a href="#" id="nav-dir">[ DIRECTORY ]</a>
+          <a href="#" id="nav-prev">‹ PREV</a>
+          <a href="#" id="nav-next">NEXT ›</a>
+        </nav>
+        <h2 id="file-title"></h2>
+        <article id="file-body"></article>
+      </section>
+
+    </main>
+
+    <!-- Bottom bar -->
+    <footer class="bar">
+      <div id="ftr-status"></div>
+      <div id="ftr-right"></div>
+    </footer>
+
+  </div>
+
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <noscript><p style="color:#7dff9b;padding:2rem;font-family:monospace">This terminal needs JavaScript switched on.</p></noscript>
+
+  <!-- content.js holds all the words. codex.js is the machinery that shows them. -->
+  <script src="content.js"></script>
+  <script src="js/codex.js"></script>
+</body>
+</html>
