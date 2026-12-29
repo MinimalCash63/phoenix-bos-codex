@@ -100,6 +100,39 @@ CODEX.files = [
 
   /* ---------------------------------------------------------- 01 */
   {
+    title: "How to Read This Terminal",
+    body: `
+      ## Finding your way
+
+      - Pick a file from the directory, or use PREV and NEXT to read straight through.
+      - The left and right arrow keys also turn the page. Escape returns to the directory.
+      - In the directory, the up and down arrows move through the list and Enter opens a file.
+      - Type a word into SEARCH to find every file that mentions it.
+
+      ## Copying text
+
+      - Everything here is ordinary text. Select it and copy it as you would anywhere else.
+      - COPY FILE, at the top right of each file, copies the whole file at once.
+      - To send someone a file, copy the page address. Each file has its own.
+
+      ## The buttons at the top
+
+      - COLOR steps the screen through blue, green and orange.
+      - SOUND turns the terminal sounds on and off.
+      - MOTION turns the typing and screen effects on and off. Clicking the text
+        while it is typing shows the rest at once.
+
+      ## IC and OOC
+
+      - Files marked (IC) describe how the Brotherhood behaves in character.
+      - Files marked (OOC) are rules for players, out of character. Server rules
+        always come first: where anything in this Codex conflicts with them, the
+        server rules win.
+    `
+  },
+
+  /* ---------------------------------------------------------- 02 */
+  {
     title: "Introduction",
     body: `
       This is the Codex of the Utah Chapter of the Brotherhood of Steel. It sets out
@@ -133,235 +166,67 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 02 */
-  {
-    title: "How to Read This Terminal",
-    body: `
-      ## Finding your way
-
-      - Pick a file from the directory, or use PREV and NEXT to read straight through.
-      - The left and right arrow keys also turn the page. Escape returns to the directory.
-      - In the directory, the up and down arrows move through the list and Enter opens a file.
-      - Type a word into SEARCH to find every file that mentions it.
-
-      ## Copying text
-
-      - Everything here is ordinary text. Select it and copy it as you would anywhere else.
-      - COPY FILE, at the top right of each file, copies the whole file at once.
-      - To send someone a file, copy the page address. Each file has its own.
-
-      ## The buttons at the top
-
-      - COLOR steps the screen through blue, green and orange.
-      - SOUND turns the terminal sounds on and off.
-      - MOTION turns the typing and screen effects on and off. Clicking the text
-        while it is typing shows the rest at once.
-
-      ## IC and OOC
-
-      - Files marked (IC) describe how the Brotherhood behaves in character.
-      - Files marked (OOC) are rules for players, out of character. Server rules
-        always come first: where anything in this Codex conflicts with them, the
-        server rules win.
-    `
-  },
-
   /* ---------------------------------------------------------- 03 */
   {
-    title: "Our Oath",
+    title: "History of the Brotherhood",
     body: `
-      Every Initiate swears the Oath of Fraternity before a ranking member when they
-      are accepted into the Brotherhood. It is spoken aloud, standing, and it is
-      binding for life.
+      ## Mariposa
 
-      > By steel and by sacrifice, I, (your name), bind myself to the Brotherhood of Steel, and the Codex.
-      > I will not allow the knowledge entrusted to me to be squandered,
-      > nor allow the mistakes of the past become the failures of the future.
-      > Ad Victoriam.
+      The Brotherhood began with a mutiny. In October 2077, soldiers of the United
+      States Army guarding the Mariposa Military Base in California learned what the
+      scientists there were doing: testing the Forced Evolutionary Virus on military
+      prisoners. Captain Roger Maxson took command of the base. The scientists were
+      questioned and executed, and on 20 October Maxson went on the radio and
+      declared his unit in full desertion from the Army.
 
-      ## What the Oath means
+      Three days later the bombs fell, and there was no government left to desert from.
 
-      An oath-breaker is not simply a rule-breaker. Whoever turns their back on the
-      Oath has turned their back on everyone who swore it beside them, and will be
-      judged accordingly. See the file on Judgement and Penance.
+      ## The Exodus
 
-      (OOC) Breaking the Oath is grounds for a PK.
+      Maxson led the soldiers and their families out of Mariposa and across the
+      ruined country to the bunker at Lost Hills. Many did not survive the march,
+      Maxson's own wife among them. Those who did became the first of the
+      Brotherhood of Steel.
+
+      ## The founding
+
+      Maxson gave his people a purpose that would outlast him. They would gather
+      the technology of the old world and guard it, so that the mistakes that ended
+      that world could not be made again. From him came the orders of Scribes,
+      Knights and Paladins, the rule of the Elders, and the first words of the
+      Codex. He died in 2135, and his line led the Brotherhood after him.
+
+      ## The chapters
+
+      In the generations since, expeditions have carried the Brotherhood far from
+      Lost Hills. Some returned. Others put down roots and became chapters in their
+      own right, each shaped by the land it found itself in.
+
+      Not all of them kept to the founder's path. In the east, Elder Lyons turned
+      his chapter to defending the people of the Capital Wasteland, and those who
+      would not follow him left as the Outcasts to carry on recovering technology.
+      In the west, the Mojave chapter was all but broken in open war with the New
+      California Republic.
+
+      ## Arthur Maxson
+
+      Arthur Maxson, born in 2267, is the last of the founder's line. He was made
+      Elder of the eastern chapter in 2283, at sixteen, the youngest the
+      Brotherhood has had. He brought the Outcasts back into the fold, turned his
+      chapter back to the recovery of technology, and restored contact with the
+      Elders of the west.
+
+      That is why this chapter honours him. He showed that a chapter which had
+      drifted could be brought back to the mission.
+
+      ## Utah
+
+      The Utah Chapter never needed bringing back. It has stood here for
+      generations and still holds to the mission as Roger Maxson gave it.
     `
   },
 
   /* ---------------------------------------------------------- 04 */
-  {
-    title: "Core Tenets (IC)",
-    body: `
-      These are the beliefs every member is expected to hold and act on in character.
-
-      1. **Technology is to be preserved.** The old world destroyed itself with
-         tools it did not respect. We recover those tools and keep them from those
-         who would misuse them.
-      2. **The Brotherhood comes first.** Before personal gain, before friendships
-         outside the walls, before your own comfort.
-      3. **Obey the Chains That Bind.** Discipline is what separates us from raiders
-         in stolen armor.
-      4. **Never abandon a Brother or Sister.** We bring our people home, and we
-         bring their equipment home with them.
-      5. **Knowledge is to be recorded.** What is learned and not written down is
-         lost the moment its keeper dies.
-      6. **Carry yourself with honour.** You represent the Brotherhood to everyone
-         who sees you. Act like it.
-      7. **Every weapon is branded and catalogued.** Any weapon held by the
-         Brotherhood, whether issued or recovered, is marked with the chapter's
-         brand and entered in the Scribes' catalogue with its type, its condition
-         and the name of whoever carries it. An unbranded weapon is handed to a
-         Scribe for cataloguing before it is used. Carrying uncatalogued arms is
-         an offence.
-    `
-  },
-
-  /* ---------------------------------------------------------- 05 */
-  {
-    title: "Core Tenets (OOC)",
-    body: `
-      These are out-of-character expectations for everyone playing in the faction.
-      The server rules always apply and always come first. This file does not
-      repeat them. It only covers what is particular to the Brotherhood.
-
-      ## Playing the Brotherhood
-
-      - Play the Brotherhood as the Brotherhood. Its doctrine, its distrust of
-        outsiders and its chain of command are not optional flavour.
-      - As a core faction, we are hostile to the other core factions: the NCR,
-        Caesar's Legion and the Enclave Remnants.
-      - Stay in character while on duty, and keep in-character conflict in character.
-
-      ## Faction property
-
-      - Faction armor and branded equipment are never sold, gifted or put on the Black Market.
-      - Leaving the faction with its equipment is a defection, and needs Management
-        approval beforehand.
-    `
-  },
-
-  /* ---------------------------------------------------------- 06 */
-  {
-    title: "Divisions and Ranks",
-    body: `
-      The Brotherhood is divided into orders, each with its own duty. Rank within an
-      order runs from its entry rank, through the non-commissioned officers and the
-      officers, to the High Council, also called High Command. Every member starts in the enlisted ranks
-      before joining an order. Above them all sits the Elder.
-
-      | **Elder** / Sentinel / Advisor (former Elders) |
-      | Tier | Scribes | Knights | Paladins |
-      | High Council | Head Scribe | Head Knight | Head Paladin |
-      | Officers | Scribe Proctor / Scribe Scholar | Knight Commander / Knight Captain / Knight Lieutenant / Lancer Officer | Paladin Commander / Star Paladin / Paladin Lord |
-      | Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
-      | NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
-      | Entry Rank | Acolyte | Squire | Junior Paladin |
-      | **Enlisted** / Aspirant / Senior Initiate / Initiate |
-
-      ## The orders
-
-      - **Scribes** keep, study and copy the Brotherhood's knowledge. They run
-        research, maintain the archives and treat the wounded.
-      - **Knights** build, repair and maintain the Brotherhood's equipment, and form
-        the bulk of its fighting strength.
-      - **Paladins** are the Brotherhood's elite soldiers, trusted with its best
-        armor and its hardest tasks. They also keep the Brotherhood's discipline:
-        punishment, courts martial and the enforcement of the Codex are theirs.
-
-      The orders stand side by side. A Paladin does not command a Scribe, nor a
-      Scribe a Knight, simply by belonging to a different order. Authority comes
-      from rank and from the chain, as set out in The Chains That Bind.
-
-      ## Promotion
-
-      Promotion is earned through merit, through reports of your service, and
-      through the skill and dedication your superiors see in you.
-    `
-  },
-
-  /* ---------------------------------------------------------- 07 */
-  {
-    title: "The Chains That Bind",
-    body: `
-      The Chains That Bind, known elsewhere in the Brotherhood as the Chain That
-      Binds, is among its oldest laws. It governs how orders are given and how
-      they are followed.
-
-      ## The law
-
-      - Orders travel down the chain one link at a time. A superior gives orders to
-        those directly beneath them.
-      - Concerns travel up the chain the same way. Take them to your direct superior,
-        not over their head.
-      - A lawful order is obeyed, promptly and without public argument.
-      - Whoever gives an order is responsible for what comes of it.
-      - The law binds upward as well as down. A superior who skips the chain and
-        gives orders past their direct subordinates has broken it, and can be
-        demoted or stripped of their title for it, whatever their rank.
-
-      ## When the chain is broken
-
-      If your superior is dead, missing or unfit, command passes to the next most
-      senior member present. In the field, the ranking member present speaks for
-      the Brotherhood.
-
-      ## Unlawful orders
-
-      No one may order a Brother or Sister to break the Codex. If you are given such
-      an order, refuse it respectfully and report it up the chain at the first
-      opportunity.
-
-      ## The one exception
-
-      The Elder alone may step outside the chain. When no other member of High
-      Command is present, the Elder may give orders directly to any member of the
-      chapter.
-    `
-  },
-
-  /* ---------------------------------------------------------- 08 */
-  {
-    title: "Customs and Address",
-    body: `
-      A chapter is held together by its habits as much as its laws. These are ours.
-
-      ## Greeting and salute
-
-      - The salute is the right fist brought to the chest.
-      - "Ad Victoriam" is given as a greeting, a farewell and an answer to an order.
-        It means "to victory".
-      - "Semper Invictus" means "always undefeated". It is the chapter's second
-        call, given in victory or as a sign of the chapter's will to succeed
-        against all odds.
-      - A junior salutes first. A senior returns it.
-
-      ## Forms of address
-
-      - Members are addressed by rank, or by rank and name: "Knight", "Scribe Proctor", "Paladin Commander".
-      - The Elder is addressed as "Elder", and never by name alone.
-      - Members of equal rank may call each other "Brother" or "Sister".
-      - Outsiders are "outsider", "wastelander" or "civilian". They are never "Brother" or "Sister".
-
-      ## The fallen
-
-      - Every member wears holotags. When a Brother or Sister falls, their tags are
-        brought home, whatever else has to be left.
-      - Their armor and weapons are recovered where it can be done. The technology
-        outlives the one who carried it.
-      - The names of the fallen are entered in the chapter's record by the Scribes
-        and read aloud at each gathering of the chapter.
-
-      ## Bearing
-
-      - Armor and weapons are kept clean and in working order. A neglected weapon
-        insults the Scribes who catalogued it.
-      - Disputes between members are settled inside the walls, never in front of outsiders.
-      - What is said in the bunker stays in the bunker.
-    `
-  },
-
-  /* ---------------------------------------------------------- 09 */
   {
     title: "Recruitment",
     body: `
@@ -393,7 +258,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 10 */
+  /* ---------------------------------------------------------- hidden */
   {
     title: "Recruit Training Manual",
     hidden: true,            // not shown in the directory
@@ -561,7 +426,365 @@ CODEX.files = [
     `
   },
 
+  /* ---------------------------------------------------------- 05 */
+  {
+    title: "Our Oath",
+    body: `
+      Every Initiate swears the Oath of Fraternity before a ranking member when they
+      are accepted into the Brotherhood. It is spoken aloud, standing, and it is
+      binding for life.
+
+      > By steel and by sacrifice, I, (your name), bind myself to the Brotherhood of Steel, and the Codex.
+      > I will not allow the knowledge entrusted to me to be squandered,
+      > nor allow the mistakes of the past become the failures of the future.
+      > Ad Victoriam.
+
+      ## What the Oath means
+
+      An oath-breaker is not simply a rule-breaker. Whoever turns their back on the
+      Oath has turned their back on everyone who swore it beside them, and will be
+      judged accordingly. See the file on Judgement and Penance.
+
+      (OOC) Breaking the Oath is grounds for a PK.
+    `
+  },
+
+  /* ---------------------------------------------------------- 06 */
+  {
+    title: "Core Tenets (IC)",
+    body: `
+      These are the beliefs every member is expected to hold and act on in character.
+
+      1. **Technology is to be preserved.** The old world destroyed itself with
+         tools it did not respect. We recover those tools and keep them from those
+         who would misuse them.
+      2. **The Brotherhood comes first.** Before personal gain, before friendships
+         outside the walls, before your own comfort.
+      3. **Obey the Chains That Bind.** Discipline is what separates us from raiders
+         in stolen armor.
+      4. **Never abandon a Brother or Sister.** We bring our people home, and we
+         bring their equipment home with them.
+      5. **Knowledge is to be recorded.** What is learned and not written down is
+         lost the moment its keeper dies.
+      6. **Carry yourself with honour.** You represent the Brotherhood to everyone
+         who sees you. Act like it.
+      7. **Every weapon is branded and catalogued.** Any weapon held by the
+         Brotherhood, whether issued or recovered, is marked with the chapter's
+         brand and entered in the Scribes' catalogue with its type, its condition
+         and the name of whoever carries it. An unbranded weapon is handed to a
+         Scribe for cataloguing before it is used. Carrying uncatalogued arms is
+         an offence.
+    `
+  },
+
+  /* ---------------------------------------------------------- 07 */
+  {
+    title: "Core Tenets (OOC)",
+    body: `
+      These are out-of-character expectations for everyone playing in the faction.
+      The server rules always apply and always come first. This file does not
+      repeat them. It only covers what is particular to the Brotherhood.
+
+      ## Playing the Brotherhood
+
+      - Play the Brotherhood as the Brotherhood. Its doctrine, its distrust of
+        outsiders and its chain of command are not optional flavour.
+      - As a core faction, we are hostile to the other core factions: the NCR,
+        Caesar's Legion and the Enclave Remnants.
+      - Stay in character while on duty, and keep in-character conflict in character.
+
+      ## Faction property
+
+      - Faction armor and branded equipment are never sold, gifted or put on the Black Market.
+      - Leaving the faction with its equipment is a defection, and needs Management
+        approval beforehand.
+    `
+  },
+
+  /* ---------------------------------------------------------- 08 */
+  {
+    title: "Divisions and Ranks",
+    body: `
+      The Brotherhood is divided into orders, each with its own duty. Rank within an
+      order runs from its entry rank, through the non-commissioned officers and the
+      officers, to the High Council, also called High Command. Every member starts in the enlisted ranks
+      before joining an order. Above them all sits the Elder.
+
+      | **Elder** / Sentinel / Advisor (former Elders) |
+      | Tier | Scribes | Knights | Paladins |
+      | High Council | Head Scribe | Head Knight | Head Paladin |
+      | Officers | Scribe Proctor / Scribe Scholar | Knight Commander / Knight Captain / Knight Lieutenant / Lancer Officer | Paladin Commander / Star Paladin / Paladin Lord |
+      | Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
+      | NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
+      | Entry Rank | Acolyte | Squire | Junior Paladin |
+      | **Enlisted** / Aspirant / Senior Initiate / Initiate |
+
+      ## The orders
+
+      - **Scribes** keep, study and copy the Brotherhood's knowledge. They run
+        research, maintain the archives and treat the wounded.
+      - **Knights** build, repair and maintain the Brotherhood's equipment, and form
+        the bulk of its fighting strength.
+      - **Paladins** are the Brotherhood's elite soldiers, trusted with its best
+        armor and its hardest tasks. They also keep the Brotherhood's discipline:
+        punishment, courts martial and the enforcement of the Codex are theirs.
+
+      The orders stand side by side. A Paladin does not command a Scribe, nor a
+      Scribe a Knight, simply by belonging to a different order. Authority comes
+      from rank and from the chain, as set out in The Chains That Bind.
+
+      ## Promotion
+
+      Promotion is earned through merit, through reports of your service, and
+      through the skill and dedication your superiors see in you.
+    `
+  },
+
+  /* ---------------------------------------------------------- 09 */
+  {
+    title: "The Chains That Bind",
+    body: `
+      The Chains That Bind, known elsewhere in the Brotherhood as the Chain That
+      Binds, is among its oldest laws. It governs how orders are given and how
+      they are followed.
+
+      ## The law
+
+      - Orders travel down the chain one link at a time. A superior gives orders to
+        those directly beneath them.
+      - Concerns travel up the chain the same way. Take them to your direct superior,
+        not over their head.
+      - A lawful order is obeyed, promptly and without public argument.
+      - Whoever gives an order is responsible for what comes of it.
+      - The law binds upward as well as down. A superior who skips the chain and
+        gives orders past their direct subordinates has broken it, and can be
+        demoted or stripped of their title for it, whatever their rank.
+
+      ## When the chain is broken
+
+      If your superior is dead, missing or unfit, command passes to the next most
+      senior member present. In the field, the ranking member present speaks for
+      the Brotherhood.
+
+      ## Unlawful orders
+
+      No one may order a Brother or Sister to break the Codex. If you are given such
+      an order, refuse it respectfully and report it up the chain at the first
+      opportunity.
+
+      ## The one exception
+
+      The Elder alone may step outside the chain. When no other member of High
+      Command is present, the Elder may give orders directly to any member of the
+      chapter.
+    `
+  },
+
+  /* ---------------------------------------------------------- 10 */
+  {
+    title: "Customs and Address",
+    body: `
+      A chapter is held together by its habits as much as its laws. These are ours.
+
+      ## Greeting and salute
+
+      - The salute is the right fist brought to the chest.
+      - "Ad Victoriam" is given as a greeting, a farewell and an answer to an order.
+        It means "to victory".
+      - "Semper Invictus" means "always undefeated". It is the chapter's second
+        call, given in victory or as a sign of the chapter's will to succeed
+        against all odds.
+      - A junior salutes first. A senior returns it.
+
+      ## Forms of address
+
+      - Members are addressed by rank, or by rank and name: "Knight", "Scribe Proctor", "Paladin Commander".
+      - The Elder is addressed as "Elder", and never by name alone.
+      - Members of equal rank may call each other "Brother" or "Sister".
+      - Outsiders are "outsider", "wastelander" or "civilian". They are never "Brother" or "Sister".
+
+      ## The fallen
+
+      - Every member wears holotags. When a Brother or Sister falls, their tags are
+        brought home, whatever else has to be left.
+      - Their armor and weapons are recovered where it can be done. The technology
+        outlives the one who carried it.
+      - The names of the fallen are entered in the chapter's record by the Scribes
+        and read aloud at each gathering of the chapter.
+
+      ## Bearing
+
+      - Armor and weapons are kept clean and in working order. A neglected weapon
+        insults the Scribes who catalogued it.
+      - Disputes between members are settled inside the walls, never in front of outsiders.
+      - What is said in the bunker stays in the bunker.
+    `
+  },
+
   /* ---------------------------------------------------------- 11 */
+  {
+    title: "The Sanctity of Technology",
+    body: `
+      The Brotherhood exists because of technology: to find it, to understand it and
+      to keep it safe. Every member is a custodian of whatever they carry.
+
+      ## What we protect
+
+      - Energy weapons and their components.
+      - Power armor and its frames, plates and fusion cores.
+      - Pre-war military, medical and scientific equipment.
+      - Data: holotapes, terminals, schematics and research notes.
+      - Toasters.
+
+      ## A member's duties
+
+      - Maintain your issued equipment. Report damage; do not hide it.
+      - Never sell, trade, gift or lend Brotherhood technology to an outsider.
+      - Never leave technology behind in the field if it can be carried or destroyed.
+      - Hand in anything recovered. It belongs to the Brotherhood, not to its finder.
+    `
+  },
+
+  /* ---------------------------------------------------------- 12 */
+  {
+    title: "Technological Authority",
+    body: `
+      The Brotherhood claims the right to decide who may hold dangerous technology.
+      Within the chapter, that right is held through rank.
+
+      ## Who decides
+
+      The Elder decides what counts as restricted technology.
+
+      ## The armory and the archive
+
+      The armory and the archive are held by the Scribal Quartermasters and the
+      Head Scribe. Knights, Paladins and Scribes, and the ranks above them, may
+      issue from them.
+
+      ## Who may carry what
+
+      | Equipment | Who may use it |
+      | Energy weapons | Every member, from the lowest enlisted rank up. The more lethal a weapon, the higher the rank required. |
+      | T-45 power armor | Knights, NCOs and above, once deemed worthy of it |
+      | T-51b power armor | Paladins and Officers only |
+
+      ## Disposal
+
+      Only the Elder may order technology destroyed. Brotherhood technology is
+      never traded, sold or lent out, by anyone, for any reason.
+    `
+  },
+
+  /* ---------------------------------------------------------- 13 */
+  {
+    title: "Tech Mugging",
+    body: `
+      Tech mugging is the confiscation of dangerous technology from outsiders. It
+      has to be done with discipline, or it is only banditry.
+
+      ## How it is done
+
+      - Always approach wastelanders in a neutral or friendly manner. An outsider
+        is not an enemy for simply being armed.
+      - Confirm what they are carrying before acting. Confiscation is warranted
+        only once dangerous technology has been confirmed, not on suspicion.
+      - For less critical technology, offer to buy it at a fair price. If the
+        owner refuses to sell, that is the end of the matter.
+      - Confiscation must be ordered or approved by an NCO or above: a Knight, Paladin or Scribe, or any rank over them.
+      - Identify yourself and state your demand before any force is used.
+      - Take the technology in question and nothing else. Caps, food and personal
+        effects are not ours to take.
+      - A person who surrenders their technology peacefully is not to be harmed
+        and is released at once.
+      - Everything of note that is confiscated is logged if of value.
+
+      ## What may be confiscated
+
+      Anything listed in the tech recycler.
+
+      ## What may not
+
+      Anything else.
+
+      ## Server rules for tech mugging (OOC)
+
+      - You must be wearing Brotherhood faction armor.
+      - You may take only what is listed in the tech recycler, from the person's
+        inventory and bags.
+      - Weapons and armor can only be taken if they are unequipped. You cannot make
+        someone unequip them, unless the item is branded to the Brotherhood.
+      - The server's normal mugging rules apply on top of these.
+      - Release the person when you are done. They may not be killed afterwards.
+        The one exception is that ghouls and mutants may be killed after being tech mugged.
+    `
+  },
+
+  /* ---------------------------------------------------------- 14 */
+  {
+    title: "Abominations",
+    body: `
+      The Brotherhood holds that some things born of the old world's sins cannot be
+      trusted, bargained with or allowed near its technology.
+
+      | Kind | Stance |
+      | Super mutants | Immediately hostile. |
+      | Feral ghouls | Killed on sight. |
+      | Non-feral ghouls | Distrusted and unwelcome, and told so. Executed when tech mugged. |
+      | Synthetic humans | Distrusted. Destroyed when taken captive. |
+      | Psykers | A twisted evolution of humanity through the Forced Evolutionary Virus. Executed swiftly when taken captive. |
+      | Mutated wildlife | Killed on sight, dogs excepted. |
+
+      ## Conduct
+
+      - No abomination may be recruited into the Brotherhood.
+      - No abomination may be given or allowed to keep Brotherhood technology.
+      - Refrain from pleasantries, even with an abomination that seems friendly.
+
+      ## Server rules (OOC)
+
+      - Being hostile in character does not allow killing on sight. Roleplay and
+        escalate first, as the Rules of Engagement require.
+      - Only what the server marks as kill-on-sight, such as feral ghouls and
+        monsters, may be attacked without that.
+      - A psyker may only be perma-killed with evidence that they used their power.
+    `
+  },
+
+  /* ---------------------------------------------------------- 15 */
+  {
+    title: "Foreign Policy",
+    body: `
+      The Brotherhood is not a government and does not seek to rule the wasteland.
+      Its dealings with outsiders are guided by one question: does this serve the
+      mission?
+
+      ## Standing with other factions
+
+      | Faction | Standing | Notes |
+      | New California Republic | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
+      | Caesar's Legion | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
+      | Enclave Remnants | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
+      | Unity Remnants | Hostile | Super mutants and those who make them. See the file on Abominations. |
+      | Fiends | Hostile | Raiders ruled by post-war chems. |
+
+      (OOC) The server requires the four core factions to be hostile to one another.
+      Standing with every other faction is decided by High Command and recorded
+      here as it changes.
+
+      ## Dealing with outsiders
+
+      - Be civil. Hostility without cause makes enemies the Brotherhood does not need.
+      - Only Officers may discuss relations with other factions.
+      - Only High Command may make deals on the Brotherhood's behalf.
+      - Outsiders are not brought onto Brotherhood ground unless they are already
+        an ally or are accompanied by an Officer.
+      - Nothing about the Brotherhood's numbers, stores or defences is shared with outsiders.
+      - Threats and warnings are given face to face, never over the open radio.
+    `
+  },
+
+  /* ---------------------------------------------------------- 16 */
   {
     title: "Chems",
     body: `
@@ -619,7 +842,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 12 */
+  /* ---------------------------------------------------------- 17 */
   {
     title: "Scribal Prescriptions",
     body: `
@@ -644,7 +867,7 @@ CODEX.files = [
     `
   },
 
-  /* ---------------------------------------------------------- 13 */
+  /* ---------------------------------------------------------- 18 */
   {
     title: "Gambling/Alcohol",
     body: `
@@ -671,169 +894,6 @@ CODEX.files = [
         are judged to be addicted to or obsessed with the pastime, you will be
         investigated and banned from gambling.
       - Brotherhood equipment and technology are never to be used as a stake.
-    `
-  },
-
-  /* ---------------------------------------------------------- 14 */
-  {
-    title: "The Sanctity of Technology",
-    body: `
-      The Brotherhood exists because of technology: to find it, to understand it and
-      to keep it safe. Every member is a custodian of whatever they carry.
-
-      ## What we protect
-
-      - Energy weapons and their components.
-      - Power armor and its frames, plates and fusion cores.
-      - Pre-war military, medical and scientific equipment.
-      - Data: holotapes, terminals, schematics and research notes.
-      - Toasters.
-
-      ## A member's duties
-
-      - Maintain your issued equipment. Report damage; do not hide it.
-      - Never sell, trade, gift or lend Brotherhood technology to an outsider.
-      - Never leave technology behind in the field if it can be carried or destroyed.
-      - Hand in anything recovered. It belongs to the Brotherhood, not to its finder.
-    `
-  },
-
-  /* ---------------------------------------------------------- 15 */
-  {
-    title: "Technological Authority",
-    body: `
-      The Brotherhood claims the right to decide who may hold dangerous technology.
-      Within the chapter, that right is held through rank.
-
-      ## Who decides
-
-      The Elder decides what counts as restricted technology.
-
-      ## The armory and the archive
-
-      The armory and the archive are held by the Scribal Quartermasters and the
-      Head Scribe. Knights, Paladins and Scribes, and the ranks above them, may
-      issue from them.
-
-      ## Who may carry what
-
-      | Equipment | Who may use it |
-      | Energy weapons | Every member, from the lowest enlisted rank up. The more lethal a weapon, the higher the rank required. |
-      | T-45 power armor | Knights, NCOs and above, once deemed worthy of it |
-      | T-51b power armor | Paladins and Officers only |
-
-      ## Disposal
-
-      Only the Elder may order technology destroyed. Brotherhood technology is
-      never traded, sold or lent out, by anyone, for any reason.
-    `
-  },
-
-  /* ---------------------------------------------------------- 16 */
-  {
-    title: "Tech Mugging",
-    body: `
-      Tech mugging is the confiscation of dangerous technology from outsiders. It
-      has to be done with discipline, or it is only banditry.
-
-      ## How it is done
-
-      - Always approach wastelanders in a neutral or friendly manner. An outsider
-        is not an enemy for simply being armed.
-      - Confirm what they are carrying before acting. Confiscation is warranted
-        only once dangerous technology has been confirmed, not on suspicion.
-      - For less critical technology, offer to buy it at a fair price. If the
-        owner refuses to sell, that is the end of the matter.
-      - Confiscation must be ordered or approved by an NCO or above: a Knight, Paladin or Scribe, or any rank over them.
-      - Identify yourself and state your demand before any force is used.
-      - Take the technology in question and nothing else. Caps, food and personal
-        effects are not ours to take.
-      - A person who surrenders their technology peacefully is not to be harmed
-        and is released at once.
-      - Everything of note that is confiscated is logged if of value.
-
-      ## What may be confiscated
-
-      Anything listed in the tech recycler.
-
-      ## What may not
-
-      Anything else.
-
-      ## Server rules for tech mugging (OOC)
-
-      - You must be wearing Brotherhood faction armor.
-      - You may take only what is listed in the tech recycler, from the person's
-        inventory and bags.
-      - Weapons and armor can only be taken if they are unequipped. You cannot make
-        someone unequip them, unless the item is branded to the Brotherhood.
-      - The server's normal mugging rules apply on top of these.
-      - Release the person when you are done. They may not be killed afterwards.
-        The one exception is that ghouls and mutants may be killed after being tech mugged.
-    `
-  },
-
-  /* ---------------------------------------------------------- 17 */
-  {
-    title: "Abominations",
-    body: `
-      The Brotherhood holds that some things born of the old world's sins cannot be
-      trusted, bargained with or allowed near its technology.
-
-      | Kind | Stance |
-      | Super mutants | Immediately hostile. |
-      | Feral ghouls | Killed on sight. |
-      | Non-feral ghouls | Distrusted and unwelcome, and told so. Executed when tech mugged. |
-      | Synthetic humans | Distrusted. Destroyed when taken captive. |
-      | Psykers | A twisted evolution of humanity through the Forced Evolutionary Virus. Executed swiftly when taken captive. |
-      | Mutated wildlife | Killed on sight, dogs excepted. |
-
-      ## Conduct
-
-      - No abomination may be recruited into the Brotherhood.
-      - No abomination may be given or allowed to keep Brotherhood technology.
-      - Refrain from pleasantries, even with an abomination that seems friendly.
-
-      ## Server rules (OOC)
-
-      - Being hostile in character does not allow killing on sight. Roleplay and
-        escalate first, as the Rules of Engagement require.
-      - Only what the server marks as kill-on-sight, such as feral ghouls and
-        monsters, may be attacked without that.
-      - A psyker may only be perma-killed with evidence that they used their power.
-    `
-  },
-
-  /* ---------------------------------------------------------- 18 */
-  {
-    title: "Foreign Policy",
-    body: `
-      The Brotherhood is not a government and does not seek to rule the wasteland.
-      Its dealings with outsiders are guided by one question: does this serve the
-      mission?
-
-      ## Standing with other factions
-
-      | Faction | Standing | Notes |
-      | New California Republic | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
-      | Caesar's Legion | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
-      | Enclave Remnants | Hostile | Core faction. A ceasefire is possible only in extreme circumstances. |
-      | Unity Remnants | Hostile | Super mutants and those who make them. See the file on Abominations. |
-      | Fiends | Hostile | Raiders ruled by post-war chems. |
-
-      (OOC) The server requires the four core factions to be hostile to one another.
-      Standing with every other faction is decided by High Command and recorded
-      here as it changes.
-
-      ## Dealing with outsiders
-
-      - Be civil. Hostility without cause makes enemies the Brotherhood does not need.
-      - Only Officers may discuss relations with other factions.
-      - Only High Command may make deals on the Brotherhood's behalf.
-      - Outsiders are not brought onto Brotherhood ground unless they are already
-        an ally or are accompanied by an Officer.
-      - Nothing about the Brotherhood's numbers, stores or defences is shared with outsiders.
-      - Threats and warnings are given face to face, never over the open radio.
     `
   },
 
@@ -924,66 +984,6 @@ CODEX.files = [
   },
 
   /* ---------------------------------------------------------- 20 */
-  {
-    title: "History of the Brotherhood",
-    body: `
-      ## Mariposa
-
-      The Brotherhood began with a mutiny. In October 2077, soldiers of the United
-      States Army guarding the Mariposa Military Base in California learned what the
-      scientists there were doing: testing the Forced Evolutionary Virus on military
-      prisoners. Captain Roger Maxson took command of the base. The scientists were
-      questioned and executed, and on 20 October Maxson went on the radio and
-      declared his unit in full desertion from the Army.
-
-      Three days later the bombs fell, and there was no government left to desert from.
-
-      ## The Exodus
-
-      Maxson led the soldiers and their families out of Mariposa and across the
-      ruined country to the bunker at Lost Hills. Many did not survive the march,
-      Maxson's own wife among them. Those who did became the first of the
-      Brotherhood of Steel.
-
-      ## The founding
-
-      Maxson gave his people a purpose that would outlast him. They would gather
-      the technology of the old world and guard it, so that the mistakes that ended
-      that world could not be made again. From him came the orders of Scribes,
-      Knights and Paladins, the rule of the Elders, and the first words of the
-      Codex. He died in 2135, and his line led the Brotherhood after him.
-
-      ## The chapters
-
-      In the generations since, expeditions have carried the Brotherhood far from
-      Lost Hills. Some returned. Others put down roots and became chapters in their
-      own right, each shaped by the land it found itself in.
-
-      Not all of them kept to the founder's path. In the east, Elder Lyons turned
-      his chapter to defending the people of the Capital Wasteland, and those who
-      would not follow him left as the Outcasts to carry on recovering technology.
-      In the west, the Mojave chapter was all but broken in open war with the New
-      California Republic.
-
-      ## Arthur Maxson
-
-      Arthur Maxson, born in 2267, is the last of the founder's line. He was made
-      Elder of the eastern chapter in 2283, at sixteen, the youngest the
-      Brotherhood has had. He brought the Outcasts back into the fold, turned his
-      chapter back to the recovery of technology, and restored contact with the
-      Elders of the west.
-
-      That is why this chapter honours him. He showed that a chapter which had
-      drifted could be brought back to the mission.
-
-      ## Utah
-
-      The Utah Chapter never needed bringing back. It has stood here for
-      generations and still holds to the mission as Roger Maxson gave it.
-    `
-  },
-
-  /* ---------------------------------------------------------- 21 */
   {
     title: "The Future of Utah",
     body: `
