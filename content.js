@@ -157,6 +157,10 @@ CODEX.files = [
       - *Scribe's note:* the recreation subroutines found on this unit were ordered
         purged. The purge was never logged as complete. Do not go typing ARCADE into
         SEARCH to check.
+      - *Scribe's note:* the speaker relay on this unit sticks. One Knight swears that
+        cutting it and restoring it, over and over, shook loose something that is not
+        in the inventory. He says it took him six tries, and that slower than ten
+        seconds does nothing. Unverified.
     `
   },
 
