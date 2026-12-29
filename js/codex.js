@@ -243,8 +243,24 @@
     return name;
   }
 
+  // ((chevron 2)) becomes a small drawn rank mark.
+  var MARKS = {
+    pip:     '<circle cx="6" cy="6" r="3"/>',
+    bar:     '<rect x="2" y="3.5" width="8" height="5"/>',
+    chevron: '<path d="M1.5 9 L6 3.5 L10.5 9" fill="none" stroke="currentColor" stroke-width="2"/>',
+    star:    '<path d="M6 0.8 L7.5 4.4 L11.4 4.7 L8.4 7.2 L9.3 11 L6 9 L2.7 11 L3.6 7.2 L0.6 4.7 L4.5 4.4 Z"/>'
+  };
+  function rankMark(whole, kind, count) {
+    if (!MARKS[kind]) return whole;
+    var n = Math.max(1, Math.min(3, +count)), out = "";
+    for (var k = 0; k < n; k++) out += '<g transform="translate(' + (k * 12) + ' 0)">' + MARKS[kind] + "</g>";
+    return '<svg class="mark" viewBox="0 0 ' + (n * 12) + ' 12" aria-hidden="true">' + out + "</svg>";
+  }
+
   function inline(s) {
     return escapeHtml(s)
+      .replace(/\(\((\w+) (\d)\)\)/g, rankMark)
+      .replace(/\[REDACTED\]/g, '<span class="redacted" title="Redacted">[REDACTED]</span>')
       .replace(/\{\{(.+?)\}\}/g, fileLink)
       .replace(/\[\[(.+?)\]\]/g, '<mark class="todo">[$1]</mark>')
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
@@ -328,19 +344,34 @@
 
   var typing = null; // the running animation, if any
 
+  // The block cursor. It sits after the last letter typed so far.
+  var caret = document.createElement("span");
+  caret.className = "caret cursor";
+  caret.setAttribute("aria-hidden", "true");
+  function caretAfter(node) {
+    if (node && node.parentNode) node.parentNode.insertBefore(caret, node.nextSibling);
+  }
+  function caretToEnd(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), last = null;
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) last = walker.currentNode;
+    caretAfter(last);
+  }
+
   function finishTyping() {
     typingBed(false);
     if (!typing) return;
     cancelAnimationFrame(typing.frame);
     typing.nodes.forEach(function (n) { n.node.nodeValue = n.text; });
     typing.root.querySelectorAll(".pending").forEach(function (el) { el.classList.remove("pending"); });
+    caretToEnd(typing.root);
     typing = null;
   }
 
   function typeOut(root) {
     finishTyping();
     // No typing when motion is off, or when the tab is in the background.
-    if (state.motion !== "on" || document.hidden) return;
+    if (state.motion !== "on" || document.hidden) { caretToEnd(root); return; }
+    caret.remove();
 
     // Empty every piece of text, then put it back a few letters at a time.
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -374,7 +405,7 @@
 
       while (budget > 0 && index < nodes.length) {
         var item = nodes[index];
-        if (shown === 0) reveal(item.node);
+        if (shown === 0) { reveal(item.node); caretAfter(item.node); }
         var take = Math.min(budget, item.text.length - shown);
         shown += take;
         budget -= take;
@@ -393,6 +424,21 @@
   /* ---------- Pages ---------- */
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  // The line and stamp under a file's title.
+  function stampFor(file) {
+    if (typeof file.stamp === "string") return file.stamp;
+    if (file.hidden) return "RESTRICTED";
+    if (/\(OOC\)/.test(file.title)) return "OOC";
+    if (/\*\*STATUS:\*\* In force/.test(file.body)) return "IN FORCE";
+    return "";
+  }
+  function showMeta(file, label, clearance) {
+    $("file-access").textContent = "> ACCESSING FILE " + label + " ... CLEARANCE: " + clearance + " ... OK";
+    var stamp = stampFor(file);
+    $("file-stamp").textContent = stamp;
+    $("file-stamp").hidden = !stamp;
+  }
 
   // Restart the slide-in animation on a view.
   function enter(el) {
@@ -422,6 +468,7 @@
     enter($("view-file"));
 
     $("file-title").textContent = pad(n) + " / " + file.title;
+    showMeta(file, pad(n), "INITIATE");
     $("file-body").innerHTML = render(file.body);
 
     $("nav-prev").href = $("end-prev").href = "#" + (n - 1);
@@ -450,6 +497,7 @@
     enter($("view-file"));
 
     $("file-title").textContent = (p ? pad(p) + ".A" : "--") + " / " + file.title;
+    showMeta(file, p ? pad(p) + ".A" : "--", "RECRUITER");
     $("file-body").innerHTML = render(file.body);
 
     $("nav-prev").href = $("end-prev").href = back;
@@ -482,7 +530,7 @@
 
   // The plain words of each file, for searching.
   var searchText = files.map(function (file) {
-    return (file.title + " " + file.body).replace(/[\[\]*|>#]/g, " ").replace(/\s+/g, " ").toLowerCase();
+    return (file.title + " " + file.body).replace(/\(\(\w+ \d\)\)/g, " ").replace(/[\[\]*|>#]/g, " ").replace(/\s+/g, " ").toLowerCase();
   });
 
   function visibleLinks() {
@@ -544,8 +592,10 @@
       settings.headerName.toUpperCase() + " ARCHIVE TERMINAL",
       "BROTHERHOOD OF STEEL // SCRIBE NETWORK",
       "",
-      "> CHECKING MEMORY ............ OK",
+      "> CHECKING MEMORY ............ 64K OK",
       "> LINKING TO ARCHIVE ......... OK",
+      "> UPLINK TO LOST HILLS ....... NO SIGNAL",
+      "> COURIER RELAY .............. STANDING BY",
       "> LOADING CODEX .............. " + files.length + " FILES",
       "> VERIFYING CLEARANCE ........ GRANTED",
       "",
@@ -585,6 +635,7 @@
     $("cover-motto").textContent = settings.motto;
     $("cover-credits").innerHTML = inline(settings.credits);
     $("ftr-right").textContent = settings.footerRight;
+    $("ftr-uplink").innerHTML = escapeHtml(settings.footerUplink || "").replace(/\[(.+?)\]/g, '<span class="alert">[$1]</span>');
 
     $("dir-list").innerHTML = files.map(function (file, i) {
       var heading = file.section ? '<li class="sec" style="--i:' + i + '">' + escapeHtml(file.section) + "</li>" : "";

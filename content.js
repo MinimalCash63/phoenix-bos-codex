@@ -48,6 +48,16 @@
 
            section: "Technology",
 
+       ((chevron 2))  <- a small rank mark. The kinds are pip, chevron, bar
+                         and star, and the number is how many (1 to 3).
+
+       A file gets a stamp under its title automatically: RESTRICTED for a
+       hidden file, OOC for a file with (OOC) in its title, IN FORCE for a
+       file whose first line says so. To choose the stamp yourself, add a
+       line under the title:   stamp: "DRAFT",   (or stamp: "", for none)
+
+       The word [REDACTED] is shown as a solid bar.
+
        [[Anything in double square brackets]] shows up highlighted on
        the site. These mark the bits that still need filling in.
        Search this file for [[ to find them all.
@@ -66,6 +76,8 @@ CODEX.settings = {
   motto:          "Honour Arthur Maxson. Preserve his teachings. Uphold the Codex. Serve the Brotherhood.",
   credits:        "By Decree of Elder Titus\nCredited to Proctor Greyson Creed & Sentinel Maxson Black",
   footerRight:    "Scribe Archive // Read Only",    // bottom right
+  // bottom bar status line. The part in [square brackets] blinks.
+  footerUplink:   "Uplink: Lost Hills [NO SIGNAL] // Courier: en route",
 
   // Sound files. If a file listed here exists in the "sounds" folder, the
   // site plays it. If it is missing, the built-in sound is used instead.
@@ -670,14 +682,14 @@ CODEX.files = [
 
       ## Rank chart
 
-      | **Elder** / Sentinel / Advisor (former Elders) |
+      | ((star 3)) **Elder** / Sentinel / Advisor (former Elders) |
       | Tier | Scribes | Knights | Paladins |
-      | High Council | Head Scribe / Scribe Proctor | Head Knight / Knight Commander | Head Paladin / Paladin Commander |
-      | Officers | Scribe Scholar | Knight Captain / Knight Lieutenant / Lancer Officer | Star Paladin / Paladin Lord |
-      | Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
-      | NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
-      | Entry Rank | Acolyte | Squire | Junior Paladin |
-      | **Enlisted** / Aspirant / Senior Initiate / Initiate |
+      | ((star 1)) High Council | Head Scribe / Scribe Proctor | Head Knight / Knight Commander | Head Paladin / Paladin Commander |
+      | ((bar 2)) Officers | Scribe Scholar | Knight Captain / Knight Lieutenant / Lancer Officer | Star Paladin / Paladin Lord |
+      | ((chevron 3)) Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
+      | ((chevron 2)) NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
+      | ((chevron 1)) Entry Rank | Acolyte | Squire | Junior Paladin |
+      | ((pip 1)) **Enlisted** / Aspirant / Senior Initiate / Initiate |
 
       ## The orders
 

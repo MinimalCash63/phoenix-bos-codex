@@ -153,12 +153,12 @@ button:focus-visible, a:focus-visible {
   filter: drop-shadow(0 0 10px var(--glow));
 }
 /* dark outline round the wings, ring and gears, to match the sword */
-.emblem .edge { stroke: var(--bg2); stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke; }
-.emblem .ring-edge { stroke: var(--bg2); }
-.emblem .sword { stroke: var(--bg2); stroke-width: 3.6; paint-order: stroke; }
-.emblem .sword .hole { fill: var(--bg2); stroke: none; }
+.emblem .edge { stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+.emblem .ring-edge { stroke: var(--bg); }
+.emblem .sword { stroke: var(--bg); stroke-width: 5.4; paint-order: stroke; }
+.emblem .sword .hole { fill: var(--bg); stroke: none; }
 .emblem .sword .fine { stroke-width: 1.4; }
-.emblem .sword .cut { fill: none; stroke: var(--bg2); stroke-width: 0.9; paint-order: normal; }
+.emblem .sword .cut { fill: none; stroke: var(--bg); stroke-width: 0.9; paint-order: normal; }
 .motion .emblem { animation: breathe 5s ease-in-out infinite; }
 @keyframes breathe {
   50% { filter: drop-shadow(0 0 20px var(--glow)) drop-shadow(0 0 4px var(--glow)); }
@@ -312,7 +312,55 @@ article h3 {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-article h3::before { content: "> "; color: var(--dim); }
+article h3 { display: flex; align-items: center; gap: 0.7em; }
+article h3::before { content: ">"; color: var(--dim); }
+article h3::after {                 /* the rule that runs out to the right of a heading */
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--dim), transparent);
+  opacity: 0.7;
+}
+
+/* Access line and stamp under the title */
+.file-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: -0.6rem 0 1.6rem;
+  color: var(--dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.stamp {
+  padding: 0.15em 0.7em;
+  border: 2px solid currentColor;
+  color: var(--bright);
+  font-weight: bold;
+  letter-spacing: 0.3em;
+  margin-left: auto;
+  transform: rotate(-4deg);
+  opacity: 0.85;
+}
+.stamp[hidden] { display: none; }
+
+/* [REDACTED] shows as a solid bar. Selecting it still copies the word. */
+.redacted { background: var(--fg); color: var(--fg); text-shadow: none; box-shadow: 0 0 8px var(--glow); }
+.redacted::selection { color: var(--bg); }
+
+/* Small rank marks */
+.mark { height: 0.8em; width: auto; margin-right: 0.6em; vertical-align: -0.05em; fill: currentColor; color: var(--fg); }
+
+article td:first-child:not(.wide) .mark { display: block; margin: 0 auto 0.35em; }
+
+/* The block cursor after the last letter */
+.caret::after { content: "\2588"; margin-left: 0.15em; color: var(--fg); }
+
+/* Bottom bar: the uplink line */
+#ftr-uplink .alert { color: var(--bright); animation: blink 1.6s steps(1) infinite; }
 article ul, article ol { margin: 0 0 1.3rem; padding-left: 1.7rem; }
 article ul { list-style: "- "; }
 article li { margin-bottom: 0.5rem; padding-left: 0.3rem; }
@@ -449,6 +497,22 @@ a.xref {
   );
   box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.7);
 }
+/* Dark, rounded corners, like curved glass */
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.55) 100%);
+}
+/* A very occasional flicker */
+.motion .screen { animation: flicker 11s steps(1) infinite; }
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  47%   { opacity: 0.86; }
+  47.4% { opacity: 1; }
+  82%   { opacity: 0.92; }
+  82.3% { opacity: 1; }
+}
 /* A faint band of light that drifts down the screen */
 .motion .scanlines::after {
   content: "";
@@ -485,5 +549,5 @@ a.xref {
 
 /* Respect "reduce motion" even before the MOTION button is touched */
 @media (prefers-reduced-motion: reduce) {
-  .lamp, .cursor { animation: none; }
+  .lamp, .cursor, .screen, #ftr-uplink .alert { animation: none; }
 }
