@@ -19,11 +19,44 @@
   --panel:  rgba(242, 193, 78, 0.10);
   color: var(--fg);
   text-shadow: 0 0 5px rgba(242, 193, 78, 0.35);
-  background:
-    radial-gradient(circle, #7a3cf0 1.6px, transparent 2.2px) 0 0 / 22px 22px,
-    radial-gradient(circle, #3a1a80 1.2px, transparent 1.8px) 11px 11px / 22px 22px,
-    #000;
+  /* mostly black, with a thin scatter of small purple stars */
+  background-color: #000;
+  background-image:
+    radial-gradient(circle at 169px 81px, #8a4dff 1.1px, transparent 2.0px),
+    radial-gradient(circle at 41px 278px, #4a2596 0.5px, transparent 1.4px),
+    radial-gradient(circle at 302px 33px, #8a4dff 0.7px, transparent 1.6px),
+    radial-gradient(circle at 48px 226px, #8a4dff 1.1px, transparent 2.0px),
+    radial-gradient(circle at 127px 50px, #8a4dff 1.1px, transparent 2.0px),
+    radial-gradient(circle at 293px 67px, #8a4dff 0.7px, transparent 1.6px),
+    radial-gradient(circle at 299px 303px, #8a4dff 1.1px, transparent 2.0px),
+    radial-gradient(circle at 117px 27px, #4a2596 0.7px, transparent 1.6px),
+    radial-gradient(circle at 218px 77px, #4a2596 0.5px, transparent 1.4px),
+    radial-gradient(circle at 290px 353px, #8a4dff 0.7px, transparent 1.6px),
+    radial-gradient(circle at 301px 296px, #4a2596 0.7px, transparent 1.6px),
+    radial-gradient(circle at 53px 284px, #8a4dff 0.5px, transparent 1.4px),
+    radial-gradient(circle at 320px 109px, #3a1a80 1.1px, transparent 2.0px),
+    radial-gradient(circle at 164px 242px, #4a2596 1.1px, transparent 2.0px),
+    radial-gradient(circle at 157px 131px, #6a35d8 0.7px, transparent 1.6px),
+    radial-gradient(circle at 45px 298px, #3a1a80 0.9px, transparent 1.8px);
+  background-size: 380px 380px;
 }
+/* a few brighter stars that twinkle */
+#arcade::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 355px 463px, #c9a8ff 1.2px, transparent 2.1px),
+    radial-gradient(circle at 124px 432px, #a978ff 0.9px, transparent 1.8px),
+    radial-gradient(circle at 159px 504px, #c9a8ff 1.2px, transparent 2.1px),
+    radial-gradient(circle at 83px 325px, #a978ff 1.2px, transparent 2.1px),
+    radial-gradient(circle at 512px 471px, #c9a8ff 0.9px, transparent 1.8px),
+    radial-gradient(circle at 280px 489px, #c9a8ff 1.5px, transparent 2.4px),
+    radial-gradient(circle at 66px 321px, #a978ff 1.5px, transparent 2.4px);
+  background-size: 520px 520px;
+  opacity: 0.9;
+}
+.motion #arcade::before { animation: arc-twinkle 3.2s ease-in-out infinite alternate; }
+@keyframes arc-twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+.arc-box { position: relative; }
 #arcade[hidden] { display: none; }
 body.arcade-open { overflow: hidden; }
 
@@ -33,7 +66,7 @@ body.arcade-open { overflow: hidden; }
   background: #000;
   border: 3px double var(--fg);            /* gold trim */
   outline: 1px solid var(--fg); outline-offset: 5px;
-  box-shadow: 0 0 28px rgba(122, 60, 240, 0.55), inset 0 0 0 1px #000;
+  box-shadow: 0 0 22px rgba(122, 60, 240, 0.3);
 }
 #arcade button { color: var(--fg); border-color: var(--fg); background: transparent; }
 #arcade button:hover, #arcade button:focus-visible { background: var(--fg); color: #000; }
