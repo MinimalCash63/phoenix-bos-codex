@@ -1786,7 +1786,7 @@ CODEX.files = [
       ## Technology
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | Medal of Reclamation | Technology returned to the Brotherhood's keeping, bought or confiscated under the Tech Mugging procedure. Proof: confiscation logs. | 5 / 15 / 30 / 50 pieces |
+      | Medal of Reclamation | Technology taken from outsiders and brought into the Brotherhood's keeping, under the Tech Mugging procedure. Goods that were bought do not count. Proof: confiscation logs. | 5 / 15 / 30 / 50 pieces |
       | Machine Rite | Robots reprogrammed and inducted into the Brotherhood's systems. Proof: induction logs. | 1 / 3 / 5 / 10 robots |
       | Rite of Repair | Full repairs of your own power armor and weapon, carried out in roleplay. Proof: four screenshots of each. | 1 / 3 / 5 / 10 repairs |
       | Spoils of War | Enemy faction armor or equipment taken and handed in to High Command. | 1 / 3 / 5 / 10 hand-ins |
