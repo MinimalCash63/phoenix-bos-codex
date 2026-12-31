@@ -1789,7 +1789,6 @@ CODEX.files = [
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
       | Medal of Reclamation | Technology returned to the Brotherhood's keeping, bought or confiscated under the Tech Mugging procedure. Proof: confiscation logs. | 5 / 15 / 30 / 50 pieces |
-      | The Steel Accord | Technology recovered by fair purchase alone, with no force used. Proof: a screenshot of each. | 5 / 10 / 20 / 40 pieces |
       | Machine Rite | Robots reprogrammed and inducted into the Brotherhood's systems. Proof: induction logs. | 1 / 3 / 5 / 10 robots |
       | Rite of Repair | Full repairs of your own power armor and weapon, carried out in roleplay. Proof: four screenshots of each. | 1 / 3 / 5 / 10 repairs |
       | Spoils of War | Enemy faction armor or equipment taken and handed in to High Command. | 1 / 3 / 5 / 10 hand-ins |
@@ -1827,9 +1826,13 @@ CODEX.files = [
 
       ## Off duty (OOC)
 
+      All in good fun. None of these count toward promotion.
+
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | The Holotape | Clips worth watching. | 1 / 5 / 15 / 30 clips |
-      | The Illuminator | Good PAC3s or drawings made for the chapter. | 1 / 3 / 5 / 10 pieces |
+      | See You on the Forums | Winning a staff sit. | 1 / 3 / 5 / 10 sits won |
+      | CLIPPED! | Clipping something worth watching. | 1 / 5 / 15 / 30 clips |
+      | Artist | Making a cool PAC3 or a cool drawing. | 1 / 3 / 5 / 10 pieces |
+      | L Taker | Getting banned. | 1 / 2 / 3 / 4 bans |
     `
   },
 
