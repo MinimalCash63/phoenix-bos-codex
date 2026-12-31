@@ -1800,11 +1800,13 @@ CODEX.files = [
       | The Jury | Twenty kills in a single raid, with no more than eight deaths. | 1 / 3 / 5 / 10 times |
       | The Executioner | Thirty kills in a single raid, with no more than ten deaths. | 1 / 3 / 5 / 10 times |
       | Commander's Bane | Enemy faction leaders killed in raids. | 1 / 3 / 5 / 10 leaders |
-      | Remnant Breaker | Enclave Remnants killed. | 20 / 50 / 100 / 200 |
-      | Ranger's End | NCR Rangers, or troops of their kind, killed. | 20 / 50 / 100 / 200 |
+      | Flesh and Steel | Ten kills in a single raid fought without power armor. | 1 / 3 / 5 / 10 times |
+      | Bane of the Bull | Winning a raid against Caesar's Legion with over ten kills of your own. | 1 / 3 / 5 / 10 raids |
+      | Breaker of the Bear | Winning a raid against the New California Republic with over ten kills of your own. | 1 / 3 / 5 / 10 raids |
+      | Remnant Breaker | Winning a raid against the Enclave Remnants with over ten kills of your own. | 1 / 3 / 5 / 10 raids |
+      | Fiend's Bane | Winning a raid against the Fiends with over ten kills of your own. | 1 / 3 / 5 / 10 raids |
+      | The Cleansing Flame | Winning a raid against the Unity Remnants with over ten kills of your own. | 1 / 3 / 5 / 10 raids |
       | Breaker of Steel | Power-armored enemies killed. Salvaged armor counts. | 20 / 50 / 100 / 200 |
-      | Hammerfall | Enemies killed with grenades. | 5 / 15 / 30 / 50 |
-      | The Cleansing Flame | Super mutants put down. | 10 / 25 / 50 / 100 |
 
       ## Under duress
 
