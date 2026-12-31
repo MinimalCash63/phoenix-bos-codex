@@ -1796,7 +1796,6 @@ CODEX.files = [
       Kills count only in raids, wars and engagements lawful under the Rules of Engagement. Proof: a tally or screenshots.
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | The Sword and Shield | Kills in raids, counted across your whole service. | 50 / 150 / 300 / 600 kills |
       | The Judge | Ten kills in a single raid, with no more than five deaths. | 1 / 3 / 5 / 10 times |
       | The Jury | Twenty kills in a single raid, with no more than eight deaths. | 1 / 3 / 5 / 10 times |
       | The Executioner | Thirty kills in a single raid, with no more than ten deaths. | 1 / 3 / 5 / 10 times |
