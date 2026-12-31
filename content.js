@@ -1811,8 +1811,7 @@ CODEX.files = [
       ## Under duress
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | Steel Nerves | Holding to the Capture Protocol under enemy capture or torture, and getting out. Proof: a screenshot of the escape. | 1 / 3 / 5 / 10 times |
-      | The Golden Shield | Freeing a restrained Brother, Sister or ally from their captors. Proof: a screenshot of the rescue. | 1 / 3 / 5 / 10 rescues |
+      | The Golden Shield | Rescuing a Brother or Sister who has been captured. Proof: a screenshot of the rescue. | 1 / 3 / 5 / 10 rescues |
       | The Inquisitor's Mark | Captured members of enemy factions interrogated, with what they knew brought back. Proof: a screenshot of each captive and a report. | 5 / 10 / 20 / 40 captives |
       | Iron Assassin | Sanctioned executions (PK) of enemy faction members carried out. Proof: PK logs. | 1 / 5 / 10 / 20 executions |
 
