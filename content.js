@@ -1786,7 +1786,7 @@ CODEX.files = [
       ## Technology
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | Medal of Reclamation | Technology taken from outsiders and brought into the Brotherhood's keeping, under the Tech Mugging procedure. Goods that were bought do not count. Proof: confiscation logs. | 5 / 15 / 30 / 50 pieces |
+      | Medal of Reclamation | Stolen Brotherhood equipment recovered and returned to the chapter: faction armor, branded weapons and the like. Proof: a screenshot of each piece and the hand-in. | 1 / 5 / 15 / 30 pieces |
       | Machine Rite | Robots reprogrammed and inducted into the Brotherhood's systems. Proof: induction logs. | 1 / 3 / 5 / 10 robots |
       | Rite of Repair | Full repairs of your own power armor and weapon, carried out in roleplay. Proof: four screenshots of each. | 1 / 3 / 5 / 10 repairs |
       | Spoils of War | Enemy faction armor or equipment taken and handed in to High Command. | 1 / 3 / 5 / 10 hand-ins |
@@ -1797,7 +1797,9 @@ CODEX.files = [
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
       | The Sword and Shield | Kills in raids, counted across your whole service. | 50 / 150 / 300 / 600 kills |
-      | The Executioner | Kills in a single raid. | 10 kills, 5 deaths at most / 20 kills, 8 at most / 30 kills, 10 at most / 40 kills, 10 at most |
+      | The Judge | Ten kills in a single raid, with no more than five deaths. | 1 / 3 / 5 / 10 times |
+      | The Jury | Twenty kills in a single raid, with no more than eight deaths. | 1 / 3 / 5 / 10 times |
+      | The Executioner | Thirty kills in a single raid, with no more than ten deaths. | 1 / 3 / 5 / 10 times |
       | Commander's Bane | Enemy faction leaders killed in raids. | 1 / 3 / 5 / 10 leaders |
       | Remnant Breaker | Enclave Remnants killed. | 20 / 50 / 100 / 200 |
       | Ranger's End | NCR Rangers, or troops of their kind, killed. | 20 / 50 / 100 / 200 |
