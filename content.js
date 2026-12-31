@@ -1765,7 +1765,7 @@ CODEX.files = [
       | Medal of the Codex | Conduct in line with the Codex, with no infractions on record. | 1 / 3 / 6 / 12 months clean |
       | Medal of Rust | Exceptional care for the lives of chapter mates: skill as a medic, or saving the life of a Brother or Sister. | 1 / 5 / 15 / 30 lives saved |
       | The Ad Victoriam | Taking part in a war the Brotherhood won. | 1 / 2 / 3 / 5 wars won |
-      | The Steel Tithe | Adding greatly to the chapter's income by lawful means. Holding capture points counts. | On performance |
+      | The Steel Tithe | Adding greatly to the chapter's income by lawful means. | On performance |
 
       ## The orders
 
