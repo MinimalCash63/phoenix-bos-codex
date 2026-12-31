@@ -1688,6 +1688,150 @@ CODEX.files = [
     `
   },
 
+  /* ---------------------------------------------------------- honours
+     The medals. The short file is in the directory; the full roll is the
+     hidden file after it, opened from the link. Both are marked DRAFT until
+     High Command signs them off: delete the two stamp lines to clear that.
+     To remove the medals altogether, delete both blocks.                  */
+  {
+    title: "Medals and Honours",
+    section: "Honours",   // heading shown above this file in the directory
+    stamp: "DRAFT",
+    body: `
+      **CLASS:** Regulation (IC and OOC) // **APPLIES TO:** All members // **STATUS:** Draft, awaiting High Command
+
+      ## In brief
+
+      - **Two kinds:** senior awards and standard awards.
+      - **Who may award:** Officers and above give the standard awards, to members
+        and to outsiders. Senior awards are decided by the High Council, or by
+        the body named against the award.
+      - **Wearing them:** senior awards may be worn (PAC3) on the upper left
+        chest of combat armor and power armor.
+      - **Tiers:** every medal comes in Bronze, Silver, Gold and Platinum. A
+        higher tier replaces the one below it.
+      - **Proof:** every award is logged with its proof. No proof, no medal.
+      - **The Codex comes first:** nothing done in breach of the Codex or of the
+        server rules counts toward a medal. A kill outside the Rules of
+        Engagement, or a confiscation outside the Tech Mugging procedure, earns
+        nothing but a hearing.
+
+      ## The roll
+
+      Every medal, what it is given for and the proof it needs:
+
+      {{Medal Roll}}
+    `
+  },
+
+  /* ---------------------------------------------------------- hidden */
+  {
+    title: "Medal Roll",
+    hidden: true,                   // not shown in the directory
+    parent: "Medals and Honours",   // the file it is opened from, and goes back to
+    stamp: "DRAFT",
+    body: `
+      **CLASS:** Roster // **APPLIES TO:** All members // **STATUS:** Draft, awaiting High Command
+
+      Every medal comes in four tiers: Bronze, Silver, Gold and Platinum. The last
+      column gives what each tier takes, in that order. Proof is given out of
+      character: screenshots, clips or the named log.
+
+      ## Senior awards
+
+      Decided by the High Council unless another body is named. Each further award raises the tier.
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | Hero of the Brotherhood | Heroism far beyond the call of duty. The highest award the chapter gives, by the unanimous assent of the officer corps. The holder may carry the title in their name, and may wear the award as a lanyard. | 1 / 2 / 3 / 4 awards |
+      | Medal of Maxson | The highest individual achievement short of Hero. Given to those who stand for everything the chapter is meant to be, on the nomination of the High Council. | 1 / 2 / 3 / 4 awards |
+      | Elder's Seal | Complete loyalty to the chapter and service that has made a name among Brothers and Sisters. Given by the Elder alone. The High Council holds Gold by right, the Elder Platinum. | 1 / 2 / 3 / 4 awards |
+      | The Steel Wing | Leadership that proved decisive in a time of need, such as a war. Given to the heads of the orders, or to anyone who took the lead when it counted. | 1 / 2 / 3 / 4 awards |
+      | Medal of Bonds | A great contribution of the mind to the chapter's work: the recovery, study and safekeeping of technology. Open to officers and researchers alike. | 1 / 2 / 3 / 4 awards |
+      | The Obitus | Sacrifice in the Brotherhood's name, or survival against critical odds. Platinum is given after death, without a vote. | 1 survival / 2 survivals / 3 survivals / The ultimate sacrifice |
+      | Brother or Sister of the Month | The chapter's greatest performer of the month before, by majority of the High Council. | 1 / 3 / 6 / 12 months won |
+
+      ## Standard awards
+
+      Given by Officers and above. Where no count is given, each further award raises the tier.
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | The Sword and Shield | Ferocity in battle. Given to those known for pushing an attack, or breaking one, almost alone. | 1 / 2 / 3 / 4 awards |
+      | Medal of Gears | A member who has remade themselves for the chapter and lives by its principles without fault. Most often given to born-ins. | 1 / 2 / 3 / 4 awards |
+      | Medal of Duty | Great effort in assigned duties, beyond what is expected. | 1 / 2 / 3 / 4 awards |
+      | Medal of Brothers | A member of any order who leads flag-ups, helps the other orders, recruits and sets the standard. | 1 / 2 / 3 / 4 awards |
+      | Medal of Veterans | Long service to the chapter. (OOC) Sustained activity counts. | 1 / 3 / 6 / 12 months of service |
+      | Good Conduct Medal | Conduct in line with the Codex, with no infractions on record. | 1 / 3 / 6 / 12 months clean |
+      | Medal of Rust | Exceptional care for the lives of chapter mates: skill as a medic, or saving the life of a Brother or Sister. | 1 / 5 / 15 / 30 lives saved |
+      | Battle Decoration | Taking part in a war the Brotherhood won. | 1 / 2 / 3 / 5 wars won |
+      | Treasure Medal | Adding greatly to the chapter's income by lawful means. Holding capture points counts. | On performance |
+
+      ## The orders
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | Medal of Knighthood | Rank reached among the Knights. | Knight / Knight Sergeant / Officer / High Council |
+      | Steel Guardian | Rank reached among the Paladins. | Junior Paladin / Senior Paladin / Officer / High Council |
+      | Knowledge Bearer | Rank reached among the Scribes. | Scribe / Scribe Archivist / Officer / High Council |
+      | Research Medal | Research projects assisted or completed. Gold and Platinum also need research perks, and Platinum a full tier 4 project. | 1 / 3 / 5 / 10 projects |
+
+      ## Service to the chapter
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | Recruitment Medal | Recruits brought into the Utah Chapter, each answered for through their first two weeks. Proof: induction logs. | 5 / 10 / 20 / 40 recruits |
+      | The Drillmaster | Trainings hosted. Proof: a report with screenshots for each. | 5 / 10 / 20 / 40 trainings |
+      | The Iron Bond | Flag-ups called with six or more members. Patrol pings do not count. Proof: flag-up logs. | 5 / 10 / 20 / 40 flag-ups |
+      | Standard Bearer | Named operations hosted. Proof: operation logs. | 3 / 10 / 20 / 40 operations |
+      | Lancer's Wings | Lancer certification, then sorties flown for the chapter. Proof: certification and flight logs. | Certified / 10 sorties / 25 sorties / 50 sorties |
+      | Quartermaster's Thanks | Personal weapons given to Brothers and Sisters, for good. Proof: a log of each gift. | 5 / 10 / 20 / 40 weapons |
+
+      ## Technology
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | Repossession Medal | Technology returned to the Brotherhood's keeping, bought or confiscated under the Tech Mugging procedure. Proof: confiscation logs. | 5 / 15 / 30 / 50 pieces |
+      | The Open Hand | Technology recovered by fair purchase alone, with no force used. Proof: a screenshot of each. | 5 / 10 / 20 / 40 pieces |
+      | Machine Rite | Robots reprogrammed and inducted into the Brotherhood's systems. Proof: induction logs. | 1 / 3 / 5 / 10 robots |
+      | Field Wright | Full repairs of your own power armor and weapon, carried out in roleplay. Proof: four screenshots of each. | 1 / 3 / 5 / 10 repairs |
+      | Spoils of War | Enemy faction armor or equipment taken and handed in to High Command. | 1 / 3 / 5 / 10 hand-ins |
+
+      ## The field
+
+      Kills count only in raids, wars and engagements lawful under the Rules of Engagement. Proof: a tally or screenshots.
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | The Executioner | Kills in a single raid. | 10 kills, 5 deaths at most / 20 kills, 8 at most / 30 kills, 10 at most / 40 kills, 10 at most |
+      | Medal of Skill | Enemy faction leaders killed in raids. | 1 / 3 / 5 / 10 leaders |
+      | Remnant Breaker | Enclave Remnants killed. | 20 / 50 / 100 / 200 |
+      | Ranger's End | NCR Rangers, or troops of their kind, killed. | 20 / 50 / 100 / 200 |
+      | Can Opener | Power-armored enemies killed. Salvaged armor counts. | 20 / 50 / 100 / 200 |
+      | Grenadier | Enemies killed with grenades. | 5 / 15 / 30 / 50 |
+      | Purifier | Super mutants put down. | 10 / 25 / 50 / 100 |
+
+      ## Under duress
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | Steel Nerves | Holding to the Capture Protocol under enemy capture or torture, and getting out. Proof: a screenshot of the escape. | 1 / 3 / 5 / 10 times |
+      | The Golden Shield | Freeing a restrained Brother, Sister or ally from their captors. Proof: a screenshot of the rescue. | 1 / 3 / 5 / 10 rescues |
+      | The Questioner | Captured members of enemy factions interrogated, with what they knew brought back. Proof: a screenshot of each captive and a report. | 5 / 10 / 20 / 40 captives |
+      | Iron Assassin | Sanctioned executions (PK) of enemy faction members carried out. Proof: PK logs. | 1 / 5 / 10 / 20 executions |
+
+      ## Outsiders and the retired
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | Citizen of the Brotherhood | An outsider's standing with the chapter. The highest tier most often goes to allies. | Known to the chapter / Trusted / Honoured / Honorary Citizen |
+      | Retired Veteran | The rank a member retired at. | Senior NCO / Officer / High Council / Elder |
+
+      ## Lost Hills missions
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | The Long Road | Missions for Lost Hills completed. The first three were set on 2/5/2276, 2/18/2276 and 3/11/2276, and were known as the Ghost of California, the Detective and the Assassin. | 1 / 2 / 3 / 4 missions |
+
+      ## Off duty (OOC)
+
+      | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | CLIPPED! | Clips worth watching. | 1 / 5 / 15 / 30 clips |
+      | Artist | Good PAC3s or drawings made for the chapter. | 1 / 3 / 5 / 10 pieces |
+    `
+  },
+
   /* ---------------------------------------------------------- terminal records
      The scribes' notes on this terminal itself. The hints for the hidden
      extras live here.                                                      */
