@@ -1757,7 +1757,6 @@ CODEX.files = [
       Given by Officers and above. Where no count is given, each further award raises the tier.
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | The Sword and Shield | Ferocity in battle. Given to those known for pushing an attack, or breaking one, almost alone. | 1 / 2 / 3 / 4 awards |
       | Medal of the Chain | Great effort in assigned duties, beyond what is expected. | 1 / 2 / 3 / 4 awards |
       | Medal of Brothers | A member of any order who leads flag-ups, helps the other orders, recruits and sets the standard. | 1 / 2 / 3 / 4 awards |
       | Iron Veteran | Long service to the chapter. (OOC) Sustained activity counts. | 1 / 3 / 6 / 12 months of service |
@@ -1797,6 +1796,7 @@ CODEX.files = [
       Kills count only in raids, wars and engagements lawful under the Rules of Engagement. Proof: a tally or screenshots.
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
+      | The Sword and Shield | Kills in raids, counted across your whole service. | 50 / 150 / 300 / 600 kills |
       | The Executioner | Kills in a single raid. | 10 kills, 5 deaths at most / 20 kills, 8 at most / 30 kills, 10 at most / 40 kills, 10 at most |
       | Commander's Bane | Enemy faction leaders killed in raids. | 1 / 3 / 5 / 10 leaders |
       | Remnant Breaker | Enclave Remnants killed. | 20 / 50 / 100 / 200 |
