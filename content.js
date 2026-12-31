@@ -1800,7 +1800,7 @@ CODEX.files = [
       | The Jury | Twenty kills in a single raid, with no more than eight deaths. | 1 / 3 / 5 / 10 times |
       | The Executioner | Thirty kills in a single raid, with no more than ten deaths. | 1 / 3 / 5 / 10 times |
       | Commander's Bane | Enemy faction leaders killed in raids. | 1 / 3 / 5 / 10 leaders |
-      | Flesh and Steel | Ten kills in a single raid fought without power armor. | 1 / 3 / 5 / 10 times |
+      | Flesh and Steel | Fifteen kills in a single raid fought without power armor. | 1 / 3 / 5 / 10 times |
       | Bane of the Bull | Winning a raid against Caesar's Legion with over ten kills of your own. | 1 / 3 / 5 / 10 raids |
       | Breaker of the Bear | Winning a raid against the New California Republic with over ten kills of your own. | 1 / 3 / 5 / 10 raids |
       | Remnant Breaker | Winning a raid against the Enclave Remnants with over ten kills of your own. | 1 / 3 / 5 / 10 raids |
