@@ -1758,7 +1758,6 @@ CODEX.files = [
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
       | The Sword and Shield | Ferocity in battle. Given to those known for pushing an attack, or breaking one, almost alone. | 1 / 2 / 3 / 4 awards |
-      | Medal of Gears | A member who has remade themselves for the chapter and lives by its principles without fault. Most often given to born-ins. | 1 / 2 / 3 / 4 awards |
       | Medal of the Chain | Great effort in assigned duties, beyond what is expected. | 1 / 2 / 3 / 4 awards |
       | Medal of Brothers | A member of any order who leads flag-ups, helps the other orders, recruits and sets the standard. | 1 / 2 / 3 / 4 awards |
       | Iron Veteran | Long service to the chapter. (OOC) Sustained activity counts. | 1 / 3 / 6 / 12 months of service |
