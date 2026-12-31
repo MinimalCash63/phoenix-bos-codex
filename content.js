@@ -1786,7 +1786,7 @@ CODEX.files = [
       ## Technology
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | Medal of Reclamation | Stolen Brotherhood equipment recovered and returned to the chapter: faction armor, branded weapons and the like. Proof: a screenshot of each piece and the hand-in. | 1 / 5 / 15 / 30 pieces |
+      | Medal of Reclamation | Stolen Brotherhood armor or equipment recovered and handed in to High Command. | 1 / 3 / 5 / 10 hand-ins |
       | Machine Rite | Robots reprogrammed and inducted into the Brotherhood's systems. Proof: induction logs. | 1 / 3 / 5 / 10 robots |
       | Rite of Repair | Full repairs of your own power armor and weapon, carried out in roleplay. Proof: four screenshots of each. | 1 / 3 / 5 / 10 repairs |
       | Spoils of War | Enemy faction armor or equipment taken and handed in to High Command. | 1 / 3 / 5 / 10 hand-ins |
