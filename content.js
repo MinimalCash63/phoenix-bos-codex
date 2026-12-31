@@ -1806,13 +1806,12 @@ CODEX.files = [
       | Remnant Breaker | Winning a raid against the Enclave Remnants with fifteen kills or more of your own. | 1 / 3 / 5 / 10 raids |
       | Fiend's Bane | Winning a raid against the Fiends with fifteen kills or more of your own. | 1 / 3 / 5 / 10 raids |
       | The Cleansing Flame | Winning a raid against the Unity Remnants with fifteen kills or more of your own. | 1 / 3 / 5 / 10 raids |
-      | Breaker of Steel | Power-armored enemies killed. Salvaged armor counts. | 20 / 50 / 100 / 200 |
 
       ## Under duress
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
       | The Golden Shield | Rescuing a Brother or Sister who has been captured. Proof: a screenshot of the rescue. | 1 / 3 / 5 / 10 rescues |
-      | The Inquisitor's Mark | Captured members of enemy factions interrogated, with what they knew brought back. Proof: a screenshot of each captive and a report. | 5 / 10 / 20 / 40 captives |
+      | The Inquisitor's Mark | Captured members of enemy factions interrogated, with what they knew brought back. Proof: a screenshot of each captive and a report. | 3 / 5 / 10 / 20 captives |
       | Iron Assassin | Sanctioned executions (PK) of enemy faction members carried out. Proof: PK logs. | 1 / 5 / 10 / 20 executions |
 
       ## The retired
