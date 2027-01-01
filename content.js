@@ -1710,7 +1710,7 @@ CODEX.files = [
         given to an outsider.
       - **Wearing them:** senior awards may be worn (PAC3) on the upper left
         chest of combat armor and power armor.
-      - **Tiers:** every medal comes in Bronze, Silver, Gold and Platinum. A
+      - **Tiers:** most medals come in Bronze, Silver, Gold and Platinum. A
         higher tier replaces the one below it.
       - **Proof:** every award is logged with its proof. No proof, no medal.
       - **The Codex comes first:** nothing done in breach of the Codex or of the
@@ -1735,30 +1735,31 @@ CODEX.files = [
     body: `
       **CLASS:** Roster // **APPLIES TO:** All members // **STATUS:** Draft, awaiting High Command
 
-      Every medal comes in four tiers: Bronze, Silver, Gold and Platinum. The last
-      column gives what each tier takes, in that order. Proof is given out of
+      Most medals come in four tiers: Bronze, Silver, Gold and Platinum. The last
+      column gives what each tier takes, in that order. A medal marked Single award
+      is given once and has no tiers. Proof is given out of
       character: screenshots, clips or the named log.
 
       ## Senior awards
 
-      Decided by the High Council unless another body is named. Each further award raises the tier.
+      Decided by the High Council unless another body is named.
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | Hero of the Brotherhood | Heroism far beyond the call of duty. The highest award the chapter gives, by the unanimous assent of the officer corps. The holder may carry the title in their name, and may wear the award as a lanyard. | 1 / 2 / 3 / 4 awards |
-      | Medal of Maxson | The highest individual achievement short of Hero. Given to those who stand for everything the chapter is meant to be, on the nomination of the High Council. | 1 / 2 / 3 / 4 awards |
-      | Elder's Seal | Complete loyalty to the chapter and service that has made a name among Brothers and Sisters. Given by the Elder alone. The High Council holds Gold by right, the Elder Platinum. | 1 / 2 / 3 / 4 awards |
-      | The Steel Wing | Leadership that proved decisive in a time of need, such as a war. Given to the heads of the orders, or to anyone who took the lead when it counted. | 1 / 2 / 3 / 4 awards |
-      | Medal of Bonds | A great contribution of the mind to the chapter's work: the recovery, study and safekeeping of technology. Open to officers and researchers alike. | 1 / 2 / 3 / 4 awards |
+      | Hero of the Brotherhood | Heroism far beyond the call of duty. The highest award the chapter gives, by the unanimous assent of the officer corps. The holder may carry the title in their name, and may wear the award as a lanyard. | Single award |
+      | Medal of Maxson | The highest individual achievement short of Hero. Given to those who stand for everything the chapter is meant to be, on the nomination of the High Council. | Single award |
+      | Elder's Seal | Complete loyalty to the chapter and service that has made a name among Brothers and Sisters. Given by the Elder alone. | Single award |
+      | The Steel Wing | Leadership that proved decisive in a time of need, such as a war. Given to the heads of the orders, or to anyone who took the lead when it counted. | Single award |
+      | Medal of Bonds | A great contribution of the mind to the chapter's work: the recovery, study and safekeeping of technology. Open to officers and researchers alike. | Single award |
       | The Obitus | Sacrifice in the Brotherhood's name, or survival against critical odds. Platinum is given after death, without a vote. | 1 survival / 2 survivals / 3 survivals / The ultimate sacrifice |
       | Paragon of Steel | The chapter's greatest performer of the month before, by majority of the High Council. | 1 / 3 / 6 / 12 months won |
 
       ## Standard awards
 
-      Given by Officers and above. Where no count is given, each further award raises the tier.
+      Given by Officers and above.
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | Medal of the Chain | Great effort in assigned duties, beyond what is expected. | 1 / 2 / 3 / 4 awards |
-      | Medal of Brothers | A member of any order who leads flag-ups, helps the other orders, recruits and sets the standard. | 1 / 2 / 3 / 4 awards |
+      | Medal of the Chain | Great effort in assigned duties, beyond what is expected. | Single award |
+      | Medal of Brothers | A member of any order who leads flag-ups, helps the other orders, recruits and sets the standard. | Single award |
       | Iron Veteran | Long service to the chapter. (OOC) Sustained activity counts. | 1 / 3 / 6 / 12 months of service |
       | Medal of the Codex | Conduct in line with the Codex, with no infractions on record. | 1 / 3 / 6 / 12 months clean |
       | Medal of Rust | Exceptional care for the lives of chapter mates: skill as a medic, or saving the life of a Brother or Sister. | 1 / 5 / 15 / 30 lives saved |
@@ -1796,9 +1797,9 @@ CODEX.files = [
       Kills count only in raids, wars and engagements lawful under the Rules of Engagement. Proof: a tally or screenshots.
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | The Judge | Ten kills in a single raid, with no more than five deaths. | 1 / 3 / 5 / 10 times |
-      | The Jury | Twenty kills in a single raid, with no more than eight deaths. | 1 / 3 / 5 / 10 times |
-      | The Executioner | Thirty kills in a single raid, with no more than ten deaths. | 1 / 3 / 5 / 10 times |
+      | The Judge | Ten kills in a single raid, with no more than five deaths. | Single award |
+      | The Jury | Twenty kills in a single raid, with no more than eight deaths. | Single award |
+      | The Executioner | Thirty kills in a single raid, with no more than ten deaths. | Single award |
       | Flesh and Steel | Fifteen kills in a single raid fought without power armor. | 1 / 3 / 5 / 10 times |
       | Bane of the Bull | Winning a raid against Caesar's Legion with fifteen kills or more of your own. | 1 / 3 / 5 / 10 raids |
       | Breaker of the Bear | Winning a raid against the New California Republic with fifteen kills or more of your own. | 1 / 3 / 5 / 10 raids |
