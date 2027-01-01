@@ -188,7 +188,7 @@ CODEX.files = [
       | Enlisted | Initiates, Senior Initiates and Aspirants: members who have not yet joined an order. |
       | NCO | Non-commissioned officer. See {{Orders and Ranks}} for the ranks. |
       | Officer | The ranks above the NCOs and below High Command. |
-      | High Command | The High Council: the Heads of each order, the Scribe Proctor, the Knight Commander and the Paladin Commander. |
+      | High Command | The High Council: the Heads of each order, the Scribe Proctor, the Knight Commander and the Paladin Arbitrator. |
       | Born-in | A character born into the Brotherhood, approved by application through the Phoenix Discord. |
       | Whitelist | Access to the faction in game. It is issued only after the Oath is sworn. |
       | Blacklist | The record of those with previous crimes against the Brotherhood. |
@@ -913,7 +913,7 @@ CODEX.files = [
 
       | ((shield 7)) **Elder** / Sentinel / Advisor (former Elders) |
       | Tier | Scribes | Knights | Paladins |
-      | ((shield 6)) High Council | Head Scribe / Scribe Proctor | Head Knight / Knight Commander | Head Paladin / Paladin Commander |
+      | ((shield 6)) High Council | Head Scribe / Scribe Proctor | Head Knight / Knight Commander | Head Paladin / Paladin Arbitrator |
       | ((shield 5)) Officers | Scribe Scholar | Knight Captain / Knight Lieutenant / Lancer Officer | Star Paladin / Paladin Lord |
       | ((shield 4)) Senior NCO | Scribe Archivist | Knight Sergeant | Senior Paladin |
       | ((shield 3)) NCO | Senior Scribe / Scribe | Master Knight / Senior Knight / Knight | Paladin |
@@ -1034,7 +1034,7 @@ CODEX.files = [
 
       ## Forms of address
 
-      - Members are addressed by rank, or by rank and name: "Knight", "Scribe Proctor", "Paladin Commander".
+      - Members are addressed by rank, or by rank and name: "Knight", "Scribe Proctor", "Paladin Arbitrator".
       - The Elder is addressed as "Elder", and never by name alone.
       - Members of equal rank may call each other "Brother" or "Sister".
       - Outsiders are "outsider", "wastelander" or "civilian". They are never "Brother" or "Sister".
