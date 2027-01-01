@@ -911,7 +911,7 @@ CODEX.files = [
 
       ## Rank chart
 
-      | ((shield 7)) **Elder** / Sentinel / Advisor (former Elders) |
+      | ((shield 7)) **Elder** / Sentinel / Lost Hills Advisor |
       | Tier | Scribes | Knights | Paladins |
       | ((shield 6)) High Council | Head Scribe / Scribe Proctor | Head Knight / Knight Commander | Head Paladin / Paladin Arbitrator |
       | ((shield 5)) Officers | Scribe Scholar | Knight Captain / Knight Lieutenant / Lancer Officer | Star Paladin / Paladin Lord |
