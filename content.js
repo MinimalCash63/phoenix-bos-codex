@@ -1769,9 +1769,6 @@ CODEX.files = [
       ## The orders
 
       | Medal | Awarded for | Bronze / Silver / Gold / Platinum |
-      | Medal of Knighthood | Rank reached among the Knights. | Knight / Knight Sergeant / Officer / High Council |
-      | Steel Guardian | Rank reached among the Paladins. | Junior Paladin / Senior Paladin / Officer / High Council |
-      | Knowledge Bearer | Rank reached among the Scribes. | Scribe / Scribe Archivist / Officer / High Council |
       | The Scribe's Quill | Research projects assisted or completed. Gold and Platinum also need research perks, and Platinum a full tier 4 project. | 1 / 3 / 5 / 10 projects |
 
       ## Service to the chapter
